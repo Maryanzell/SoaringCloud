@@ -1,0 +1,3031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>升云中国 SoaringCloud · 以实业报国，以创新致远</title>
+    <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+    <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1F3F66;
+            --primary-light: #2E5A8C;
+            --primary-dark: #152B47;
+            --primary-50: #EEF3F9;
+            --blue-100: #DCE7F2;
+            --bg-light: #F7F9FC;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A2433;
+            --text-gray: #55647A;
+            --text-light: #8A97A8;
+            --border: #E4EBF3;
+            --shadow: 0 6px 24px rgba(31, 63, 102, 0.10);
+            --shadow-hover: 0 12px 36px rgba(31, 63, 102, 0.18);
+            --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --hero-bg: url('assets/hero-lake.jpg');
+            --city-bg: url('assets/city-skyline.jpg');
+            --lake-bg: url('assets/lakeside.jpg');
+            --wings-bg: url('assets/wings.jpg');
+            --gold-bg: url('assets/hotel.jpg');
+            --seal: url('assets/seal.png');
+            --word: url('assets/wordmark-white.png');
+            --word-blue: url('assets/wordmark-blue.png');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', '宋体', serif;
+            color: var(--text-dark); line-height: 1.8; background: var(--bg-white); overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul, ol { list-style: none; }
+        img { max-width: 100%; display: block; }
+        .container { width: min(1180px, 92%); margin: 0 auto; }
+
+        /* ===== 导航栏（常驻白底蓝字） ===== */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 12px 0; background: rgba(255,255,255,0.98); box-shadow: 0 2px 16px rgba(31,63,102,0.10); transition: var(--transition); }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-seal { width: 40px; height: 40px; border-radius: 8px; background-image: var(--seal); background-size: cover; background-position: center; background-repeat: no-repeat; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; gap: 4px; }
+        .brand-logo { font-size: 20px; font-weight: 900; letter-spacing: 1px; color: var(--primary); }
+        .brand-word { width: 108px; height: 12px; background-image: var(--word-blue); background-size: contain; background-repeat: no-repeat; background-position: left center; }
+
+        .nav-menu { display: flex; gap: 26px; align-items: center; }
+        .nav-menu a { font-size: 14.5px; color: var(--text-gray); position: relative; padding: 6px 0; white-space: nowrap; transition: var(--transition); }
+        .nav-menu a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
+        .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+        .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .nav-toggle span { width: 24px; height: 2px; background: var(--primary); transition: var(--transition); }
+
+        /* ===== 视图显隐 ===== */
+        .view { display: none; min-height: 100vh; }
+        .view.active { display: block; }
+
+        /* ===== Hero（首页） ===== */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 90px 0 40px;
+            background: linear-gradient(120deg, rgba(21,43,71,0.84) 0%, rgba(31,63,102,0.64) 55%, rgba(46,90,140,0.46) 100%), var(--hero-bg) center 30% / cover no-repeat; }
+        .hero-inner { position: relative; z-index: 2; color: #fff; max-width: 760px; }
+        .hero-tag { font-size: 14px; letter-spacing: 4px; color: var(--blue-100); margin-bottom: 22px; }
+        .hero-cn { font-size: clamp(36px, 6vw, 60px); font-weight: 900; letter-spacing: 4px; line-height: 1.2; }
+        .hero-word { width: min(340px, 70%); margin: 16px 0 24px; background-image: var(--word); background-size: contain; background-repeat: no-repeat; background-position: left center; height: clamp(28px, 3.4vw, 40px); }
+        .hero p { font-size: clamp(15px, 1.8vw, 18px); color: rgba(255,255,255,0.88); margin-bottom: 36px; max-width: 560px; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border-radius: 4px; font-size: 15px; font-weight: 500; transition: var(--transition); cursor: pointer; border: 1px solid transparent; }
+        .btn-primary { background: #fff; color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-50); transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.5); }
+        .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        /* ===== 通用板块 ===== */
+        section { padding: 96px 0; }
+        .section-header { text-align: center; margin-bottom: 56px; }
+        .section-tag { font-size: 13px; letter-spacing: 4px; color: var(--primary-light); text-transform: uppercase; }
+        .section-title { font-size: clamp(26px, 3.2vw, 36px); font-weight: 900; color: var(--primary); margin-top: 10px; }
+        .section-desc { color: var(--text-gray); max-width: 640px; margin: 16px auto 0; }
+        .divider { width: 56px; height: 3px; background: var(--primary); margin: 18px auto 0; border-radius: 2px; }
+
+        /* 子页页头 */
+        .page-head { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 130px 0 56px; }
+        .page-head .section-tag { color: var(--blue-100); }
+        .page-head h1 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 900; margin-top: 10px; }
+        .crumb { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 18px; }
+        .crumb a { color: rgba(255,255,255,0.85); }
+        .crumb a:hover { text-decoration: underline; }
+        .crumb span { margin: 0 8px; opacity: 0.6; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+        .stat { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 24px 16px; text-align: center; }
+        .stat-num { font-size: 28px; font-weight: 900; color: var(--primary); }
+        .stat-label { font-size: 13px; color: var(--text-gray); margin-top: 6px; }
+
+        /* 图文 */
+        .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+        .about-text h3 { font-size: 24px; color: var(--primary); margin-bottom: 18px; }
+        .about-text p { color: var(--text-gray); margin-bottom: 18px; }
+        .about-visual { aspect-ratio: 4 / 3; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; background: var(--city-bg) center / cover no-repeat; box-shadow: var(--shadow); position: relative; }
+        .about-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(21,43,71,0.25), transparent 45%); }
+
+        /* 产业 / 品牌卡片 */
+        .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .card-grid.two { grid-template-columns: repeat(2, 1fr); }
+        .info-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: var(--transition); box-shadow: var(--shadow); }
+        .info-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .card-cover { aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+        .card-cover.c-lake { background: var(--lake-bg) center / cover no-repeat; }
+        .card-cover.c-gold { background: var(--gold-bg) center / cover no-repeat; }
+        .card-cover.c-city { background: var(--city-bg) center / cover no-repeat; }
+        .card-cover.c-wings { background: var(--wings-bg) center / cover no-repeat; }
+        .card-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(21,43,71,0.4), transparent 60%); }
+        .card-cover .cover-tag { position: absolute; left: 22px; bottom: 16px; z-index: 2; color: #fff; font-size: 15px; letter-spacing: 2px; }
+        .card-body { padding: 30px; }
+        .card-body h3 { font-size: 21px; color: var(--primary); }
+        .card-en { font-size: 12px; letter-spacing: 2px; color: var(--text-light); margin: 4px 0 14px; }
+        .card-body p { color: var(--text-gray); font-size: 15px; }
+        .card-body ul { margin-top: 14px; }
+        .card-body ul li { color: var(--text-gray); font-size: 14px; padding-left: 18px; position: relative; margin-bottom: 8px; }
+        .card-body ul li::before { content: '·'; position: absolute; left: 4px; color: var(--primary); font-weight: 900; }
+        .link-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--primary); font-weight: 500; }
+        .link-more:hover { gap: 12px; }
+
+        /* 时间线 */
+        .timeline { max-width: 760px; margin: 0 auto; position: relative; padding-left: 32px; }
+        .timeline::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--blue-100); }
+        .tl-item { position: relative; padding-bottom: 36px; }
+        .tl-item:last-child { padding-bottom: 0; }
+        .tl-item::before { content: ''; position: absolute; left: -30px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--primary); }
+        .tl-year { font-weight: 900; color: var(--primary); font-size: 17px; }
+        .tl-text { color: var(--text-gray); margin-top: 4px; }
+
+        /* 文化 */
+        .culture-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .culture-item { background: var(--bg-light); border: 1px solid var(--border); border-radius: 16px; padding: 38px 30px; text-align: center; transition: var(--transition); }
+        .culture-item:hover { background: #fff; box-shadow: var(--shadow); transform: translateY(-4px); }
+        .culture-icon { width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 50%; background: var(--primary-50); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .culture-item h3 { font-size: 19px; color: var(--primary); margin-bottom: 10px; }
+        .culture-item p { color: var(--text-gray); font-size: 15px; }
+
+        /* 治理 */
+        .gov-wrap { max-width: 880px; margin: 0 auto; text-align: center; }
+        .gov-wrap > p { color: var(--text-gray); margin-bottom: 36px; }
+        .gov-board { background: var(--primary); color: #fff; border-radius: 12px; padding: 22px; max-width: 320px; margin: 0 auto 28px; font-weight: 700; letter-spacing: 1px; }
+        .gov-committees { display: grid: grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .committee { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px 14px; }
+        .committee h4 { color: var(--primary); font-size: 15px; }
+        .committee p { font-size: 13px; color: var(--text-gray); margin-top: 6px; }
+
+        /* CSR */
+        .csr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 40px; }
+        .csr-stat { text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px 20px; }
+        .csr-stat .num { font-size: 30px; font-weight: 900; color: var(--primary); }
+        .csr-stat .label { color: var(--text-gray); margin-top: 8px; font-size: 14px; }
+        .csr-note { text-align: center; color: var(--text-gray); max-width: 720px; margin: 0 auto; }
+        .csr-note strong { color: var(--primary); }
+
+        /* 招聘 */
+        .job-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); display: block; }
+        .job-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+        .job-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px 28px; cursor: pointer; }
+        .job-head h3 { font-size: 19px; color: var(--primary); }
+        .job-meta { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+        .job-arrow { color: var(--primary); font-size: 20px; flex-shrink: 0; }
+        .job-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .job-tag { font-size: 12px; color: var(--primary); background: var(--primary-50); border-radius: 999px; padding: 4px 12px; }
+
+        /* 岗位详情 */
+        .detail-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+        .detail-top { padding: 34px 36px; border-bottom: 1px solid var(--border); }
+        .detail-top h2 { font-size: 26px; color: var(--primary); }
+        .detail-meta { color: var(--text-gray); font-size: 14px; margin-top: 10px; }
+        .detail-body { padding: 34px 36px; }
+        .detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .detail-block h4 { font-size: 16px; color: var(--primary); margin-bottom: 14px; }
+        .detail-block ol { padding-left: 20px; }
+        .detail-block li { color: var(--text-gray); margin-bottom: 10px; }
+        .detail-actions { padding: 0 36px 34px; display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-ghost { background: var(--primary-50); color: var(--primary); }
+        .btn-ghost:hover { background: var(--blue-100); }
+
+        /* 联系 */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .contact-info h3 { font-size: 22px; color: var(--primary); margin-bottom: 20px; }
+        .contact-line { display: flex; gap: 14px; margin-bottom: 18px; color: var(--text-gray); }
+        .contact-line .ico { color: var(--primary); font-weight: 700; min-width: 72px; }
+        .contact-card { background: var(--bg-light); border: 1px solid var(--border); border-radius: 16px; padding: 36px; }
+        .contact-card h4 { color: var(--primary); margin-bottom: 10px; }
+        .contact-card p { color: var(--text-gray); }
+
+
+        /* 招聘组织目录 */
+        .org-layout { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; }
+        .org-tree { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+        .org-root { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--primary); padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+        .org-root:hover { background: var(--primary-50); }
+        .org-region { margin-top: 6px; }
+        .org-region-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 10px 12px; border: none; background: none; cursor: pointer; font-size: 15px; color: var(--text-dark); border-radius: 10px; }
+        .org-region-head:hover { background: var(--primary-50); }
+        .org-region-head .rg { display: flex; align-items: center; gap: 8px; }
+        .org-region-head .arrow { color: var(--text-light); transition: var(--transition); font-size: 13px; }
+        .org-region.open .org-region-head .arrow { transform: rotate(90deg); }
+        .org-areas { display: none; padding-left: 18px; }
+        .org-region.open .org-areas { display: block; }
+        .org-area { display: block; width: 100%; text-align: left; padding: 9px 12px; border: none; background: none; cursor: pointer; font-size: 14px; color: var(--text-gray); border-radius: 8px; }
+        .org-area:hover { background: var(--primary-50); color: var(--primary); }
+        .org-area.active { color: var(--primary); font-weight: 700; background: var(--primary-50); }
+        .oa-name { display: block; line-height: 1.5; }
+        .oa-co { display: block; font-size: 11px; color: var(--text-light); font-weight: 400; line-height: 1.5; margin-top: 2px; }
+        .org-panel { min-width: 0; }
+        .org-panel-title { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 18px; }
+        .org-crumb { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
+        .org-crumb b { color: var(--primary); }
+        .org-empty { color: var(--text-light); padding: 40px 0; text-align: center; }
+
+
+        /* 首页概览入口 */
+        .entry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .entry-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 34px 28px; transition: var(--transition); box-shadow: var(--shadow); display: block; }
+        .entry-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .entry-card .num { font-size: 14px; letter-spacing: 2px; color: var(--primary-light); }
+        .entry-card h3 { font-size: 20px; color: var(--primary); margin: 10px 0 12px; }
+        .entry-card p { color: var(--text-gray); font-size: 15px; }
+        .contact-mini { margin-top: 6px; }
+        .contact-mini li { display: flex; gap: 12px; font-size: 13px; color: var(--text-gray); margin-bottom: 12px; line-height: 1.7; }
+        .contact-mini li span { color: var(--primary); font-weight: 700; min-width: 64px; flex-shrink: 0; }
+
+        /* 子板块六宫格 */
+        .sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+        .sub-card { background: var(--bg-light); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; transition: var(--transition); }
+        .sub-card:hover { background: #fff; box-shadow: var(--shadow); transform: translateY(-4px); }
+        .sub-card h3 { font-size: 18px; color: var(--primary); margin-bottom: 8px; }
+        .sub-card p { color: var(--text-gray); font-size: 14px; }
+        .sub-card .link-more { margin-top: 14px; }
+
+        /* 招聘总览入口 */
+        .hire-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        .hire-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 36px 32px; box-shadow: var(--shadow); transition: var(--transition); }
+        .hire-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .hire-card h3 { font-size: 22px; color: var(--primary); }
+        .hire-card .card-en { margin: 6px 0 14px; }
+        .hire-card p { color: var(--text-gray); font-size: 15px; }
+
+        /* 页脚 */
+        footer { background: var(--primary-dark); color: rgba(255,255,255,0.75); padding: 48px 0 28px; }
+        .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .footer-brand { display: flex; align-items: center; gap: 16px; }
+        .footer-seal { width: 46px; height: 46px; border-radius: 10px; background-image: var(--seal); background-size: cover; background-position: center; background-repeat: no-repeat; }
+        .footer-word { width: 180px; height: 40px; background-image: var(--word); background-size: contain; background-repeat: no-repeat; background-position: center; opacity: 0.9; }
+        .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; }
+        .footer-links a:hover { color: #fff; }
+        .footer-bottom { padding-top: 22px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.55); line-height: 2; }
+
+        @media (max-width: 900px) {
+            .about-grid, .contact-grid, .detail-cols, .org-layout { grid-template-columns: 1fr; gap: 32px; }
+            .card-grid, .card-grid.two, .culture-grid, .csr-grid { grid-template-columns: 1fr; }
+            .entry-grid { grid-template-columns: repeat(2, 1fr); }
+            .sub-grid, .hire-grid { grid-template-columns: 1fr; }
+            .gov-committees { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 720px) {
+            section { padding: 64px 0; }
+            .nav-toggle { display: flex; }
+            .nav-menu { position: fixed; top: 0; right: 0; height: 100vh; width: 72%; max-width: 300px; background: #fff; flex-direction: column; align-items: flex-start; padding: 90px 32px; gap: 22px; transform: translateX(100%); transition: var(--transition); box-shadow: -8px 0 30px rgba(0,0,0,0.12); }
+            .nav-menu.open { transform: translateX(0); }
+            .nav-menu a { color: var(--text-dark) !important; }
+            .gov-committees { grid-template-columns: 1fr; }
+            .entry-grid { grid-template-columns: 1fr; }
+            .detail-top, .detail-body, .detail-actions { padding-left: 22px; padding-right: 22px; }
+        }
+
+        /* ===== 语言切换 ===== */
+        .lang-switch { display: flex; align-items: center; gap: 6px; margin-left: 6px; padding-left: 18px; border-left: 1px solid var(--border); }
+        .lang-switch .lang-label { font-size: 10.5px; letter-spacing: 1.6px; color: var(--text-light); text-transform: uppercase; margin-right: 2px; }
+        .lang-switch button { appearance: none; border: 1px solid transparent; background: none; cursor: pointer; font-family: inherit; font-size: 12.5px; line-height: 1; color: var(--text-gray); padding: 6px 9px; border-radius: 6px; transition: var(--transition); }
+        .lang-switch button:hover { color: var(--primary); background: var(--primary-50); }
+        .lang-switch button.active { color: #fff; background: var(--primary); }
+
+        /* ===== 视图容器不再吃 section 的 96px 内边距 ===== */
+        .view { padding: 0; }
+
+        /* ===== 首页首屏 ===== */
+        .hero-home { justify-content: center; padding-bottom: 132px; }
+        .hero-home .hero-inner { padding-bottom: 0; }
+        .scroll-cue { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 12px; background: none; border: 0; padding: 0; cursor: pointer; color: rgba(255,255,255,0.92); font-family: inherit; font-size: 12px; letter-spacing: 3px; transition: opacity .45s, color .3s; }
+        .scroll-cue .cue-arrow { width: 46px; height: 46px; border: 1px solid rgba(255,255,255,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: cueBounce 2.4s ease-in-out infinite; transition: var(--transition); }
+        .scroll-cue svg { width: 18px; height: 18px; }
+        .scroll-cue:hover { color: #fff; }
+        .scroll-cue:hover .cue-arrow { border-color: #fff; background: rgba(255,255,255,0.16); }
+        .hero.expanded .scroll-cue { opacity: 0; pointer-events: none; }
+        @keyframes cueBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+        /* ===== 首页三张入口卡（图片背景） ===== */
+        .home-entries { display: none; background: var(--bg-light); }
+        .home-entries.open { display: block; animation: entriesIn .7s cubic-bezier(.2,.7,.2,1) both; }
+        @keyframes entriesIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+        .home-entries .entry-grid { padding: 100px 0 36px; }
+        .entry-card { position: relative; overflow: hidden; border-radius: 18px; padding: 40px 32px 34px; min-height: 372px; display: flex; flex-direction: column; border: 0; background: #16283E; color: #fff; box-shadow: 0 18px 44px rgba(21,43,71,0.18); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
+        .entry-card:hover { transform: translateY(-8px); box-shadow: 0 28px 64px rgba(21,43,71,0.28); }
+        .entry-card .card-bg { position: absolute; inset: 0; z-index: 0; background-position: center; background-size: cover; background-repeat: no-repeat; transform: scale(1.04); transition: transform 1.3s cubic-bezier(.2,.7,.2,1); }
+        .entry-card:hover .card-bg { transform: scale(1.12); }
+        .entry-card .card-veil { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,22,36,0.87) 0%, rgba(10,22,36,0.7) 45%, rgba(10,22,36,0.92) 100%); }
+        .entry-card .num, .entry-card h3, .entry-card p, .entry-card .contact-mini, .entry-card .link-more { position: relative; z-index: 2; }
+        .entry-card .num { color: rgba(255,255,255,0.7); }
+        .entry-card h3 { color: #fff; font-size: 23px; }
+        .entry-card p, .entry-card h3, .entry-card .num, .entry-card .contact-mini { text-shadow: 0 1px 12px rgba(0,0,0,0.45); }
+        .entry-card p { color: rgba(255,255,255,0.9); }
+        .entry-card .link-more { margin-top: auto; padding-top: 24px; color: #fff; }
+        .entry-card .contact-mini { margin-top: 2px; }
+        .entry-card .contact-mini li { color: rgba(255,255,255,0.9); }
+        .entry-card .contact-mini li span { color: rgba(255,255,255,0.6); }
+        .entry-about .card-bg { background-image: url('assets/city-skyline.jpg'); }
+        .entry-jobs .card-bg { background-image: url('assets/wings.jpg'); }
+        .entry-contact .card-bg { background-image: url('assets/lakeside.jpg'); }
+
+        @media (max-width: 900px) {
+            .entry-card { min-height: 330px; }
+            .home-entries .entry-grid { padding: 84px 0 26px; }
+        }
+        @media (max-width: 720px) {
+            .entry-card { min-height: 0; padding: 32px 26px 28px; }
+            .entry-card p { font-size: 14.5px; }
+            .home-entries .entry-grid { padding: 80px 0 24px; }
+            .lang-switch { width: 100%; margin: 4px 0 0; padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+            .scroll-cue { bottom: 20px; font-size: 11px; letter-spacing: 2px; }
+            .scroll-cue .cue-arrow { width: 42px; height: 42px; }
+        }
+
+        /* ===== 移动端抽屉遮罩 / 滑动关闭 ===== */
+        .nav-backdrop { display: none; }
+        @media (max-width: 720px) {
+            .nav-backdrop { display: block; position: fixed; inset: 0; background: rgba(10,22,36,0.5); opacity: 0; pointer-events: none; transition: opacity .35s ease; z-index: 1; }
+            .nav-backdrop.show { opacity: 1; pointer-events: auto; }
+            .navbar.menu-open { background: transparent; box-shadow: none; backdrop-filter: none; }
+            .nav-inner { position: relative; z-index: 3; }
+            .nav-menu { z-index: 2; will-change: transform; }
+            .nav-toggle { position: relative; z-index: 4; }
+            .brand { transition: opacity .25s ease; }
+            .navbar.menu-open .brand { opacity: 0; pointer-events: none; }
+        }
+
+        /* ===== 英文版：以 SOARING CLOUD 字标替代中文标题 ===== */
+        html.lang-en .brand-logo { display: none; }
+        html.lang-en .brand-text { justify-content: center; }
+        html.lang-en .brand-word { width: 154px; height: 26px; }
+        html.lang-en .hero-cn { display: none; }
+        html.lang-en .hero-home .hero-inner { text-align: center; margin: 0 auto; }
+        html.lang-en .hero-home .hero-word { width: min(560px, 86%); height: clamp(52px, 6.6vw, 92px); margin: 4px auto 30px; background-position: center center; }
+        html.lang-en .hero-home p { margin-left: auto; margin-right: auto; }
+        @media (max-width: 720px) {
+            html.lang-en .brand-word { width: 132px; height: 22px; }
+            html.lang-en .hero-home .hero-word { height: clamp(46px, 12vw, 66px); }
+        }
+
+        /* ===== 页脚 · 云际虹彩汇入口 ===== */
+        .footer-entry { text-align: center; padding: 0 0 36px; }
+        .coloury-btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 30px; border-radius: 999px; color: #fff; font-size: 15px; letter-spacing: 2px; background: linear-gradient(135deg, #336295, #1F3F66); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 12px 28px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.18); transition: var(--transition); }
+        .coloury-btn:hover { transform: translateY(-3px); background: linear-gradient(135deg, #3d74ac, #24486f); box-shadow: 0 18px 38px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.26); }
+        .coloury-btn .ce-en { font-size: 11.5px; letter-spacing: 3px; opacity: .78; }
+        .coloury-btn .ce-arrow { font-size: 16px; transition: transform .3s; }
+        .coloury-btn:hover .ce-arrow { transform: translateX(4px); }
+        .footer-entry .ce-hint { margin-top: 12px; font-size: 12px; letter-spacing: 2px; color: rgba(255,255,255,0.55); }
+        html.lang-en .coloury-btn .ce-en { display: none; }
+
+        /* ===== 会员中心 ===== */
+        #view-member { background: var(--bg-light); }
+        :root { --m0: url('assets/poster-0.jpg'); --m1: url('assets/poster-1.jpg'); --m2: url('assets/poster-2.jpg'); --m3: url('assets/poster-3.jpg'); --m4: url('assets/poster-4.jpg'); }
+        body.member-mode footer { display: none; }
+        .member-shell { padding-bottom: 104px; }
+        .member-head { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 96px 0 26px; }
+        .member-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+        .member-eyebrow { font-size: 10.5px; letter-spacing: 4px; color: var(--blue-100); }
+        .member-head h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-top: 8px; letter-spacing: 2px; }
+        .member-back { font-size: 12.5px; color: rgba(255,255,255,0.72); padding-bottom: 4px; }
+        .member-back:hover { color: #fff; }
+        .member-pane { display: none; }
+        .member-pane.active { display: block; }
+
+        .poster-stage { position: relative; margin-top: 26px; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 46px rgba(21,43,71,0.16); }
+        .poster-track { display: flex; transition: transform .68s cubic-bezier(.2,.7,.2,1); }
+        .poster { flex: 0 0 100%; height: clamp(232px, 30vw, 372px); position: relative; background-size: cover; background-position: center; }
+        .poster.p-a { background-image: var(--m2); }
+        .poster.p-b { background-image: var(--m0); }
+        .poster.p-c { background-image: var(--m4); }
+        .poster.p-d { background-image: var(--m1); }
+        .poster-veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,20,34,0.86) 0%, rgba(9,20,34,0.55) 48%, rgba(9,20,34,0.18) 100%); }
+        .poster-body { position: absolute; left: 0; bottom: 0; padding: clamp(20px, 3vw, 38px); color: #fff; max-width: 660px; z-index: 2; }
+        .poster-tag { display: inline-block; font-size: 11.5px; letter-spacing: 2px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); }
+        .poster h3 { font-size: clamp(19px, 2.6vw, 28px); font-weight: 900; margin: 14px 0 10px; line-height: 1.4; letter-spacing: 1px; }
+        .poster-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.82); }
+        .poster-meta i { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+        .poster-dots { position: absolute; right: 22px; bottom: 20px; display: flex; gap: 7px; z-index: 3; }
+        .poster-dots button { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: rgba(255,255,255,0.42); transition: var(--transition); }
+        .poster-dots button.active { width: 22px; border-radius: 4px; background: #fff; }
+
+        .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 26px; }
+        .svc-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 26px 22px; display: flex; flex-direction: column; cursor: pointer; transition: var(--transition); }
+        .svc-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .svc-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-50); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+        .svc-icon svg { width: 22px; height: 22px; }
+        .svc-card h3 { font-size: 19px; color: var(--primary); }
+        .svc-en { font-size: 10.5px; letter-spacing: 2.4px; color: var(--text-light); margin: 5px 0 10px; }
+        .svc-card p { font-size: 13.5px; color: var(--text-gray); line-height: 1.75; min-height: 48px; }
+        .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+        .svc-tags span { font-size: 11px; color: var(--primary); background: var(--primary-50); border-radius: 999px; padding: 3px 9px; }
+        .svc-card .link-more { margin-top: auto; padding-top: 16px; font-size: 13px; }
+
+        .member-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 34px 0 18px; }
+        .member-section-head h2 { font-size: 20px; color: var(--primary); font-weight: 900; letter-spacing: .5px; }
+        .member-section-head p { font-size: 12.5px; color: var(--text-light); margin-top: 6px; }
+        .discovery-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .industry-card { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: var(--transition); }
+        .industry-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+        .industry-thumb { width: 104px; height: 78px; border-radius: 10px; background-size: cover; background-position: center; flex-shrink: 0; }
+        .industry-info { min-width: 0; }
+        .industry-cat { font-size: 11px; letter-spacing: 1.5px; color: var(--primary-light); }
+        .industry-name { font-size: 15.5px; font-weight: 700; color: var(--text-dark); margin: 5px 0 4px; }
+        .industry-meta { font-size: 12px; color: var(--text-light); }
+        .industry-arrow { margin-left: auto; color: var(--primary); font-size: 20px; padding-right: 4px; }
+
+        .account-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow); margin-top: 22px; }
+        .account-top { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+        .account-avatar { width: 62px; height: 62px; border-radius: 50%; background: var(--seal) center / cover no-repeat; box-shadow: 0 6px 16px rgba(21,43,71,0.18); flex-shrink: 0; }
+        .account-name { font-size: 19px; font-weight: 900; color: var(--primary); word-break: break-all; }
+        .account-sub { font-size: 12.5px; color: var(--text-light); margin-top: 5px; word-break: break-all; }
+        .account-login { margin-left: auto; border: 1px solid var(--primary); background: var(--primary); color: #fff; border-radius: 999px; padding: 11px 20px; font-family: inherit; font-size: 12.5px; letter-spacing: 1px; cursor: pointer; white-space: nowrap; transition: var(--transition); }
+        .account-login:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+        .account-login.ghost { background: #fff; color: var(--primary); }
+        .account-login.ghost:hover { background: var(--primary-50); }
+        .account-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+        .account-row { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--bg-light); border-radius: 12px; }
+        .account-row .k { order: 2; font-size: 11.5px; color: var(--text-light); letter-spacing: 1px; }
+        .account-row .v { order: 1; font-size: 19px; font-weight: 900; color: var(--primary); letter-spacing: .5px; line-height: 1.25; }
+
+        .acc-menu { margin-top: 16px; background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+        .acc-item { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 0; border-bottom: 1px solid var(--border); background: #fff; font-family: inherit; text-align: left; cursor: pointer; transition: background .2s; }
+        .acc-item:last-child { border-bottom: 0; }
+        .acc-item:hover, .acc-item:active { background: var(--primary-50); }
+        .acc-ico { width: 36px; height: 36px; border-radius: 11px; background: var(--primary-50); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .acc-ico svg { width: 18px; height: 18px; }
+        .acc-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .acc-txt b { font-size: 14.5px; font-weight: 700; color: var(--text-dark); letter-spacing: .5px; }
+        .acc-txt em { font-style: normal; font-size: 12px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .acc-arrow { margin-left: auto; color: #B9C6D6; font-size: 20px; line-height: 1; }
+
+        .tier-head { margin: 6px 0 14px; font-size: 13px; font-weight: 900; color: var(--primary); letter-spacing: 1px; }
+        .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .tier { border-radius: 14px; padding: 16px 14px; color: #fff; min-height: 116px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 24px rgba(21,43,71,0.14); position: relative; }
+        .tier-1 { background: linear-gradient(150deg, #93a7bf, #64798f); }
+        .tier-2 { background: linear-gradient(150deg, #8471dd, #56439f); }
+        .tier-3 { background: linear-gradient(150deg, #e58f68, #b8503c); }
+        .tier-4 { background: linear-gradient(150deg, #3a6fa8, #14283f); }
+        .tier.current { box-shadow: 0 0 0 2px #fff, 0 12px 26px rgba(21,43,71,.26); }
+        .tier-name { font-size: 15px; font-weight: 900; letter-spacing: 1px; }
+        .tier-en { font-size: 9px; letter-spacing: 1.6px; opacity: .82; margin-top: 4px; }
+        .tier-val { font-size: 12px; opacity: .92; margin-top: 10px; }
+        .acc-note { margin-top: 18px; font-size: 12.5px; color: var(--text-light); line-height: 1.9; }
+
+        .auth-tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+        .auth-tab { flex: 1; padding: 11px 0; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--text-gray); font-family: inherit; font-size: 13.5px; cursor: pointer; }
+        .auth-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .auth-field { margin-bottom: 13px; }
+        .auth-field label { display: block; font-size: 12px; color: var(--text-light); margin-bottom: 6px; letter-spacing: 1px; }
+        .auth-field input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; color: var(--text-dark); background: var(--bg-light); }
+        .auth-field input:focus { outline: none; border-color: var(--primary-light); background: #fff; }
+        .auth-submit { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font-family: inherit; font-size: 14px; letter-spacing: 2px; cursor: pointer; margin-top: 4px; }
+        .auth-submit:disabled { opacity: .55; cursor: default; }
+        .auth-msg { font-size: 12.5px; line-height: 1.7; margin-top: 12px; color: #b8503c; }
+        .auth-msg.ok { color: #2f7d5d; }
+        .auth-hint { font-size: 11.5px; color: var(--text-light); margin-top: 14px; line-height: 1.8; }
+        .acc-line { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 15px 2px; border: 0; border-bottom: 1px solid var(--border); background: none; font-family: inherit; font-size: 14px; color: var(--text-dark); cursor: pointer; }
+        .acc-line:last-child { border-bottom: 0; }
+        .acc-line.danger { color: #b8503c; }
+
+        .member-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; display: none; background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 22px rgba(21,43,71,0.08); }
+        body.member-mode .member-tabs { display: flex; }
+        .mt-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 11px; color: var(--text-light); }
+        .mt-item svg { width: 22px; height: 22px; }
+        .mt-item.active { color: var(--primary); font-weight: 700; }
+
+        .sheet { position: fixed; inset: 0; z-index: 1200; display: none; }
+        .sheet.open { display: block; }
+        .sheet-backdrop { position: absolute; inset: 0; background: rgba(9,20,34,0.55); opacity: 0; transition: opacity .3s; }
+        .sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; max-height: 88vh; transform: translateY(100%); transition: transform .38s cubic-bezier(.2,.7,.2,1); overflow: hidden; }
+        .sheet.open .sheet-backdrop { opacity: 1; }
+        .sheet.open .sheet-panel { transform: none; }
+        .sheet-body { max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .sheet-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); color: var(--primary); font-size: 20px; line-height: 1; cursor: pointer; z-index: 4; box-shadow: 0 4px 12px rgba(0,0,0,.14); }
+        .sheet-hero { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .sheet-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #fff, rgba(255,255,255,0) 58%); }
+        .sheet-content { padding: 0 24px 30px; }
+        .sheet-title { font-size: 22px; font-weight: 900; color: var(--primary); margin: 8px 0 12px; }
+        .sheet-desc { font-size: 14px; color: var(--text-gray); line-height: 1.85; }
+        .sheet-list { margin: 16px 0 18px; }
+        .sheet-list li { position: relative; padding-left: 20px; font-size: 13.5px; color: var(--text-gray); margin-bottom: 9px; }
+        .sheet-list li::before { content: '·'; position: absolute; left: 6px; color: var(--primary); font-weight: 900; }
+        .sheet-meta { font-size: 13px; color: var(--text-gray); background: var(--bg-light); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; }
+        .sheet-meta span { color: var(--primary); font-weight: 700; flex-shrink: 0; }
+        .sheet-actions { margin-top: 20px; }
+        .sheet-actions .btn { width: 100%; justify-content: center; background: var(--primary); color: #fff; }
+        .sheet-actions .btn:hover { background: var(--primary-light); }
+
+        @media (max-width: 900px) {
+            .svc-grid { grid-template-columns: repeat(2, 1fr); }
+            .discovery-list { grid-template-columns: 1fr; }
+            .tier-grid { grid-template-columns: repeat(2, 1fr); }
+            .member-head { padding-top: 88px; }
+        }
+        @media (max-width: 720px) {
+            .member-head { padding: 80px 0 20px; }
+            .poster-stage { margin-top: 18px; border-radius: 16px; }
+            .poster { height: 250px; }
+            .poster-body { padding: 20px 18px; }
+            .poster h3 { font-size: 19px; }
+            .poster-dots { right: 16px; bottom: 14px; }
+            .svc-grid { grid-template-columns: 1fr; gap: 14px; }
+            .svc-card { padding: 22px 20px; }
+            .svc-card p { min-height: 0; }
+            .account-card { padding: 20px; margin-top: 18px; }
+            .account-login { padding: 8px 14px; }
+            .account-avatar { width: 54px; height: 54px; }
+            .industry-thumb { width: 88px; height: 68px; }
+            .sheet-panel { max-height: 90vh; }
+            .sheet-body { max-height: 90vh; }
+            .sheet-hero { height: 168px; }
+            .footer-entry { padding-bottom: 30px; }
+        }
+        @media (min-width: 901px) {
+            .member-tabs { left: 50%; right: auto; transform: translateX(-50%); width: min(560px, 92vw); bottom: 20px; border: 1px solid var(--border); border-radius: 999px; padding: 6px 0; }
+            .mt-item { flex-direction: row; gap: 8px; justify-content: center; font-size: 12.5px; }
+            .mt-item svg { width: 18px; height: 18px; }
+        }
+        @media (min-width: 721px) {
+            .sheet-panel { left: 50%; right: auto; bottom: auto; top: 50%; width: min(620px, 92vw); max-height: 86vh; border-radius: 20px; transform: translate(-50%, -46%); }
+            .sheet.open .sheet-panel { transform: translate(-50%, -50%); }
+            .sheet-body { max-height: 86vh; }
+        }
+
+        /* ===== 导航子目录 ===== */
+        .nav-group { position: relative; }
+        .nav-group-row { display: flex; align-items: center; gap: 4px; }
+        .nav-caret { display: none; }
+        .nav-sub { display: none; }
+
+        /* ===== 会员入口徽标 ===== */
+        .coloury-btn .ce-logo { width: 26px; height: 26px; flex-shrink: 0; background: url("assets/emblem-white-26.png") center / contain no-repeat; }
+        .coloury-btn { padding-left: 22px; }
+
+        /* ===== 会员中心开屏（深蓝底 · 白色徽标 + 字标） ===== */
+        .splash { position: fixed; inset: 0; z-index: 3000; background: #1F3F66; display: none; flex-direction: column; align-items: center; justify-content: center; }
+        .splash.on { display: flex; }
+        .splash.out { opacity: 0; transition: opacity .34s ease; }
+        .splash-sphere { position: relative; width: 164px; height: 164px; opacity: 0; transform: translateZ(0); will-change: transform, opacity; }
+        .splash.on .splash-sphere { animation: spherePop .62s cubic-bezier(.2,.9,.25,1) both; }
+        .splash-glow { position: absolute; inset: -34%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,255,255,.11) 0%, rgba(255,255,255,.04) 46%, rgba(255,255,255,0) 68%); }
+        .splash-logo { position: absolute; inset: 0; background: url("assets/emblem-white.png") center / contain no-repeat; }
+        .splash-ring { position: absolute; inset: -14%; border-radius: 50%; opacity: 0; will-change: transform, opacity; transform: rotate(-130deg); background: conic-gradient(from 0deg, rgba(255,255,255,0) 0deg, rgba(255,255,255,.95) 20deg, rgba(255,255,255,0) 58deg, rgba(255,255,255,0) 360deg); -webkit-mask: radial-gradient(circle, rgba(0,0,0,0) 87%, #000 93%, #000 99.5%, rgba(0,0,0,0) 100%); mask: radial-gradient(circle, rgba(0,0,0,0) 87%, #000 93%, #000 99.5%, rgba(0,0,0,0) 100%); }
+        .splash.on .splash-ring { animation: ringSpin 1.05s cubic-bezier(.36,.66,.24,1) both; }
+        .splash-glint { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+        .splash-glint i { position: absolute; top: -20%; left: -62%; width: 38%; height: 140%; opacity: 0; will-change: transform, opacity; transform: rotate(18deg) translate3d(0,0,0); background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%); }
+        .splash.on .splash-glint i { animation: glintSweep 1s cubic-bezier(.45,0,.55,1) .16s both; }
+        .splash-word { width: 250px; height: 23px; margin-top: 36px; opacity: 0; transform: translate3d(0,10px,0); will-change: transform, opacity; background: url("assets/wordmark-coloury.png") center / contain no-repeat; }
+        .splash.on .splash-word { animation: wordUp .68s cubic-bezier(.2,.9,.25,1) .28s both; }
+        @keyframes wordUp { 0% { opacity: 0; transform: translate3d(0,10px,0); } 100% { opacity: 1; transform: translate3d(0,0,0); } }
+        @keyframes spherePop { 0% { opacity: 0; transform: scale(.86) rotate(-6deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+        @keyframes ringSpin { 0% { opacity: 0; transform: rotate(-130deg) scale(.72); } 18% { opacity: .95; } 100% { opacity: 0; transform: rotate(210deg) scale(1.06); } }
+        @keyframes glintSweep { 0% { opacity: 0; transform: rotate(18deg) translate3d(0,0,0); } 12% { opacity: .8; } 80% { opacity: .8; } 100% { opacity: 0; transform: rotate(18deg) translate3d(420%,0,0); } }
+
+        @media (max-width: 900px) {
+            .nav-menu { overflow-y: auto; }
+            .nav-group { width: 100%; }
+            .nav-group-row { width: 100%; justify-content: space-between; }
+            .nav-group-row > a { flex: 1; }
+            .nav-caret { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: #fff; cursor: pointer; flex-shrink: 0; }
+            .nav-caret span { width: 7px; height: 7px; margin-top: -3px; border-right: 1.5px solid var(--primary); border-bottom: 1.5px solid var(--primary); transform: rotate(45deg); transition: transform .3s; }
+            .nav-group.open .nav-caret span { margin-top: 3px; transform: rotate(-135deg); }
+            .nav-sub { display: none; flex-direction: column; gap: 14px; margin: 14px 0 0; padding: 10px 0 2px 14px; border-left: 1px solid var(--border); }
+            .nav-group.open .nav-sub { display: flex; animation: subIn .28s ease both; }
+            .nav-sub a { font-size: 13.5px !important; color: var(--text-gray) !important; }
+            .nav-sub a.active { color: var(--primary) !important; font-weight: 700; }
+        }
+        @keyframes subIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+
+        /* ===== 会员服务卡背景 ===== */
+        .svc-card { position: relative; border: 0; background: #10233a; overflow: hidden; isolation: isolate; }
+        .svc-card::before { content: ''; position: absolute; inset: 0; background-image: var(--bg); background-size: cover; background-position: center; filter: brightness(.78) saturate(1.05); transition: transform .7s cubic-bezier(.2,.7,.2,1); z-index: -2; }
+        .svc-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,20,34,0.55) 0%, rgba(9,20,34,0.66) 42%, rgba(9,20,34,0.9) 100%); z-index: -1; }
+        .svc-card:hover::before { transform: scale(1.07); }
+        .svc-card h3, .svc-card p, .svc-card .link-more { color: #fff; }
+        .svc-card .svc-en { color: rgba(255,255,255,0.62); }
+        .svc-card .svc-icon { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+        .svc-card .svc-tags span { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+        .svc-card .link-more { opacity: .92; }
+        .svc-card:hover .link-more { opacity: 1; }
+        @media (max-width: 1080px) and (min-width: 901px) {
+            .nav-menu { gap: 15px; }
+            .nav-menu a { font-size: 13px; }
+            .lang-switch { margin-left: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 会员中心开屏 ===== -->
+    <div class="splash" id="memberSplash" aria-hidden="true">
+        <div class="splash-sphere">
+            <span class="splash-glow"></span>
+            <span class="splash-logo"></span>
+            <span class="splash-ring"></span>
+            <span class="splash-glint"><i></i></span>
+        </div>
+        <div class="splash-word"></div>
+    </div>
+
+    <!-- ===== 导航 ===== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-backdrop" id="navBackdrop"></div>
+        <div class="container nav-inner">
+            <a href="#/home" class="brand">
+                <span class="brand-seal"></span>
+                <span class="brand-text">
+                    <span class="brand-logo">升云中国</span>
+                    <span class="brand-word" role="img" aria-label="SOARING CLOUD"></span>
+                </span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <div class="nav-group">
+                    <div class="nav-group-row">
+                        <a href="#/about">关于升云</a>
+                        <button class="nav-caret" type="button" aria-expanded="false" aria-label="展开子目录"><span></span></button>
+                    </div>
+                    <div class="nav-sub">
+                        <a href="#/business">产业介绍</a>
+                        <a href="#/brands">自有品牌</a>
+                        <a href="#/history">发展历程</a>
+                        <a href="#/culture">集团文化</a>
+                        <a href="#/governance">治理架构</a>
+                        <a href="#/csr">社会责任</a>
+                    </div>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-group-row">
+                        <a href="#/jobs">加入升云</a>
+                        <button class="nav-caret" type="button" aria-expanded="false" aria-label="展开子目录"><span></span></button>
+                    </div>
+                    <div class="nav-sub">
+                        <a href="#/social">社会招聘</a>
+                        <a href="#/campus">校园招聘</a>
+                    </div>
+                </div>
+                <a href="#/contact">联系我们</a>
+                <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+                    <span class="lang-label">Language</span>
+                    <button type="button" data-lang="zh">中文</button>
+                    <button type="button" data-lang="en">EN</button>
+                </div>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- ========== 首页 ========== -->
+    <section class="view active" id="view-home">
+        <div class="hero hero-home">
+            <div class="container hero-inner">
+                <div class="hero-tag">SOARINGCLOUD · 升云中国</div>
+                <h1 class="hero-cn">升云中国</h1>
+                <div class="hero-word" role="img" aria-label="SOARING CLOUD"></div>
+                <p>以实业报国，以创新致远。升云是一家以地产建筑、文化传媒和商贸零售等产业为核心的综合性商业集团，立足中国，布局全球。</p>
+            </div>
+            <button class="scroll-cue" id="scrollCue" type="button" aria-label="向下展开">
+                <span class="cue-text">向下展开</span>
+                <span class="cue-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+                </span>
+            </button>
+        </div>
+
+        <div class="home-entries" id="homeEntries">
+            <div class="container">
+                <div class="entry-grid">
+                    <a href="#/about" class="entry-card entry-about">
+                        <span class="card-bg"></span><span class="card-veil"></span>
+                        <div class="num">01 / 集团</div>
+                        <h3>关于升云</h3>
+                        <p>升云于 1984 年 5 月在中国苏州成立，是一家以地产建筑、文化传媒和商贸零售等产业为核心的综合性商业集团。1992 年升云开始推行全球化战略，目前已拥有遍布全球 60 多个国家和地区的完整产业链。</p>
+                        <span class="link-more">了解详情 ＞</span>
+                    </a>
+                    <a href="#/jobs" class="entry-card entry-jobs">
+                        <span class="card-bg"></span><span class="card-veil"></span>
+                        <div class="num">02 / 人才</div>
+                        <h3>加入升云</h3>
+                        <p>我们的员工创造非凡。员工是我们最宝贵的财富。没有员工的持续支持，我们就无法给顾客提供服务，因此，能够支持我们的员工，我们也感到十分骄傲。我们提供具有竞争力的薪酬福利、多元化的职业发展路径以及开放包容的工作环境，并通过培训和技能发展对我们的全体员工进行投资，帮助我们的员工走上成功的职业发展道路。升云期待与你携手相伴，共创未来。</p>
+                        <span class="link-more">了解详情 ＞</span>
+                    </a>
+                    <a href="#/contact" class="entry-card entry-contact">
+                        <span class="card-bg"></span><span class="card-veil"></span>
+                        <div class="num">03 / 联系</div>
+                        <h3 data-en="Contact us">联系我们</h3>
+                        <ul class="contact-mini">
+                            <li><span>总部地址</span>江苏省苏州市苏州工业园区承天路 13 号</li>
+                            <li><span>官方网站</span>www.soaringcloud.com</li>
+                            <li><span>电子邮箱</span>info@soaringcloud.com</li>
+                            <li><span>联系电话</span>0512-5055</li>
+                        </ul>
+                        <span class="link-more">查看联系方式 ＞</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 关于升云 ========== -->
+    <section class="view" id="view-about">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">About Us</span>
+                <h1>关于升云</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>关于升云</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>扎根苏州，走向世界的综合商业集团</h3>
+                        <p>升云于 1984 年 5 月在中国苏州成立，是一家以地产建筑、文化传媒和商贸零售等产业为核心的综合性商业集团。四十年来，集团始终以实业为本，在城市建设、文化内容与商业流通领域积累了完整的产业链与运营能力。</p>
+                        <p>1992 年，升云开始推行全球化战略，目前已拥有遍布全球 60 多个国家和地区的完整产业链，形成境内外业务相互支撑、协同发展的格局。</p>
+                        <div class="stats">
+                            <div class="stat"><div class="stat-num">1984</div><div class="stat-label">创立于苏州</div></div>
+                            <div class="stat"><div class="stat-num">60+</div><div class="stat-label">国家和地区</div></div>
+                            <div class="stat"><div class="stat-num">3大</div><div class="stat-label">核心产业板块</div></div>
+                        </div>
+                    </div>
+                    <div class="about-visual" role="img" aria-label="苏州城市天际线"></div>
+                </div>
+
+                <div class="sub-grid">
+                    <a href="#/history" class="sub-card">
+                        <h3>历史沿革</h3>
+                        <p>自 1984 年创立以来的关键节点与成长脉络。</p>
+                        <span class="link-more">进入 ＞</span>
+                    </a>
+                    <a href="#/business" class="sub-card">
+                        <h3>核心业务</h3>
+                        <p>地产建筑、文化传媒、商贸零售三大产业协同发展。</p>
+                        <span class="link-more">进入 ＞</span>
+                    </a>
+                    <a href="#/brands" class="sub-card">
+                        <h3>自有品牌</h3>
+                        <p>云锦天地、觅云集、天和国际酒店品牌矩阵。</p>
+                        <span class="link-more">进入 ＞</span>
+                    </a>
+                    <a href="#/governance" class="sub-card">
+                        <h3>治理架构</h3>
+                        <p>董事会与各专业委员会，规范透明高效决策。</p>
+                        <span class="link-more">进入 ＞</span>
+                    </a>
+                    <a href="#/culture" class="sub-card">
+                        <h3>集团文化</h3>
+                        <p>使命、愿景与价值观，引领集团长期前行。</p>
+                        <span class="link-more">进入 ＞</span>
+                    </a>
+                    <a href="#/csr" class="sub-card">
+                        <h3>社会责任</h3>
+                        <p>公益帮扶、教育投入与绿色低碳发展承诺。</p>
+                        <span class="link-more">进入 ＞</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 产业介绍 ========== -->
+    <section class="view" id="view-business">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Business</span>
+                <h1>产业介绍</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>产业介绍</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">三大核心产业</h2>
+                    <div class="divider"></div>
+                    <p class="section-desc">围绕城市发展与居民生活需求，构建相互赋能的产业协同体系。</p>
+                </div>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <div class="card-cover c-city"><span class="cover-tag">地产建筑</span></div>
+                        <div class="card-body">
+                            <h3>地产建筑</h3>
+                            <div class="card-en">REAL ESTATE &amp; CONSTRUCTION</div>
+                            <p>聚焦城市综合开发与空间营造，业务覆盖商业综合体、写字楼、高端住宅及配套公共建筑的投资、开发与运营管理。</p>
+                            <ul>
+                                <li>城市综合体与商业街区开发</li>
+                                <li>写字楼与产业园区运营</li>
+                                <li>工程建设与物业资产管理</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-cover c-wings"><span class="cover-tag">文化传媒</span></div>
+                        <div class="card-body">
+                            <h3>文化传媒</h3>
+                            <div class="card-en">CULTURE &amp; MEDIA</div>
+                            <p>以内容创意与文旅运营为核心，统筹品牌策划、会展活动、文化内容制作与城市文旅项目，传递品牌价值与城市文化。</p>
+                            <ul>
+                                <li>品牌策划与会展活动运营</li>
+                                <li>影视、图文等文化内容制作</li>
+                                <li>文旅项目与公共文化空间运营</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-cover c-lake"><span class="cover-tag">商贸零售</span></div>
+                        <div class="card-body">
+                            <h3>商贸零售</h3>
+                            <div class="card-en">COMMERCE &amp; RETAIL</div>
+                            <p>依托线下商业网络与线上即时零售渠道，连接品牌、商户与消费者，提供高品质商品与便捷的消费服务体验。</p>
+                            <ul>
+                                <li>商业招商与商户运营管理</li>
+                                <li>自有零售品牌觅云集即时零售</li>
+                                <li>供应链与会员服务体系</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 自有品牌 ========== -->
+    <section class="view" id="view-brands">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Our Brands</span>
+                <h1>自有品牌</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>自有品牌</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="card-grid two">
+                    <article class="info-card">
+                        <div class="card-cover c-lake"><span class="cover-tag">云锦天地 · 商业综合体</span></div>
+                        <div class="card-body">
+                            <h3>云锦天地</h3>
+                            <div class="card-en">YUNJIN TIANDI</div>
+                            <p>云锦天地是中国著名商业地产品牌，从 2000 年至今，已发展成为集社交、文化、旅游、美食、娱乐、购物于一体的综合性商业中心。截至 2024 年底，已在全国 31 个省、自治区、直辖市的 423 个城市开业 913 家云锦天地商业广场。2012 年，推出旗下自有零售品牌觅云集，致力为顾客提供高品质的即时零售。</p>
+                            <ul>
+                                <li>913 家商业广场 · 覆盖 423 城</li>
+                                <li>旗下即时零售品牌：觅云集</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-cover c-gold"><span class="cover-tag">天和国际酒店 · 高端旅居</span></div>
+                        <div class="card-body">
+                            <h3>天和国际酒店</h3>
+                            <div class="card-en">TIANHE INTERNATIONAL HOTELS</div>
+                            <p>1992 年，升云推出天和国际酒店品牌，带来中国高端酒店的一场革命。我们以立足本土、迎接世界为追求，致力于为宾客打造具有中国特色的奢华体验。</p>
+                            <ul>
+                                <li>高端酒店与精品旅居运营</li>
+                                <li>中式文化与国际服务融合</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 发展历程 ========== -->
+    <section class="view" id="view-history">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Milestones</span>
+                <h1>发展历程</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>发展历程</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="timeline">
+                    <div class="tl-item"><div class="tl-year">1984 年 5 月</div><div class="tl-text">升云在中国苏州成立，奠定集团实业根基。</div></div>
+                    <div class="tl-item"><div class="tl-year">1992 年</div><div class="tl-text">开始推行全球化战略；同年推出天和国际酒店品牌，进入高端旅居领域。</div></div>
+                    <div class="tl-item"><div class="tl-year">2000 年</div><div class="tl-text">创立商业地产品牌云锦天地，布局集购物、餐饮、休闲、文化于一体的综合性商业中心。</div></div>
+                    <div class="tl-item"><div class="tl-year">2012 年</div><div class="tl-text">推出旗下自有零售品牌觅云集，布局高品质即时零售业务。</div></div>
+                    <div class="tl-item"><div class="tl-year">2024 年底</div><div class="tl-text">云锦天地已在全国 423 个城市开业 913 家商业广场，商业网络进一步完善。</div></div>
+                    <div class="tl-item"><div class="tl-year">2025 年</div><div class="tl-text">集团承诺于 2030 年前实现自身运营层面碳中和，持续推进绿色发展。</div></div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 集团文化 ========== -->
+    <section class="view" id="view-culture">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Our Culture</span>
+                <h1>集团文化</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>集团文化</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="culture-grid">
+                    <div class="culture-item"><div class="culture-icon">◎</div><h3>使命</h3><p>以实业报国，以创新致远。</p></div>
+                    <div class="culture-item"><div class="culture-icon">◇</div><h3>愿景</h3><p>成为助力社会主义现代化建设的百年企业。</p></div>
+                    <div class="culture-item"><div class="culture-icon">✦</div><h3>价值观</h3><p>为民、立信、博远、进取。</p></div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 治理架构 ========== -->
+    <section class="view" id="view-governance">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Governance</span>
+                <h1>治理架构</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>治理架构</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="gov-wrap">
+                    <p>集团建立了规范、透明、高效的现代企业治理结构。董事会下设多个专业委员会，确保决策科学、风险可控。</p>
+                    <div class="gov-board">董事会</div>
+                    <div class="gov-committees">
+                        <div class="committee"><h4>战略委员会</h4><p>审议集团发展战略与重大投资方向。</p></div>
+                        <div class="committee"><h4>审计委员会</h4><p>监督财务报告、内控与风险合规。</p></div>
+                        <div class="committee"><h4>提名与薪酬委员会</h4><p>负责董事、高管提名与薪酬考核。</p></div>
+                        <div class="committee"><h4>ESG 委员会</h4><p>统筹环境、社会与治理相关事项。</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 社会责任 ========== -->
+    <section class="view" id="view-csr">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Social Responsibility</span>
+                <h1>社会责任</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>社会责任</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="csr-grid">
+                    <div class="csr-stat"><div class="num">70 亿元</div><div class="label">累计慈善捐赠</div></div>
+                    <div class="csr-stat"><div class="num">逾 10 万人</div><div class="label">资助贫困学子</div></div>
+                    <div class="csr-stat"><div class="num">200 余所</div><div class="label">援建希望小学</div></div>
+                </div>
+                <p class="csr-note" data-i18n-html="CSR_NOTE">升云集团始终秉持“取之于社会、用之于社会”的理念，在教育、扶贫、救灾、环保等领域持续投入。集团设立的<strong>“升云公益基金会”</strong>长期帮扶困难群体；2025 年，集团承诺于 <strong>2030 年前</strong>实现自身运营层面碳中和。</p>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 加入升云（招聘总览） ========== -->
+    <section class="view" id="view-jobs">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Careers</span>
+                <h1>加入升云</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>加入升云</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="hire-grid">
+                    <a href="#/social" class="hire-card">
+                        <h3>社会招聘</h3>
+                        <div class="card-en">SOCIAL RECRUITMENT</div>
+                        <p>面向具备工作经验的求职者，按区域目录浏览地产、商业、职能等各类在招岗位，查看职责与任职要求。</p>
+                        <span class="link-more">进入社会招聘 ＞</span>
+                    </a>
+                    <a href="#/campus" class="hire-card">
+                        <h3>校园招聘</h3>
+                        <div class="card-en">CAMPUS RECRUITMENT</div>
+                        <p>面向应届毕业生与实习生，提供管培生计划、岗位实训与导师带教，助力青年人才在升云成长起步。</p>
+                        <span class="link-more">进入校园招聘 ＞</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 社会招聘（目录） ========== -->
+    <section class="view" id="view-social">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Social Recruitment</span>
+                <h1>社会招聘</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span><a href="#/jobs">加入升云</a><span>＞</span>社会招聘</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="org-layout">
+                    <aside class="org-tree" id="orgTree"></aside>
+                    <div class="org-panel">
+                        <div class="org-crumb" id="orgCrumb">升云中国</div>
+                        <div class="org-panel-title" id="orgPanelTitle">全部在招岗位</div>
+                        <div id="jobList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 校园招聘 ========== -->
+    <section class="view" id="view-campus">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Campus Recruitment</span>
+                <h1>校园招聘</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span><a href="#/jobs">加入升云</a><span>＞</span>校园招聘</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">青年人才培养计划</h2>
+                    <div class="divider"></div>
+                    <p class="section-desc">面向应届毕业生与在校实习生，轮岗实训、导师带教、专项培训并行，打通从校园到职场的成长路径。</p>
+                </div>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <div class="card-body">
+                            <h3>综合管培生</h3>
+                            <div class="card-en">MANAGEMENT TRAINEE</div>
+                            <p>面向应届本科及以上毕业生，在商业运营、地产开发、职能管理等方向轮岗培养，考核合格后进入业务骨干梯队。</p>
+                            <ul>
+                                <li>跨部门轮岗与项目实战</li>
+                                <li>专属导师与年度培养计划</li>
+                                <li>清晰的职级晋升路径</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-body">
+                            <h3>商业运营实习生</h3>
+                            <div class="card-en">RETAIL OPERATION INTERN</div>
+                            <p>参与云锦天地商业综合体的商户对接、活动执行与现场运营，积累商业地产一线经验。</p>
+                            <ul>
+                                <li>商户与活动事务协助</li>
+                                <li>数据整理与运营分析支持</li>
+                                <li>表现优异可转正录用</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-body">
+                            <h3>职能管培生</h3>
+                            <div class="card-en">FUNCTIONAL TRAINEE</div>
+                            <p>覆盖人力资源、财务、行政、品牌公关等职能方向，在专业岗位上完成系统训练与能力沉淀。</p>
+                            <ul>
+                                <li>专业岗位在岗实训</li>
+                                <li>Office 与业务工具培训</li>
+                                <li>校招直通面试通道</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="org-layout">
+                    <aside class="org-tree" id="campTree"></aside>
+                    <div class="org-panel">
+                        <div class="org-crumb" id="campCrumb">升云中国</div>
+                        <div class="org-panel-title" id="campPanelTitle">全部校招岗位</div>
+                        <div id="campList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 岗位详情 ========== -->
+    <section class="view" id="view-job">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Job Detail</span>
+                <h1>岗位详情</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span><a href="#/jobs">加入升云</a><span>＞</span><a id="crumbBoard" href="#/social">社会招聘</a><span>＞</span><span id="crumbJob">岗位</span></div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="detail-card" id="jobDetail"></div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== 联系我们 ========== -->
+    <section class="view" id="view-contact">
+        <div class="page-head">
+            <div class="container">
+                <span class="section-tag">Contact Us</span>
+                <h1>联系我们</h1>
+                <div class="crumb"><a href="#/home">首页</a><span>＞</span>联系我们</div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>与升云取得联系</h3>
+                        <div class="contact-line"><span class="ico">总部地址</span><span>江苏省苏州市吴中区苏州工业园区承天路 13 号</span></div>
+                        <div class="contact-line"><span class="ico">联系电话</span><span>0512-5055</span></div>
+                        <div class="contact-line"><span class="ico">官方网站</span><span>www.soaringcloud.com</span></div>
+                    </div>
+                    <div class="contact-card">
+                        <h4>商务合作 / 品牌咨询 / 人才加入</h4>
+                        <p>无论您来自哪一领域，欢迎通过总部联系方式与升云集团取得联系，我们期待与您沟通。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-entry">
+                <a href="#/member" class="coloury-btn">
+                    <span class="ce-logo" role="img" aria-label="云际虹彩汇"></span>
+                    <span class="ce-name">云际虹彩汇</span>
+                    <span class="ce-en">COLOURY</span>
+                    <span class="ce-arrow">→</span>
+                </a>
+                <div class="ce-hint">会员中心</div>
+            </div>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="footer-seal"></span>
+                    <span class="footer-word" role="img" aria-label="SOARING CLOUD"></span>
+                </div>
+                <div class="footer-links">
+                    <a href="#/home">网站地图</a>
+                    <a href="#/home">隐私政策</a>
+                    <a href="#/home">法律声明</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>©2023 升云集团（中国）有限公司</div>
+                <div>苏ICP备150552023号</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== 会员中心 ========== -->
+    <section class="view" id="view-member">
+        <div class="member-shell">
+            <header class="member-head">
+                <div class="container">
+                    <div class="member-head-row">
+                        <div>
+                            <div class="member-eyebrow">SOARING COLOURY</div>
+                            <h1>会员中心</h1>
+                        </div>
+                        <a href="#/home" class="member-back">‹ <span>返回官网</span></a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 会员首页 -->
+            <div class="member-pane active" id="pane-home">
+                <div class="container">
+                    <div class="poster-stage" id="posterStage">
+                        <div class="poster-track" id="posterTrack">
+                            <article class="poster p-a">
+                                <span class="poster-veil"></span>
+                                <div class="poster-body">
+                                    <span class="poster-tag">会员专享</span>
+                                    <h3>云端之约 · 2026 春季会员品鉴会</h3>
+                                    <div class="poster-meta"><span>2026.03.21</span><i></i><span>天和国际酒店 · 苏州</span></div>
+                                </div>
+                            </article>
+                            <article class="poster p-b">
+                                <span class="poster-veil"></span>
+                                <div class="poster-body">
+                                    <span class="poster-tag">城市活动</span>
+                                    <h3>云际夜市 · 湖滨光影季</h3>
+                                    <div class="poster-meta"><span>2026.04.05</span><i></i><span>云锦天地湖滨中心</span></div>
+                                </div>
+                            </article>
+                            <article class="poster p-c">
+                                <span class="poster-veil"></span>
+                                <div class="poster-body">
+                                    <span class="poster-tag">艺术季</span>
+                                    <h3>虹彩艺术季 · 云想衣裳大秀</h3>
+                                    <div class="poster-meta"><span>2026.04.18</span><i></i><span>云想衣裳艺术中心</span></div>
+                                </div>
+                            </article>
+                            <article class="poster p-d">
+                                <span class="poster-veil"></span>
+                                <div class="poster-body">
+                                    <span class="poster-tag">音乐现场</span>
+                                    <h3>霞光音乐会 · 湖畔交响夜</h3>
+                                    <div class="poster-meta"><span>2026.05.01</span><i></i><span>湖滨广场</span></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="poster-dots" id="posterDots"></div>
+                    </div>
+
+                    <div class="svc-grid">
+                        <article class="svc-card" data-open="tianhe" style="--bg:url(assets/card-stay.jpg)">
+                            <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v11"/><path d="M14 11h5a2 2 0 0 1 2 2v5"/><path d="M3 18h18"/><path d="M7 10h5"/></svg></div>
+                            <h3>旅居</h3>
+                            <div class="svc-en">STAY</div>
+                            <p>选择升云，为您的旅行提供奢享体验。</p>
+                            <div class="svc-tags"><span>城市度假</span><span>湖景套房</span><span>会员礼遇</span></div>
+                            <span class="link-more">了解详情 ＞</span>
+                        </article>
+                        <article class="svc-card" data-open="yunjin" style="--bg:url(assets/card-shopping.jpg)">
+                            <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+                            <h3>购物</h3>
+                            <div class="svc-en">SHOPPING</div>
+                            <p>一站式商业综合体 · 畅游无忧 · 臻选自营</p>
+                            <div class="svc-tags"><span>云锦天地</span><span>觅云集</span><span>会员折扣</span></div>
+                            <span class="link-more">了解详情 ＞</span>
+                        </article>
+                        <article class="svc-card" data-open="yunxiang" style="--bg:url(assets/card-skyline.jpg)">
+                            <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="19" cy="16" r="2.4"/></svg></div>
+                            <h3>娱乐</h3>
+                            <div class="svc-en">LEISURE</div>
+                            <p>云想衣裳官方商城与动态订阅</p>
+                            <div class="svc-tags"><span>上新订阅</span><span>直播预览</span><span>限量联名</span></div>
+                            <span class="link-more">了解详情 ＞</span>
+                        </article>
+                        <article class="svc-card" data-open="coloury" style="--bg:url(assets/card-river.jpg)">
+                            <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><circle cx="12" cy="12" r="3.4"/></svg></div>
+                            <h3>其他</h3>
+                            <div class="svc-en">MORE</div>
+                            <p>联动会员与更多子品牌权益</p>
+                            <div class="svc-tags"><span>跨界联名</span><span>积分互通</span><span>专属客服</span></div>
+                            <span class="link-more">了解详情 ＞</span>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 发现 -->
+            <div class="member-pane" id="pane-discovery">
+                <div class="container">
+                    <div class="member-section-head">
+                        <div>
+                            <h2>最近在你身边的升云系产业</h2>
+                            <p>按距离为你推荐，点击查看详情</p>
+                        </div>
+                    </div>
+                    <div class="discovery-list" id="discoveryList"></div>
+                </div>
+            </div>
+
+            <!-- 会员 -->
+            <div class="member-pane" id="pane-account">
+                <div class="container">
+                    <div class="account-card">
+                        <div class="account-top">
+                            <div class="account-avatar"></div>
+                            <div class="account-id">
+                                <div class="account-name" id="accName" data-noi18n>未登录</div>
+                                <div class="account-sub" id="accSub">登录后同步会员等级与彩云点</div>
+                            </div>
+                            <button class="account-login" type="button" id="accAuthBtn">登录 / 注册</button>
+                        </div>
+                        <div class="account-rows">
+                            <div class="account-row"><span class="k">会员等级</span><span class="v" id="accLevel" data-noi18n>-</span></div>
+                            <div class="account-row"><span class="k">彩云点</span><span class="v" id="accPoints" data-noi18n>-</span></div>
+                        </div>
+                    </div>
+
+                    <div class="acc-menu">
+                        <button class="acc-item" type="button" data-acc="level">
+                            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M5 18l-1.4-7.2 4.4 3 4-5.8 4 5.8 4.4-3L19 18"/><circle cx="12" cy="6" r="1.6"/></svg></span>
+                            <span class="acc-txt"><b>会员等级</b><em id="accLevelNote" data-noi18n>烟岚卡 MIST MEMBER · 成长值 0</em></span>
+                            <span class="acc-arrow">›</span>
+                        </button>
+                        <button class="acc-item" type="button" data-acc="points">
+                            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.6 9.8h3.6a1.9 1.9 0 010 3.8H9.6"/></svg></span>
+                            <span class="acc-txt"><b>彩云点</b><em id="accPointNote" data-noi18n>当前 0 点</em></span>
+                            <span class="acc-arrow">›</span>
+                        </button>
+                        <button class="acc-item" type="button" data-acc="help">
+                            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.2 2.2 0 114 1.4c-.8.8-1.8 1.2-1.8 2.6"/><path d="M12 17h.01"/></svg></span>
+                            <span class="acc-txt"><b>帮助</b><em>会员权益与常见问题</em></span>
+                            <span class="acc-arrow">›</span>
+                        </button>
+                        <button class="acc-item" type="button" data-acc="settings">
+                            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.6l1.9 1.1M17.2 15.3l1.9 1.1M4.9 16.4l1.9-1.1M17.2 8.7l1.9-1.1"/></svg></span>
+                            <span class="acc-txt"><b>设置</b><em>账号与偏好</em></span>
+                            <span class="acc-arrow">›</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="member-tabs" id="memberTabs">
+            <a href="#/member" class="mt-item active" data-tab="home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+                <span>首页</span>
+            </a>
+            <a href="#/member/discovery" class="mt-item" data-tab="discovery">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2Z"/></svg>
+                <span>发现</span>
+            </a>
+            <a href="#/member/account" class="mt-item" data-tab="account">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>
+                <span>会员</span>
+            </a>
+        </nav>
+
+        <div class="sheet" id="accSheet">
+            <div class="sheet-backdrop" data-close></div>
+            <div class="sheet-panel" role="dialog" aria-modal="true">
+                <button class="sheet-close" type="button" data-close aria-label="关闭">×</button>
+                <div class="sheet-body">
+                    <div class="sheet-content" id="accSheetBody"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sheet" id="industrySheet">
+            <div class="sheet-backdrop" data-close></div>
+            <div class="sheet-panel" role="dialog" aria-modal="true">
+                <button class="sheet-close" type="button" data-close aria-label="关闭">×</button>
+                <div class="sheet-body" id="industryBody"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ============================================================
+        //  升云中国官网 · 交互脚本
+        //  1) 首页首屏 + 向下箭头展开三张入口卡
+        //  2) 中英文语言切换（静态文案 + 招聘数据全部双语）
+        // ============================================================
+
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const norm = s => String(s).replace(/\s+/g, ' ').trim();
+
+        let lang = 'zh';
+        try {
+            const saved = localStorage.getItem('sc-lang');
+            if (saved === 'en' || saved === 'zh') lang = saved;
+        } catch (e) {}
+
+        // ===== 组织目录：全国 → 区域 → 地区 =====
+        const REGIONS = [
+            { id: 'east', name: '华东区域', name_en: 'East China', areas: [
+                { id: 'sunan', name: '苏南地区', name_en: 'Southern Jiangsu', company: '苏州升云投资控股有限公司', company_en: 'Suzhou SoaringCloud Investment Holding Co., Ltd.' },
+                { id: 'suzhong', name: '苏中地区', name_en: 'Central Jiangsu', company: '南通升云置业有限公司', company_en: 'Nantong SoaringCloud Real Estate Co., Ltd.' },
+                { id: 'zhebei', name: '浙北地区', name_en: 'Northern Zhejiang', company: '杭州升云商业管理有限公司', company_en: 'Hangzhou SoaringCloud Commercial Management Co., Ltd.' }
+            ]},
+            { id: 'north', name: '华北区域', name_en: 'North China', areas: [
+                { id: 'jjj', name: '京津冀地区', name_en: 'Beijing-Tianjin-Hebei', company: '北京升云投资发展有限公司', company_en: 'Beijing SoaringCloud Investment Development Co., Ltd.' },
+                { id: 'shandong', name: '山东地区', name_en: 'Shandong', company: '济南升云建设工程有限公司', company_en: 'Jinan SoaringCloud Construction Engineering Co., Ltd.' }
+            ]},
+            { id: 'south', name: '华南区域', name_en: 'South China', areas: [
+                { id: 'prd', name: '珠三角地区', name_en: 'Pearl River Delta', company: '广州升云品牌管理有限公司', company_en: 'Guangzhou SoaringCloud Brand Management Co., Ltd.' },
+                { id: 'minnan', name: '闽南地区', name_en: 'Southern Fujian', company: '厦门升云商业运营有限公司', company_en: 'Xiamen SoaringCloud Commercial Operations Co., Ltd.' }
+            ]},
+            { id: 'central', name: '华中区域', name_en: 'Central China', areas: [
+                { id: 'wuhan', name: '武汉城市圈', name_en: 'Wuhan Metropolitan Area', company: '武汉升云物业服务有限公司', company_en: 'Wuhan SoaringCloud Property Services Co., Ltd.' },
+                { id: 'changsha', name: '长株潭地区', name_en: 'Changsha-Zhuzhou-Xiangtan', company: '长沙升云行政服务有限公司', company_en: 'Changsha SoaringCloud Administrative Services Co., Ltd.' }
+            ]},
+            { id: 'sw', name: '西南区域', name_en: 'Southwest China', areas: [
+                { id: 'chengyu', name: '成渝地区', name_en: 'Chengdu-Chongqing', company: '成都升云人力资源有限公司', company_en: 'Chengdu SoaringCloud Human Resources Co., Ltd.' },
+                { id: 'dianzhong', name: '滇中地区', name_en: 'Central Yunnan', company: '昆明升云市场推广有限公司', company_en: 'Kunming SoaringCloud Marketing Co., Ltd.' }
+            ]},
+            { id: 'nw', name: '西北区域', name_en: 'Northwest China', areas: [
+                { id: 'guanzhong', name: '关中地区', name_en: 'Guanzhong', company: '西安升云行政事务有限公司', company_en: "Xi'an SoaringCloud Administrative Affairs Co., Ltd." }
+            ]},
+            { id: 'ne', name: '东北区域', name_en: 'Northeast China', areas: [
+                { id: 'liaozhongnan', name: '辽中南地区', name_en: 'Central-South Liaoning', company: '沈阳升云工程管理有限公司', company_en: 'Shenyang SoaringCloud Engineering Management Co., Ltd.' }
+            ]}
+        ];
+
+        const AREA_MAP = {};
+        REGIONS.forEach(r => r.areas.forEach(a => AREA_MAP[a.id] = { ...a, region: r.name, region_en: r.name_en }));
+
+        // ===== 社会招聘岗位 =====
+        const JOBS = [
+            {
+                slug: 'assistant', area: 'sunan', title: '人事行政助理',
+                tags: ['应届可投', '本科及以上', '职能支持'],
+                duties: [
+                    '招聘配置管理：应聘人员的简历筛选、邀约，接待；协助完成员工入职、异动、离职手续办理和合同管理，建立、管理员工人事档案；',
+                    '人事综合管理：线上人事系统流程提报和相关数据的更新维护；员工考勤管理、薪酬计发、社保核算、员工关系维护；',
+                    '员工培训管理：组织实施员工培训、团建活动、义工活动等；',
+                    '员工考核管理：组织各级员工完成全员履职及各项专项考核；',
+                    '公司行政管理：会议管理、资产采购、行政档案管理，公章、证照、档案、办公车辆管理等行政工作。'
+                ],
+                requirements: [
+                    '应届毕业生，统招本科及以上学历，专业不限；',
+                    '责任心强，沟通表达能力强、善于交际；',
+                    '熟练使用 MS Office、Auto CAD 等软件；',
+                    '有学生社团、学生会、班级干部经历者优先。'
+                ],
+                en: {
+                    title: 'HR & Administration Assistant',
+                    tags: ['Open to graduates', "Bachelor's or above", 'Functional support'],
+                    duties: [
+                        'Recruitment: screen and invite candidates and receive visitors; support onboarding, transfers, exits, contract management and personnel files.',
+                        'HR operations: submit requests in the online HR system and maintain data; attendance, payroll, social insurance and employee relations.',
+                        'Training: organise staff training, team building and volunteering activities.',
+                        'Performance: coordinate all-staff and special appraisal cycles.',
+                        'Administration: meeting management, procurement, administrative archives, seals, licences, files and company vehicles.'
+                    ],
+                    requirements: [
+                        'Fresh graduate, full-time bachelor degree or above, any major.',
+                        'Strong sense of responsibility and communication skills.',
+                        'Proficient in MS Office and AutoCAD.',
+                        'Experience in student societies, student unions or class leadership preferred.'
+                    ]
+                }
+            },
+            {
+                slug: 'manager', area: 'sunan', title: '人事行政主管',
+                tags: ['三年以上经验', '大专及以上', '管理岗'],
+                duties: [
+                    '全面负责人力资源行政部的各项管理工作；',
+                    '负责组织制订公司年度人力计划，制定并执行人员招募；',
+                    '负责公司日常安全、后勤等事务管理，协调公司与各级政府部门之间的事务及关系；',
+                    '对公司人力状况及各职务定期进行分析，不断修订及完善公司各级岗位职务绩效管理制度；',
+                    '完善公司薪资、员工福利、日常管理，管理并完善人事档案，督导办理员工保险、劳动用工手续等。'
+                ],
+                requirements: [
+                    '大专及以上学历，人力资源管理、行政管理、企业管理相关专业；',
+                    '熟练掌握 Office 办公软件；',
+                    '三年以上人力资源、行政管理或相关工作经验；',
+                    '认同升云企业文化；有良好的职业操守，严格遵守国家法律法规，执行企业各种规章制度；作风正派、廉洁奉公、严于自律；工作严谨、认真负责；严格遵守保密制度。'
+                ],
+                en: {
+                    title: 'HR & Administration Supervisor',
+                    tags: ['3+ years', 'College diploma or above', 'Managerial'],
+                    duties: [
+                        'Take overall charge of the human resources and administration department.',
+                        'Organise annual manpower planning and lead recruitment delivery.',
+                        'Manage daily security and logistics, and coordinate with government bodies at all levels.',
+                        'Analyse manpower and roles, and keep improving performance management rules at every level.',
+                        'Improve pay, benefits and daily administration; manage personnel files and oversee insurance and labour procedures.'
+                    ],
+                    requirements: [
+                        'College diploma or above in HR management, administration or business management.',
+                        'Proficient with Office software.',
+                        '3+ years in HR, administration or a related field.',
+                        "Aligned with SoaringCloud's culture; strong professional ethics, law-abiding, self-disciplined, meticulous and strictly confidential."
+                    ]
+                }
+            },
+            {
+                slug: 'leasing', area: 'suzhong', title: '招商运营专员',
+                tags: ['商业地产', '本科及以上'],
+                duties: [
+                    '协助商业综合体品牌招商与商户对接，跟进租赁合同洽谈与落地；',
+                    '负责商户日常运营沟通、租金台账维护与活动配合。'
+                ],
+                requirements: [
+                    '市场营销、工商管理相关专业优先；',
+                    '具备良好的沟通谈判能力与服务意识。'
+                ],
+                en: {
+                    title: 'Leasing & Operations Specialist',
+                    tags: ['Commercial real estate', "Bachelor's or above"],
+                    duties: [
+                        'Support brand leasing and merchant liaison for commercial complexes, and follow lease negotiations through to signing.',
+                        'Handle daily merchant communication, rent ledgers and campaign coordination.'
+                    ],
+                    requirements: [
+                        'Marketing or business administration preferred.',
+                        'Strong negotiation skills and a service mindset.'
+                    ]
+                }
+            },
+            {
+                slug: 'supervisor-mijiyun', area: 'zhebei', title: '觅云集门店督导',
+                tags: ['即时零售', '零售管理'],
+                duties: [
+                    '巡查觅云集线下门店运营标准，指导商品陈列与服务规范；',
+                    '跟踪门店销售数据，协助完成补货、促销与人员带教。'
+                ],
+                requirements: [
+                    '有零售连锁或快消行业实习经验优先；',
+                    '执行力强，能够适应区域内门店走动管理。'
+                ],
+                en: {
+                    title: 'Miyunji Store Supervisor',
+                    tags: ['Instant retail', 'Retail management'],
+                    duties: [
+                        'Inspect Miyunji stores against operating standards and coach teams on display and service.',
+                        'Track store sales data and support replenishment, promotions and staff coaching.'
+                    ],
+                    requirements: [
+                        'Retail chain or FMCG internship experience preferred.',
+                        'Strong execution and comfortable with mobile store management across the region.'
+                    ]
+                }
+            },
+            {
+                slug: 'investment', area: 'jjj', title: '投资拓展经理',
+                tags: ['投资发展', '三年以上经验'],
+                duties: [
+                    '跟踪城市更新与商业用地机会，开展项目研判与前期洽谈；',
+                    '搭建合作方资源网络，撰写投资分析与拓展方案。'
+                ],
+                requirements: [
+                    '投资、地产、金融相关背景，熟悉项目测算；',
+                    '具备独立商务谈判与跨部门协调能力。'
+                ],
+                en: {
+                    title: 'Investment Development Manager',
+                    tags: ['Investment', '3+ years'],
+                    duties: [
+                        'Track urban renewal and commercial land opportunities, assess projects and lead early negotiations.',
+                        'Build a partner network and write investment analyses and expansion plans.'
+                    ],
+                    requirements: [
+                        'Background in investment, real estate or finance; familiar with project modelling.',
+                        'Able to negotiate independently and coordinate across departments.'
+                    ]
+                }
+            },
+            {
+                slug: 'engineer-supervisor', area: 'shandong', title: '工程监理',
+                tags: ['工程建设'],
+                duties: [
+                    '跟进项目施工质量、进度与安全管理，核对图纸与现场进度；',
+                    '整理工程报验资料，协调施工、设计与物业方。'
+                ],
+                requirements: [
+                    '工程管理或土木相关专业，持相关证书优先；',
+                    '严谨细致，能驻场工作。'
+                ],
+                en: {
+                    title: 'Engineering Supervisor',
+                    tags: ['Construction'],
+                    duties: [
+                        'Monitor construction quality, schedule and safety, and check drawings against site progress.',
+                        'Compile inspection documentation and coordinate contractors, designers and property teams.'
+                    ],
+                    requirements: [
+                        'Engineering management or civil engineering; relevant certification preferred.',
+                        'Meticulous and able to work on site.'
+                    ]
+                }
+            },
+            {
+                slug: 'pr', area: 'prd', title: '品牌公关专员',
+                tags: ['文化传媒', '本科及以上'],
+                duties: [
+                    '负责品牌传播内容、媒体对接与公关活动策划执行；',
+                    '监测品牌舆情，协助撰写新闻通稿与活动物料。'
+                ],
+                requirements: [
+                    '中文、新闻、传播相关专业优先；',
+                    '文笔良好，熟悉新媒体平台运营。'
+                ],
+                en: {
+                    title: 'Brand & PR Specialist',
+                    tags: ['Culture & media', "Bachelor's or above"],
+                    duties: [
+                        'Produce brand communication content, handle media relations and plan and execute PR events.',
+                        'Monitor brand sentiment and help draft press releases and campaign materials.'
+                    ],
+                    requirements: [
+                        'Chinese, journalism or communications preferred.',
+                        'Strong writing skills and familiarity with new-media platforms.'
+                    ]
+                }
+            },
+            {
+                slug: 'leasing-lead', area: 'minnan', title: '商业招商主管',
+                tags: ['商业地产', '管理岗'],
+                duties: [
+                    '统筹区域商业项目品牌组合与招商节奏，带队完成招商目标；',
+                    '维护重点商户与渠道资源，评估品牌落位与租金收益。'
+                ],
+                requirements: [
+                    '五年以上商业招商经验，有品牌资源优先；',
+                    '具备团队管理与目标推进能力。'
+                ],
+                en: {
+                    title: 'Commercial Leasing Supervisor',
+                    tags: ['Commercial real estate', 'Managerial'],
+                    duties: [
+                        'Plan the brand mix and leasing pace for regional projects and lead the team to its targets.',
+                        'Maintain key merchant and channel relationships; assess brand placement and rental yield.'
+                    ],
+                    requirements: [
+                        '5+ years in commercial leasing; brand resources preferred.',
+                        'Team management and strong target delivery.'
+                    ]
+                }
+            },
+            {
+                slug: 'property-lead', area: 'wuhan', title: '物业主管',
+                tags: ['物业管理'],
+                duties: [
+                    '负责项目物业团队排班、日常服务品质与费用收缴管理；',
+                    '处理客户投诉与公共设施报修协调，维护现场秩序。'
+                ],
+                requirements: [
+                    '有写字楼或综合体物业主管经验；',
+                    '责任心强，善于沟通协调。'
+                ],
+                en: {
+                    title: 'Property Supervisor',
+                    tags: ['Property management'],
+                    duties: [
+                        'Manage property team rosters, daily service quality and fee collection.',
+                        'Handle customer complaints and repair coordination, and maintain order on site.'
+                    ],
+                    requirements: [
+                        'Experience supervising office or complex property teams.',
+                        'Responsible and good at communication and coordination.'
+                    ]
+                }
+            },
+            {
+                slug: 'accountant', area: 'changsha', title: '财务会计',
+                tags: ['财务职能'],
+                duties: [
+                    '负责凭证录入、账务核算、发票管理与月度报表编制；',
+                    '配合税务申报、费用审核与年度审计工作。'
+                ],
+                requirements: [
+                    '财会相关专业，熟悉财务软件与办公表格；',
+                    '工作细致，具备良好的职业操守。'
+                ],
+                en: {
+                    title: 'Accountant',
+                    tags: ['Finance'],
+                    duties: [
+                        'Handle voucher entry, accounting, invoice management and monthly reporting.',
+                        'Support tax filing, expense review and the annual audit.'
+                    ],
+                    requirements: [
+                        'Accounting background; familiar with finance software and spreadsheets.',
+                        'Detail-oriented with strong professional ethics.'
+                    ]
+                }
+            },
+            {
+                slug: 'hr-specialist', area: 'chengyu', title: '人力资源专员',
+                tags: ['人力资源'],
+                duties: [
+                    '负责招聘渠道维护、简历筛选与面试安排；',
+                    '协助员工入离职、档案、考勤与培训事务。'
+                ],
+                requirements: [
+                    '人力资源、心理学相关专业优先；',
+                    '亲和力好，沟通耐心细致。'
+                ],
+                en: {
+                    title: 'HR Specialist',
+                    tags: ['Human resources'],
+                    duties: [
+                        'Maintain recruitment channels, screen CVs and schedule interviews.',
+                        'Support onboarding, exits, personnel files, attendance and training.'
+                    ],
+                    requirements: [
+                        'HR or psychology background preferred.',
+                        'Approachable, patient and detail-oriented.'
+                    ]
+                }
+            },
+            {
+                slug: 'marketing', area: 'dianzhong', title: '市场推广专员',
+                tags: ['市场拓展'],
+                duties: [
+                    '执行区域市场推广活动与渠道拓展，收集客户与竞品信息；',
+                    '协助策划本地促销、社群与线上引流活动。'
+                ],
+                requirements: [
+                    '性格开朗，抗压能力强；',
+                    '有地推或市场活动经验优先。'
+                ],
+                en: {
+                    title: 'Marketing Specialist',
+                    tags: ['Market development'],
+                    duties: [
+                        'Run regional marketing campaigns and channel development; gather customer and competitor intelligence.',
+                        'Help plan local promotions, community and online traffic campaigns.'
+                    ],
+                    requirements: [
+                        'Outgoing personality and resilience under pressure.',
+                        'Field marketing or event experience preferred.'
+                    ]
+                }
+            },
+            {
+                slug: 'admin', area: 'guanzhong', title: '行政专员',
+                tags: ['职能支持'],
+                duties: [
+                    '负责办公环境、办公用品、会议接待与印章证照管理；',
+                    '协助文件归档、差旅安排与后勤事务对接。'
+                ],
+                requirements: [
+                    '行政、文秘相关专业优先；',
+                    '条理清晰，做事稳妥。'
+                ],
+                en: {
+                    title: 'Administration Specialist',
+                    tags: ['Functional support'],
+                    duties: [
+                        'Manage the office environment and supplies, meeting reception, seals and licences.',
+                        'Support document filing, travel arrangements and logistics.'
+                    ],
+                    requirements: [
+                        'Administration or secretarial background preferred.',
+                        'Organised and dependable.'
+                    ]
+                }
+            },
+            {
+                slug: 'clerk', area: 'liaozhongnan', title: '工程资料员',
+                tags: ['工程建设'],
+                duties: [
+                    '负责工程项目资料、图纸与报验文件的收集、编目与归档；',
+                    '配合竣工资料整理与移交，维护资料台账。'
+                ],
+                requirements: [
+                    '档案、工程管理相关专业优先；',
+                    '熟悉办公软件，细心耐心。'
+                ],
+                en: {
+                    title: 'Engineering Documentation Clerk',
+                    tags: ['Construction'],
+                    duties: [
+                        'Collect, catalogue and archive project documents, drawings and inspection files.',
+                        'Support as-built documentation and handover, and maintain document ledgers.'
+                    ],
+                    requirements: [
+                        'Archives or engineering management background preferred.',
+                        'Familiar with office software; careful and patient.'
+                    ]
+                }
+            }
+        ];
+
+        // ===== 校园招聘岗位 =====
+        const CAMPUS_JOBS = [
+            {
+                slug: 'camp-mgt-sunan', area: 'sunan', title: '地产开发管培生',
+                tags: ['2026 届', '本科及以上', '管培生'],
+                duties: [
+                    '参与地产项目前期研判、规划报建与开发节点跟进；',
+                    '在导师指导下完成市场调研、方案整理与项目文档支持。'
+                ],
+                requirements: [
+                    '土木、建筑、房地产、工商管理等相关专业应届毕业生；',
+                    '逻辑清晰，能接受项目轮岗与阶段性驻场。'
+                ],
+                en: {
+                    title: 'Real Estate Development Trainee',
+                    tags: ['Class of 2026', "Bachelor's or above", 'Management trainee'],
+                    duties: [
+                        'Join early-stage project assessment, planning approvals and development milestones.',
+                        'Complete market research, proposal preparation and project documentation under mentor guidance.'
+                    ],
+                    requirements: [
+                        '2026 graduates in civil engineering, architecture, real estate or business administration.',
+                        'Clear thinking, open to project rotations and periods on site.'
+                    ]
+                }
+            },
+            {
+                slug: 'camp-op-sunan', area: 'sunan', title: '商业运营实习生',
+                tags: ['实习', '可转正', '商业地产'],
+                duties: [
+                    '协助商业综合体商户对接、活动执行与现场运营支持；',
+                    '整理销售与客流数据，配合运营分析报告撰写。'
+                ],
+                requirements: [
+                    '在校大三、大四或研究生在读，市场营销、商科相关专业优先；',
+                    '沟通主动，工作细致，每周可到岗四天以上。'
+                ],
+                en: {
+                    title: 'Commercial Operations Intern',
+                    tags: ['Internship', 'Conversion possible', 'Commercial real estate'],
+                    duties: [
+                        'Support merchant liaison, event execution and daily operations at commercial complexes.',
+                        'Compile sales and footfall data and help draft operations reports.'
+                    ],
+                    requirements: [
+                        'Third- or fourth-year undergraduates or postgraduates; marketing or business preferred.',
+                        'Proactive, detail-oriented and available four days a week or more.'
+                    ]
+                }
+            },
+            {
+                slug: 'camp-store-suzhong', area: 'suzhong', title: '觅云集储备店长',
+                tags: ['应届可投', '零售方向'],
+                duties: [
+                    '从门店商品、库存、排班等基础岗位轮岗学习；',
+                    '参与门店服务标准落地与促销活动执行，储备店长梯队培养。'
+                ],
+                requirements: [
+                    '专业不限，认同零售行业；',
+                    '抗压能力强，愿意从一线门店做起。'
+                ],
+                en: {
+                    title: 'Miyunji Store Manager Trainee',
+                    tags: ['Open to graduates', 'Retail'],
+                    duties: [
+                        'Rotate through merchandising, inventory and scheduling roles in store.',
+                        'Help roll out service standards and promotions as part of the store manager pipeline.'
+                    ],
+                    requirements: [
+                        'Any major, with a genuine interest in retail.',
+                        'Resilient and willing to start on the shop floor.'
+                    ]
+                }
+            },
+            {
+                slug: 'camp-pr-jjj', area: 'jjj', title: '品牌公关管培生',
+                tags: ['2026 届', '传媒方向'],
+                duties: [
+                    '协助品牌传播内容、媒体对接与公关活动策划执行；',
+                    '参与品牌素材整理、舆情监测与新媒体内容运营。'
+                ],
+                requirements: [
+                    '新闻、传播、中文、广告相关专业优先；',
+                    '文笔良好，熟悉主流新媒体平台。'
+                ],
+                en: {
+                    title: 'Brand & PR Trainee',
+                    tags: ['Class of 2026', 'Media'],
+                    duties: [
+                        'Support brand content, media liaison and PR event planning and execution.',
+                        'Help with brand assets, sentiment monitoring and new-media content operations.'
+                    ],
+                    requirements: [
+                        'Journalism, communications, Chinese or advertising preferred.',
+                        'Strong writing and familiarity with mainstream new-media platforms.'
+                    ]
+                }
+            },
+            {
+                slug: 'camp-lease-prd', area: 'prd', title: '商业招商实习生',
+                tags: ['实习', '商业地产'],
+                duties: [
+                    '协助品牌资源梳理、商户邀约与招商跟进；',
+                    '整理品牌台账，配合招商洽谈与合同前期准备。'
+                ],
+                requirements: [
+                    '市场营销、工商管理相关专业在读；',
+                    '表达得体，具备一定商务沟通意识。'
+                ],
+                en: {
+                    title: 'Commercial Leasing Intern',
+                    tags: ['Internship', 'Commercial real estate'],
+                    duties: [
+                        'Help map brand resources, invite merchants and follow leasing progress.',
+                        'Maintain brand ledgers and support negotiations and contract preparation.'
+                    ],
+                    requirements: [
+                        'Studying marketing or business administration.',
+                        'Articulate with a sense of business communication.'
+                    ]
+                }
+            },
+            {
+                slug: 'camp-hr-chengyu', area: 'chengyu', title: '人力资源管培生',
+                tags: ['2026 届', '职能方向'],
+                duties: [
+                    '参与招聘渠道维护、简历筛选与面试安排；',
+                    '协助员工入离职、档案、考勤与培训事务落地。'
+                ],
+                requirements: [
+                    '人力资源、心理学、管理学相关专业优先；',
+                    '亲和力好，沟通耐心细致。'
+                ],
+                en: {
+                    title: 'HR Management Trainee',
+                    tags: ['Class of 2026', 'Functional'],
+                    duties: [
+                        'Take part in recruitment channel maintenance, CV screening and interview scheduling.',
+                        'Support onboarding, exits, personnel files, attendance and training delivery.'
+                    ],
+                    requirements: [
+                        'HR, psychology or management background preferred.',
+                        'Approachable, patient and detail-oriented.'
+                    ]
+                }
+            },
+            {
+                slug: 'camp-property-wuhan', area: 'wuhan', title: '物业服务实习生',
+                tags: ['实习', '物业方向'],
+                duties: [
+                    '协助项目日常服务品质巡查与客户沟通接待；',
+                    '参与投诉受理、报修协调与活动现场支持。'
+                ],
+                requirements: [
+                    '专业不限，服务意识强；',
+                    '能适应项目现场排班与走动办公。'
+                ],
+                en: {
+                    title: 'Property Services Intern',
+                    tags: ['Internship', 'Property'],
+                    duties: [
+                        'Support daily service quality inspections and customer reception.',
+                        'Help handle complaints, coordinate repairs and support on-site events.'
+                    ],
+                    requirements: [
+                        'Any major with a strong service mindset.',
+                        'Comfortable with site shifts and mobile work.'
+                    ]
+                }
+            },
+            {
+                slug: 'camp-finance-guanzhong', area: 'guanzhong', title: '财务管培生',
+                tags: ['2026 届', '财务方向'],
+                duties: [
+                    '协助凭证整理、费用审核、发票管理与台账登记；',
+                    '配合月度报表、税务申报与审计资料准备。'
+                ],
+                requirements: [
+                    '财会、审计相关专业应届毕业生；',
+                    '数字敏感，工作严谨，具备良好职业操守。'
+                ],
+                en: {
+                    title: 'Finance Management Trainee',
+                    tags: ['Class of 2026', 'Finance'],
+                    duties: [
+                        'Help with vouchers, expense review, invoice management and ledger entries.',
+                        'Support monthly reporting, tax filing and audit preparation.'
+                    ],
+                    requirements: [
+                        '2026 graduates in accounting or auditing.',
+                        'Numerate, rigorous and with strong professional ethics.'
+                    ]
+                }
+            }
+        ];
+
+        // ===== 招聘目录配置 =====
+        const HIRE_BOARDS = {
+            social: {
+                jobs: JOBS, tree: 'orgTree', crumb: 'orgCrumb', title: 'orgPanelTitle', list: 'jobList',
+                allLabel: '全部在招岗位', allLabelEn: 'All open roles',
+                back: '#/social', backLabel: '社会招聘', backLabelEn: 'Social Recruitment'
+            },
+            campus: {
+                jobs: CAMPUS_JOBS, tree: 'campTree', crumb: 'campCrumb', title: 'campPanelTitle', list: 'campList',
+                allLabel: '全部校招岗位', allLabelEn: 'All campus roles',
+                back: '#/campus', backLabel: '校园招聘', backLabelEn: 'Campus Recruitment'
+            }
+        };
+        const boardState = { social: 'all', campus: 'all' };
+
+        // ===== 界面词条 =====
+        const UI = {
+            zh: {
+                nation: '升云中国（全国）', group: '升云中国', empty: '该地区暂未发布在招岗位',
+                roles: '在招岗位', duties: '工作职责', reqs: '任职要求', apply: '投递与咨询', back: '返回'
+            },
+            en: {
+                nation: 'SoaringCloud China (Nationwide)', group: 'SoaringCloud China', empty: 'No open roles in this region yet',
+                roles: 'open roles', duties: 'Responsibilities', reqs: 'Requirements', apply: 'Apply & enquire', back: 'Back to '
+            }
+        };
+        const ui = k => UI[lang][k];
+        const L = (zhText, enText) => (lang === 'en' ? enText : zhText);
+
+        function areaLabel(a) {
+            if (!a) return { name: '', company: '', region: '' };
+            return {
+                name: L(a.name, a.name_en || a.name),
+                company: L(a.company, a.company_en || a.company),
+                region: L(a.region, a.region_en || a.region)
+            };
+        }
+        function jobText(j) {
+            if (lang !== 'en' || !j.en) return j;
+            return { ...j, title: j.en.title || j.title, tags: j.en.tags || j.tags, duties: j.en.duties || j.duties, requirements: j.en.requirements || j.requirements };
+        }
+        function areaInfo(job) { return areaLabel(AREA_MAP[job.area]); }
+
+        // ===== 招聘目录渲染 =====
+        function renderTree(board) {
+            const cfg = HIRE_BOARDS[board];
+            const active = boardState[board];
+            const tree = document.getElementById(cfg.tree);
+            const regionHtml = REGIONS.map((r, idx) => `
+                <div class="org-region ${idx === 0 ? 'open' : ''}" data-region="${r.id}">
+                    <button class="org-region-head" data-toggle="${r.id}">
+                        <span class="rg">▸ ${L(r.name, r.name_en)}</span><span class="arrow">›</span>
+                    </button>
+                    <div class="org-areas">
+                        ${r.areas.map(a => `
+                            <button class="org-area ${active === a.id ? 'active' : ''}" data-area="${a.id}">
+                                <span class="oa-name">${L(a.name, a.name_en)}</span>
+                                <span class="oa-co">${L(a.company, a.company_en)}</span>
+                            </button>`).join('')}
+                    </div>
+                </div>`).join('');
+            tree.innerHTML = `
+                <div class="org-root ${active === 'all' ? 'active' : ''}" data-area="all">
+                    <span>⌂ ${ui('nation')}</span>
+                </div>
+                ${regionHtml}`;
+        }
+
+        function renderBoard(board) {
+            const cfg = HIRE_BOARDS[board];
+            const active = boardState[board];
+            const source = cfg.jobs.map(jobText);
+            const list = active === 'all' ? source : source.filter(j => j.area === active);
+            const crumb = document.getElementById(cfg.crumb);
+            const title = document.getElementById(cfg.title);
+            const box = document.getElementById(cfg.list);
+            const sep = L('＞', '›');
+
+            if (active === 'all') {
+                crumb.innerHTML = ui('group');
+                title.textContent = lang === 'en'
+                    ? `${cfg.allLabelEn} (${list.length})`
+                    : `${cfg.allLabel}（${list.length}）`;
+            } else {
+                const a = areaLabel(AREA_MAP[active]);
+                crumb.innerHTML = `${a.region} <span>${sep}</span> ${a.name} <span>${sep}</span> <b>${a.company}</b>`;
+                title.textContent = lang === 'en'
+                    ? `${a.name} · ${list.length} ${ui('roles')}`
+                    : `${a.name} · ${ui('roles')}（${list.length}）`;
+            }
+
+            box.innerHTML = list.length ? list.map(j => {
+                const a = areaInfo(j);
+                return `
+                <a class="job-card" href="#/job/${j.slug}">
+                    <div class="job-head">
+                        <div>
+                            <h3>${j.title}</h3>
+                            <div class="job-meta">${a.company} · ${a.region} · ${a.name}</div>
+                            <div class="job-tags">${j.tags.map(t => `<span class="job-tag">${t}</span>`).join('')}</div>
+                        </div>
+                        <span class="job-arrow">＞</span>
+                    </div>
+                </a>`;
+            }).join('') : `<div class="org-empty">${ui('empty')}</div>`;
+        }
+
+        function renderHire(board) { renderTree(board); renderBoard(board); }
+
+        Object.keys(HIRE_BOARDS).forEach(board => {
+            const cfg = HIRE_BOARDS[board];
+            document.getElementById(cfg.tree).addEventListener('click', (e) => {
+                const head = e.target.closest('[data-toggle]');
+                const areaBtn = e.target.closest('[data-area]');
+                if (head) { head.closest('.org-region').classList.toggle('open'); return; }
+                if (areaBtn) { boardState[board] = areaBtn.dataset.area; renderHire(board); }
+            });
+        });
+
+        // ===== 岗位详情 =====
+        const ALL_JOBS = [...JOBS, ...CAMPUS_JOBS];
+        function renderJobDetail(slug) {
+            const raw = ALL_JOBS.find(x => x.slug === slug) || ALL_JOBS[0];
+            const j = jobText(raw);
+            const board = CAMPUS_JOBS.includes(raw) ? 'campus' : 'social';
+            const cfg = HIRE_BOARDS[board];
+            const a = areaInfo(raw);
+            const boardLink = document.getElementById('crumbBoard');
+            boardLink.href = cfg.back;
+            boardLink.textContent = L(cfg.backLabel, cfg.backLabelEn);
+            document.getElementById('crumbJob').textContent = j.title;
+            document.getElementById('jobDetail').innerHTML = `
+                <div class="detail-top">
+                    <h2>${j.title}</h2>
+                    <div class="detail-meta">${a.company}　·　${a.region}　·　${a.name}</div>
+                </div>
+                <div class="detail-body">
+                    <div class="detail-cols">
+                        <div class="detail-block">
+                            <h4>${ui('duties')}</h4>
+                            <ol>${j.duties.map(d => `<li>${d}</li>`).join('')}</ol>
+                        </div>
+                        <div class="detail-block">
+                            <h4>${ui('reqs')}</h4>
+                            <ol>${j.requirements.map(r => `<li>${r}</li>`).join('')}</ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-actions">
+                    <a href="${cfg.back}" class="btn btn-ghost">${lang === 'en' ? '‹ ' + ui('back') + L(cfg.backLabel, cfg.backLabelEn) : '＜ ' + ui('back') + L(cfg.backLabel, cfg.backLabelEn)}</a>
+                    <a href="#/contact" class="btn btn-primary">${ui('apply')}</a>
+                </div>`;
+        }
+
+        // ===== 路由 =====
+        let currentView = 'home';
+        function render() {
+            const h = (location.hash || '#/home').replace(/^#\//, '');
+            const parts = h.split('/');
+            let name = parts[0] || 'home';
+            if (name === 'job' && parts[1]) renderJobDetail(parts[1]);
+            if (name === 'social') renderHire('social');
+            if (name === 'campus') renderHire('campus');
+            if (name === 'member') setMemberTab(parts[1] || 'home');
+
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const el = document.getElementById('view-' + name);
+            if (el) el.classList.add('active');
+            else document.getElementById('view-home').classList.add('active');
+
+            document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+            const navName = (name === 'social' || name === 'campus' || name === 'job') ? 'jobs' : name;
+            const activeLink = document.querySelector(`.nav-menu a[href="#/${navName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+                const grp = activeLink.closest('.nav-group');
+                if (grp) {
+                    grp.classList.add('open');
+                    const carets = grp.querySelector('.nav-caret');
+                    if (carets) carets.setAttribute('aria-expanded', 'true');
+                    if (activeLink.closest('.nav-sub')) {
+                        const head = grp.querySelector('.nav-group-row > a');
+                        if (head) head.classList.add('active');
+                    }
+                }
+            }
+
+            if (name === 'member' && currentView !== 'member') playMemberSplash();
+            document.body.classList.toggle('member-mode', name === 'member');
+            if (name !== 'member') closeIndustry();
+            if (name === 'home' && currentView !== 'home') resetHome();
+            currentView = name;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        window.addEventListener('hashchange', render);
+
+        // ===== 首页：向下箭头展开三张入口卡 =====
+        const homeEntries = document.getElementById('homeEntries');
+        const scrollCue = document.getElementById('scrollCue');
+        if (scrollCue && homeEntries) {
+            scrollCue.addEventListener('click', () => {
+                homeEntries.classList.add('open');
+                scrollCue.closest('.hero').classList.add('expanded');
+                const y = homeEntries.getBoundingClientRect().top + window.scrollY - 66;
+                window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+            });
+        }
+        function resetHome() {
+            if (!homeEntries) return;
+            homeEntries.classList.remove('open');
+            const hero = document.querySelector('.hero-home');
+            if (hero) hero.classList.remove('expanded');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // ===== 移动端菜单：点击遮罩 / 向右滑动关闭 =====
+        const toggle = document.getElementById('navToggle');
+        const menu = document.getElementById('navMenu');
+        const backdrop = document.getElementById('navBackdrop');
+        const navbar = document.getElementById('navbar');
+
+        function openMenu() {
+            menu.style.transition = '';
+            menu.style.transform = '';
+            menu.classList.add('open');
+            backdrop.classList.add('show');
+            navbar.classList.add('menu-open');
+        }
+        function closeMenu() {
+            menu.style.transition = 'transform .3s ease';
+            menu.style.transform = 'translateX(100%)';
+            menu.classList.remove('open');
+            backdrop.classList.remove('show');
+            navbar.classList.remove('menu-open');
+            window.setTimeout(() => { menu.style.transition = ''; menu.style.transform = ''; }, 320);
+        }
+        toggle.addEventListener('click', () => {
+            if (menu.classList.contains('open')) closeMenu(); else openMenu();
+        });
+        backdrop.addEventListener('click', closeMenu);
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+        // 抽屉内向右滑动关闭
+        let dragStartX = 0, dragStartY = 0, dragDx = 0, dragging = false, horizontal = false;
+        menu.addEventListener('touchstart', e => {
+            if (!menu.classList.contains('open') || window.innerWidth > 720) return;
+            dragStartX = e.touches[0].clientX; dragStartY = e.touches[0].clientY;
+            dragDx = 0; dragging = true; horizontal = false;
+        }, { passive: true });
+        menu.addEventListener('touchmove', e => {
+            if (!dragging) return;
+            const dx = e.touches[0].clientX - dragStartX;
+            const dy = e.touches[0].clientY - dragStartY;
+            if (!horizontal) {
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) horizontal = true;
+                else if (Math.abs(dy) > 10) { dragging = false; return; }
+            }
+            if (!horizontal) return;
+            if (dx > 0) {
+                e.preventDefault();
+                dragDx = dx;
+                menu.style.transition = 'none';
+                menu.style.transform = `translateX(${dx}px)`;
+            }
+        }, { passive: false });
+        menu.addEventListener('touchend', () => {
+            if (!dragging) return;
+            dragging = false;
+            if (!horizontal) return;
+            if (dragDx > 72) closeMenu();
+            else { menu.style.transition = 'transform .28s ease'; menu.style.transform = ''; }
+        });
+
+        // ============================================================
+        //  中英文切换
+        // ============================================================
+        const EN = {
+            '会员等级': 'Member level',
+            '彩云点': 'Coloury points',
+            '帮助': 'Help',
+            '设置': 'Settings',
+            '登录后同步会员等级与彩云点': 'Sign in to sync your level and Coloury points',
+            '会员权益与常见问题': 'Benefits and common questions',
+            '账号与偏好': 'Account and preferences',
+            '登录 / 注册': 'Sign in / Sign up',
+            '等级体系': 'Tier system',
+            '账号系统即将上线，敬请期待。': 'Accounts are live now.',
+            '升云中国 SoaringCloud · 以实业报国，以创新致远': 'SoaringCloud · Industry for the Nation, Innovation for the Future',
+            '升云中国': 'SoaringCloud',
+            '关于升云': 'About SoaringCloud',
+            '加入升云': 'Join SoaringCloud',
+            '联系我们': 'Contact us',
+            'SOARINGCLOUD · 升云中国': 'SOARINGCLOUD · CHINA',
+            '以实业报国，以创新致远。升云是一家以地产建筑、文化传媒和商贸零售等产业为核心的综合性商业集团，立足中国，布局全球。': 'Industry for the nation, innovation for the future. SoaringCloud is a diversified business group built around real estate and construction, culture and media, and commerce and retail — rooted in China, with a global footprint.',
+            '向下展开': 'Explore',
+            '了解详情 ＞': 'Learn more ›',
+            '旗下品牌': 'Our Brands',
+            '01 / 集团': '01 / Group',
+            '升云于 1984 年 5 月在中国苏州成立，是一家以地产建筑、文化传媒和商贸零售等产业为核心的综合性商业集团。1992 年升云开始推行全球化战略，目前已拥有遍布全球 60 多个国家和地区的完整产业链。': 'Founded in Suzhou, China in May 1984, SoaringCloud is a diversified group with real estate and construction, culture and media, and commerce and retail at its core. Since 1992 the group has pursued a global strategy, building an integrated industrial chain across more than 60 countries and regions.',
+            '02 / 人才': '02 / People',
+            '我们的员工创造非凡。员工是我们最宝贵的财富。没有员工的持续支持，我们就无法给顾客提供服务，因此，能够支持我们的员工，我们也感到十分骄傲。我们提供具有竞争力的薪酬福利、多元化的职业发展路径以及开放包容的工作环境，并通过培训和技能发展对我们的全体员工进行投资，帮助我们的员工走上成功的职业发展道路。升云期待与你携手相伴，共创未来。': 'Our people make the extraordinary possible. Employees are our most valuable asset — without their continued commitment we could not serve our customers, and we are proud to support them. We offer competitive pay and benefits, diversified career paths and an open, inclusive workplace, and we invest in training and skills development so that every colleague can build a successful career. SoaringCloud looks forward to growing with you.',
+            '03 / 联系': '03 / Contact',
+            '总部地址': 'Headquarters',
+            '江苏省苏州市苏州工业园区承天路 13 号': 'No. 13 Chengtian Road, Suzhou Industrial Park, Suzhou, Jiangsu',
+            '官方网站': 'Website',
+            '电子邮箱': 'Email',
+            '联系电话': 'Tel',
+            '查看联系方式 ＞': 'See contact details ›',
+            '首页': 'Home',
+            '扎根苏州，走向世界的综合商业集团': 'Rooted in Suzhou, reaching the world',
+            '升云于 1984 年 5 月在中国苏州成立，是一家以地产建筑、文化传媒和商贸零售等产业为核心的综合性商业集团。四十年来，集团始终以实业为本，在城市建设、文化内容与商业流通领域积累了完整的产业链与运营能力。': 'Founded in Suzhou, China in May 1984, SoaringCloud is a diversified business group centred on real estate and construction, culture and media, and commerce and retail. Over four decades the group has stayed true to industry, building an integrated industrial chain and operating capability across urban development, cultural content and commerce.',
+            '1992 年，升云开始推行全球化战略，目前已拥有遍布全球 60 多个国家和地区的完整产业链，形成境内外业务相互支撑、协同发展的格局。': 'In 1992 SoaringCloud launched its globalisation strategy. Today the group operates a complete industrial chain spanning more than 60 countries and regions, with domestic and overseas businesses supporting and reinforcing each other.',
+            '创立于苏州': 'Founded in Suzhou',
+            '国家和地区': 'Countries & regions',
+            '3大': '3',
+            '核心产业板块': 'Core business segments',
+            '历史沿革': 'History',
+            '自 1984 年创立以来的关键节点与成长脉络。': 'Key milestones and the growth path since 1984.',
+            '进入 ＞': 'Enter ›',
+            '核心业务': 'Core Business',
+            '地产建筑、文化传媒、商贸零售三大产业协同发展。': 'Real estate & construction, culture & media and commerce & retail growing together.',
+            '自有品牌': 'Our Brands',
+            '云锦天地、觅云集、天和国际酒店品牌矩阵。': 'The Yunjin Tiandi, Miyunji and Tianhe International Hotels brand portfolio.',
+            '治理架构': 'Governance',
+            '董事会与各专业委员会，规范透明高效决策。': 'A board of directors and specialist committees for transparent, efficient decisions.',
+            '集团文化': 'Culture',
+            '使命、愿景与价值观，引领集团长期前行。': 'Mission, vision and values that guide the group for the long term.',
+            '社会责任': 'Responsibility',
+            '公益帮扶、教育投入与绿色低碳发展承诺。': 'Community support, education investment and a low-carbon commitment.',
+            '产业介绍': 'Business',
+            '三大核心产业': 'Three Core Industries',
+            '围绕城市发展与居民生活需求，构建相互赋能的产业协同体系。': 'An interconnected industrial system built around urban development and everyday life.',
+            '地产建筑': 'Real Estate & Construction',
+            '聚焦城市综合开发与空间营造，业务覆盖商业综合体、写字楼、高端住宅及配套公共建筑的投资、开发与运营管理。': 'Focused on integrated urban development and place-making, we invest in, develop and operate commercial complexes, office buildings, premium residences and supporting public buildings.',
+            '城市综合体与商业街区开发': 'Integrated complexes and commercial districts',
+            '写字楼与产业园区运营': 'Office buildings and industrial parks',
+            '工程建设与物业资产管理': 'Construction engineering and property asset management',
+            '文化传媒': 'Culture & Media',
+            '以内容创意与文旅运营为核心，统筹品牌策划、会展活动、文化内容制作与城市文旅项目，传递品牌价值与城市文化。': 'Centred on content creativity and cultural tourism, we bring together brand planning, exhibitions and events, cultural content production and urban cultural projects to communicate brand value and city culture.',
+            '品牌策划与会展活动运营': 'Brand planning and exhibition & event operations',
+            '影视、图文等文化内容制作': 'Film, video and editorial content production',
+            '文旅项目与公共文化空间运营': 'Cultural tourism projects and public cultural spaces',
+            '商贸零售': 'Commerce & Retail',
+            '依托线下商业网络与线上即时零售渠道，连接品牌、商户与消费者，提供高品质商品与便捷的消费服务体验。': 'Drawing on an offline commercial network and online instant-retail channels, we connect brands, merchants and consumers with quality goods and a convenient shopping experience.',
+            '商业招商与商户运营管理': 'Commercial leasing and merchant operations',
+            '自有零售品牌觅云集即时零售': 'Instant retail through our Miyunji brand',
+            '供应链与会员服务体系': 'Supply chain and membership services',
+            '云锦天地 · 商业综合体': 'Yunjin Tiandi · Commercial Complex',
+            '云锦天地': 'Yunjin Tiandi',
+            '云锦天地是中国著名商业地产品牌，从 2000 年至今，已发展成为集社交、文化、旅游、美食、娱乐、购物于一体的综合性商业中心。截至 2024 年底，已在全国 31 个省、自治区、直辖市的 423 个城市开业 913 家云锦天地商业广场。2012 年，推出旗下自有零售品牌觅云集，致力为顾客提供高品质的即时零售。': "Yunjin Tiandi is one of China's best-known commercial real estate brands. Since 2000 it has grown into an integrated destination combining social life, culture, tourism, dining, entertainment and shopping. By the end of 2024, 913 Yunjin Tiandi plazas were operating in 423 cities across 31 provinces, autonomous regions and municipalities. In 2012 the brand launched Miyunji, its own retail label for high-quality instant retail.",
+            '913 家商业广场 · 覆盖 423 城': '913 plazas · 423 cities',
+            '旗下即时零售品牌：觅云集': 'Instant-retail brand: Miyunji',
+            '天和国际酒店 · 高端旅居': 'Tianhe International Hotels · Premium Stays',
+            '天和国际酒店': 'Tianhe International Hotels',
+            '1992 年，升云推出天和国际酒店品牌，带来中国高端酒店的一场革命。我们以立足本土、迎接世界为追求，致力于为宾客打造具有中国特色的奢华体验。': "In 1992 SoaringCloud launched Tianhe International Hotels, sparking a revolution in China's premium hotel sector. Rooted at home and open to the world, we set out to create luxury experiences with Chinese character.",
+            '高端酒店与精品旅居运营': 'Premium hotels and boutique stays',
+            '中式文化与国际服务融合': 'Chinese culture with international service',
+            '发展历程': 'Milestones',
+            '1984 年 5 月': 'May 1984',
+            '升云在中国苏州成立，奠定集团实业根基。': 'SoaringCloud is founded in Suzhou, China, laying the industrial foundation of the group.',
+            '1992 年': '1992',
+            '开始推行全球化战略；同年推出天和国际酒店品牌，进入高端旅居领域。': 'The globalisation strategy begins; Tianhe International Hotels is launched, entering the premium hospitality sector.',
+            '2000 年': '2000',
+            '创立商业地产品牌云锦天地，布局集购物、餐饮、休闲、文化于一体的综合性商业中心。': 'The Yunjin Tiandi commercial real estate brand is created, combining shopping, dining, leisure and culture.',
+            '2012 年': '2012',
+            '推出旗下自有零售品牌觅云集，布局高品质即时零售业务。': "Miyunji, the group's own retail brand, is launched to build a premium instant-retail business.",
+            '2024 年底': 'End of 2024',
+            '云锦天地已在全国 423 个城市开业 913 家商业广场，商业网络进一步完善。': '913 Yunjin Tiandi plazas are operating in 423 cities nationwide, further completing the commercial network.',
+            '2025 年': '2025',
+            '集团承诺于 2030 年前实现自身运营层面碳中和，持续推进绿色发展。': 'The group commits to carbon neutrality in its own operations by 2030, advancing green development.',
+            '使命': 'Mission',
+            '以实业报国，以创新致远。': 'Industry for the nation, innovation for the future.',
+            '愿景': 'Vision',
+            '成为助力社会主义现代化建设的百年企业。': "To be a century-old enterprise that contributes to China's modernisation.",
+            '价值观': 'Values',
+            '为民、立信、博远、进取。': 'For the people, for integrity, for the long view, for progress.',
+            '集团建立了规范、透明、高效的现代企业治理结构。董事会下设多个专业委员会，确保决策科学、风险可控。': 'The group maintains a standardised, transparent and efficient modern corporate governance structure. Several specialist committees sit under the board of directors to ensure sound decisions and controlled risk.',
+            '董事会': 'Board of Directors',
+            '战略委员会': 'Strategy Committee',
+            '审议集团发展战略与重大投资方向。': 'Reviews group strategy and major investment directions.',
+            '审计委员会': 'Audit Committee',
+            '监督财务报告、内控与风险合规。': 'Oversees financial reporting, internal control and compliance.',
+            '提名与薪酬委员会': 'Nomination & Remuneration Committee',
+            '负责董事、高管提名与薪酬考核。': 'Handles nominations and remuneration for directors and executives.',
+            'ESG 委员会': 'ESG Committee',
+            '统筹环境、社会与治理相关事项。': 'Coordinates environmental, social and governance matters.',
+            '70 亿元': 'RMB 7 billion',
+            '累计慈善捐赠': 'Cumulative charitable giving',
+            '逾 10 万人': '100,000+',
+            '资助贫困学子': 'Students supported',
+            '200 余所': '200+',
+            '援建希望小学': 'Hope schools built',
+            '社会招聘': 'Social Recruitment',
+            '面向具备工作经验的求职者，按区域目录浏览地产、商业、职能等各类在招岗位，查看职责与任职要求。': 'For experienced professionals: browse openings in real estate, commerce and corporate functions by region, and review responsibilities and requirements.',
+            '进入社会招聘 ＞': 'Explore social recruitment ›',
+            '校园招聘': 'Campus Recruitment',
+            '面向应届毕业生与实习生，提供管培生计划、岗位实训与导师带教，助力青年人才在升云成长起步。': 'For graduates and interns: management trainee programmes, on-the-job training and mentor guidance to help young talent start their careers at SoaringCloud.',
+            '进入校园招聘 ＞': 'Explore campus recruitment ›',
+            '全部在招岗位': 'All open roles',
+            '青年人才培养计划': 'Young Talent Programme',
+            '面向应届毕业生与在校实习生，轮岗实训、导师带教、专项培训并行，打通从校园到职场的成长路径。': 'For graduates and current interns: job rotation, mentor guidance and dedicated training that bridge campus and career.',
+            '综合管培生': 'General Management Trainee',
+            '面向应届本科及以上毕业生，在商业运营、地产开发、职能管理等方向轮岗培养，考核合格后进入业务骨干梯队。': "For bachelor graduates and above: rotations across commercial operations, real estate development and corporate functions, with a place in the business talent pool on passing assessment.",
+            '跨部门轮岗与项目实战': 'Cross-functional rotations and live projects',
+            '专属导师与年度培养计划': 'Dedicated mentor and annual development plan',
+            '清晰的职级晋升路径': 'A clear promotion path',
+            '商业运营实习生': 'Commercial Operations Intern',
+            '参与云锦天地商业综合体的商户对接、活动执行与现场运营，积累商业地产一线经验。': 'Work with merchants, run events and support daily operations at Yunjin Tiandi complexes, gaining frontline commercial real estate experience.',
+            '商户与活动事务协助': 'Support for merchant and event matters',
+            '数据整理与运营分析支持': 'Data preparation and operations analysis',
+            '表现优异可转正录用': 'Conversion to full-time for strong performers',
+            '职能管培生': 'Functional Management Trainee',
+            '覆盖人力资源、财务、行政、品牌公关等职能方向，在专业岗位上完成系统训练与能力沉淀。': 'Covering HR, finance, administration and brand communications, with structured training and capability building in a specialist role.',
+            '专业岗位在岗实训': 'On-the-job training in a specialist role',
+            'Office 与业务工具培训': 'Office and business tool training',
+            '校招直通面试通道': 'Fast-track interview channel',
+            '全部校招岗位': 'All campus roles',
+            '岗位详情': 'Job Details',
+            '岗位': 'Role',
+            '与升云取得联系': 'Get in touch with SoaringCloud',
+            '江苏省苏州市吴中区苏州工业园区承天路 13 号': 'No. 13 Chengtian Road, Suzhou Industrial Park, Wuzhong District, Suzhou, Jiangsu',
+            '商务合作 / 品牌咨询 / 人才加入': 'Business partnership / Brand enquiries / Careers',
+            '无论您来自哪一领域，欢迎通过总部联系方式与升云集团取得联系，我们期待与您沟通。': 'Wherever you work, you are welcome to contact SoaringCloud through our headquarters — we look forward to hearing from you.',
+            '网站地图': 'Sitemap',
+            '隐私政策': 'Privacy Policy',
+            '法律声明': 'Legal Notice',
+            '©2023 升云集团（中国）有限公司': '©2023 SoaringCloud Group (China) Co., Ltd.',
+            '苏ICP备150552023号': 'Su ICP No. 150552023',
+            '菜单': 'Menu',
+            'CSR_NOTE': 'SoaringCloud has always held that what comes from society should return to society, investing continuously in education, poverty alleviation, disaster relief and environmental protection. The group\'s <strong>“SoaringCloud Charitable Foundation”</strong> supports disadvantaged communities year round; in 2025 the group committed to carbon neutrality in its <strong>own operations by 2030</strong>.',
+            '会员中心': 'Member Centre',
+            '社会招聘': 'Social Recruitment',
+            '校园招聘': 'Campus Recruitment',
+            '返回官网': 'Back to site',
+            '云际虹彩汇': 'Soaring Coloury',
+            '会员中心 · 积分与权益': 'Member centre · Points & privileges',
+            '会员专享': 'Members only',
+            '云端之约 · 2026 春季会员品鉴会': 'A Date in the Clouds · 2026 Spring Members\' Tasting',
+            '天和国际酒店 · 苏州': 'Tianhe International Hotels · Suzhou',
+            '城市活动': 'City events',
+            '云际夜市 · 湖滨光影季': 'Cloud Night Market · Lakeside Light Season',
+            '云锦天地湖滨中心': 'Yunjin Tiandi Lakeside',
+            '艺术季': 'Art season',
+            '虹彩艺术季 · 云想衣裳大秀': 'Iris Art Season · Yunxiang Yishang Show',
+            '云想衣裳艺术中心': 'Yunxiang Yishang Art Centre',
+            '音乐现场': 'Live music',
+            '霞光音乐会 · 湖畔交响夜': 'Afterglow Concert · Lakeside Symphony',
+            '湖滨广场': 'Lakeside Plaza',
+            '旅居': 'Stay',
+            '选择升云，为您的旅行提供奢享体验。': 'Choose SoaringCloud for a quietly luxurious journey.',
+            '城市度假': 'City escapes',
+            '湖景套房': 'Lake-view suites',
+            '会员礼遇': 'Member courtesies',
+            '购物': 'Shopping',
+            '一站式商业综合体 · 畅游无忧 · 臻选自营': 'One-stop complexes · roam freely · selected own brands',
+            '觅云集': 'Miyunji',
+            '会员折扣': 'Member discounts',
+            '娱乐': 'Leisure',
+            '云想衣裳官方商城与动态订阅': 'The Yunxiang Yishang boutique and live updates',
+            '上新订阅': 'Drop alerts',
+            '直播预览': 'Live previews',
+            '限量联名': 'Limited collaborations',
+            '其他': 'More',
+            '联动会员与更多子品牌权益': 'Linked membership and privileges across our sub-brands',
+            '跨界联名': 'Cross-brand editions',
+            '积分互通': 'Shared points',
+            '专属客服': 'Dedicated support',
+            '发现': 'Discovery',
+            '最近在你身边的升云系产业': 'SoaringCloud places near you',
+            '按距离为你推荐，点击查看详情': 'Recommended by distance — tap for details',
+            '会员': 'Account',
+            '未登录': 'Not signed in',
+            '登录后可查看彩云点与会员权益': 'Sign in to see your Rainbow Points and privileges',
+            '登录 / 注册': 'Sign in / Join',
+            '即将开放': 'Coming soon',
+            '彩云点': 'Rainbow Points',
+            '会员等级': 'Tier',
+            '手机号': 'Mobile',
+            '绑定门店': 'Home store',
+            '注册时间': 'Member since',
+            '等级体系': 'Tier ladder',
+            '烟岚卡': 'Mist Card',
+            '霓虹卡': 'Iris Card',
+            '彩霞卡': 'Rainbow Card',
+            '云端卡': 'Cloud Card',
+            '账号系统即将上线，敬请期待。': 'Member accounts are coming soon.',
+            '地址': 'Address',
+            '预约到店': 'Book a visit',
+            '关闭': 'Close',
+            '返回': 'Back',
+        };
+
+        const TITLE_EN = 'SoaringCloud · Industry for the Nation, Innovation for the Future';
+        const TITLE_ZH = '升云中国 SoaringCloud · 以实业报国，以创新致远';
+
+        // 静态文本快照
+        const staticNodes = (() => {
+            const out = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+                const raw = n.nodeValue;
+                if (!raw || !/[\u4e00-\u9fff]/.test(raw)) continue;
+                const p = n.parentElement;
+                if (!p) continue;
+                const tag = p.tagName;
+                if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+                if (p.closest('[data-i18n-html]')) continue;
+                if (p.closest('[data-noi18n]')) continue;
+                const ov = p.closest('[data-en]');
+                out.push({ node: n, zh: raw, key: norm(raw), en: ov ? ov.getAttribute('data-en') : null });
+            }
+            return out;
+        })();
+
+        function applyLang() {
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+            document.documentElement.classList.toggle('lang-en', lang === 'en');
+            document.title = lang === 'en' ? TITLE_EN : TITLE_ZH;
+
+            // 1) 静态文本
+            staticNodes.forEach(item => {
+                const t = lang === 'en' ? (item.en || EN[item.key]) : null;
+                item.node.nodeValue = t ? t : item.zh;
+            });
+
+            // 2) 含内嵌标签的段落
+            $$('[data-i18n-html]').forEach(el => {
+                if (!el.dataset.zhhtml) el.dataset.zhhtml = el.innerHTML;
+                if (lang === 'en') el.innerHTML = EN[el.dataset.i18nHtml] || el.dataset.zhhtml;
+                else el.innerHTML = el.dataset.zhhtml;
+            });
+
+            // 3) 无障碍标签
+            $$('[aria-label]').forEach(el => {
+                if (!el.dataset.zharia) el.dataset.zharia = el.getAttribute('aria-label');
+                const t = lang === 'en' ? EN[norm(el.dataset.zharia)] : null;
+                el.setAttribute('aria-label', t || el.dataset.zharia);
+            });
+
+            // 4) 语言按钮状态
+            $$('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+            // 5) 动态区域重渲染
+            renderHire('social');
+            renderHire('campus');
+            renderDiscovery();
+            const hv = (location.hash || '#/home').replace(/^#\//, '').split('/');
+            if (hv[0] === 'job' && hv[1]) renderJobDetail(hv[1]);
+            renderAccount();
+            if (accSheet.classList.contains('open')) {
+                if (accSheetKind === 'level') openAccSheet('level', levelSheetHTML());
+                else if (accSheetKind === 'points') openAccSheet('points', pointsSheetHTML());
+                else if (accSheetKind === 'help') openAccSheet('help', helpSheetHTML());
+                else if (accSheetKind === 'settings') openAccSheet('settings', settingsSheetHTML());
+                else if (accSheetKind === 'auth') openAccSheet('auth', authSheetHTML());
+            }
+        }
+
+        function setLang(next) {
+            if (next === lang) return;
+            lang = next;
+            try { localStorage.setItem('sc-lang', lang); } catch (e) {}
+            applyLang();
+        }
+
+        $$('#langSwitch button').forEach(btn => {
+            btn.addEventListener('click', () => setLang(btn.dataset.lang));
+        });
+
+
+        // ============================================================
+        //  会员中心
+        // ============================================================
+        const INDUSTRIES = [
+            {
+                slug: 'yunjin', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
+                name: '云锦天地 · 苏州湖滨中心', nameEn: 'Yunjin Tiandi · Suzhou Lakeside',
+                meta: '距你 3.2 km · 10:00–22:00', metaEn: '3.2 km away · 10:00–22:00',
+                desc: '云锦天地在苏州的首个湖滨旗舰项目，集购物、餐饮、艺术展陈与城市露台于一体，全年举办超过 200 场城市活动，是本地最具人气的城市会客厅。',
+                descEn: 'The first lakeside flagship of Yunjin Tiandi in Suzhou, bringing shopping, dining, art exhibitions and city terraces together. More than 200 events are staged here every year, making it the city’s favourite living room.',
+                addr: '苏州市工业园区星港街 168 号', addrEn: '168 Xinggang Street, Suzhou Industrial Park',
+                points: [
+                    ['会员消费 1.5 倍彩云点', '1.5× Rainbow Points on member spending'],
+                    ['湖畔露台可提前 3 天预约', 'Lakeside terrace bookable 3 days ahead'],
+                    ['全场停车 2 小时免费', 'Two hours of free parking for members']
+                ]
+            },
+            {
+                slug: 'tianhe', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
+                name: '天和国际酒店 · 苏州', nameEn: 'Tianhe International Hotels · Suzhou',
+                meta: '距你 5.8 km · 24 小时礼宾', metaEn: '5.8 km away · 24-hour concierge',
+                desc: '以东方待客之道打造的旗舰酒店，拥有 268 间客房与云顶套房、行政酒廊与湖景餐厅，会员可享专属房价与延迟退房礼遇。',
+                descEn: 'A flagship hotel built on Eastern hospitality, with 268 rooms and suites, an executive lounge and lake-view dining. Members enjoy preferred rates and late check-out.',
+                addr: '苏州市工业园区承天路 13 号', addrEn: '13 Chengtian Road, Suzhou Industrial Park',
+                points: [
+                    ['会员专属房价 8.8 折', 'Members-only room rates from 12% off'],
+                    ['延迟退房至 16:00', 'Late check-out until 4 pm'],
+                    ['行政酒廊双人礼遇', 'Executive lounge access for two']
+                ]
+            },
+            {
+                slug: 'miyunji', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
+                name: '觅云集 · 湖东旗舰店', nameEn: 'Miyunji · East Lake Flagship',
+                meta: '距你 1.1 km · 30 分钟送达', metaEn: '1.1 km away · 30-minute delivery',
+                desc: '觅云集是升云旗下自营即时零售品牌，精选生鲜、烘焙与生活方式好物，覆盖门店三公里内的分钟级配送，每周三为会员日。',
+                descEn: 'Miyunji is SoaringCloud’s own instant-retail brand, curating fresh food, bakery and lifestyle goods with delivery in minutes within three kilometres. Every Wednesday is Member Day.',
+                addr: '苏州市工业园区湖东邻里中心 1 层', addrEn: 'Level 1, Hudong Neighbourhood Centre, Suzhou Industrial Park',
+                points: [
+                    ['3 km 内 30 分钟达', 'Delivery in 30 minutes within 3 km'],
+                    ['会员免配送费', 'Free delivery for members'],
+                    ['每周三会员日双倍积分', 'Double points every Wednesday']
+                ]
+            },
+            {
+                slug: 'residences', img: 'var(--m1)', cat: '地产建筑', catEn: 'Real estate',
+                name: '升云 · 天际公寓', nameEn: 'SoaringCloud Skyline Residences',
+                meta: '距你 6.4 km · 样板间开放', metaEn: '6.4 km away · show flat open',
+                desc: '占据城市天际线的服务式公寓，涵盖 78–240 平方米户型，配套健身、泳池与云端会所，为长期旅居与商务居住提供一体化方案。',
+                descEn: 'Serviced residences on the city skyline, from 78 to 240 square metres, with a gym, pool and sky club, designed for long stays and business living.',
+                addr: '苏州市工业园区苏雅路 88 号', addrEn: '88 Suya Road, Suzhou Industrial Park',
+                points: [
+                    ['会员优先预约样板间', 'Priority show-flat viewings'],
+                    ['专属置业顾问一对一', 'One-to-one property adviser'],
+                    ['入住即赠彩云点', 'Rainbow Points on every stay']
+                ]
+            },
+            {
+                slug: 'yunxiang', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
+                name: '云想衣裳 · 官方商城', nameEn: 'Yunxiang Yishang · Official Boutique',
+                meta: '线上 · 每周三上新', metaEn: 'Online · new drops every Wednesday',
+                desc: '云想衣裳是升云文化传媒板块孵化的东方美学品牌，覆盖成衣、配饰与家居织物，商城提供动态订阅、直播预览与限量联名发售后提醒。',
+                descEn: 'Born in SoaringCloud’s culture and media arm, Yunxiang Yishang is an Eastern-aesthetic label spanning ready-to-wear, accessories and home textiles, with drop alerts, live previews and limited collaborations.',
+                addr: '线上商城 · 支持门店自提', addrEn: 'Online store · in-store pickup available',
+                points: [
+                    ['会员提前 24 小时预览', 'Members preview 24 hours early'],
+                    ['积分可直接抵扣', 'Points redeemable at checkout'],
+                    ['限量联名优先购', 'Priority access to limited drops']
+                ]
+            },
+            {
+                slug: 'coloury', img: 'var(--m0)', cat: '会员权益', catEn: 'Membership',
+                name: '云际虹彩汇 · 会员俱乐部', nameEn: 'Soaring Coloury · Member Club',
+                meta: '线上 · 全年权益', metaEn: 'Online · year-round privileges',
+                desc: '云际虹彩汇是升云集团统一的会员体系，串联旅居、购物、娱乐与子品牌权益，彩云点可在全场景累积与兑换，等级越高礼遇越丰厚。',
+                descEn: 'Soaring Coloury is the group-wide membership programme linking stays, shopping, leisure and sub-brand privileges. Rainbow Points accrue and redeem across every scene, with richer courtesies at each tier.',
+                addr: '客服热线 0512-5055', addrEn: 'Member hotline 0512-5055',
+                points: [
+                    ['四大等级 · 逐级解锁', 'Four tiers, unlocked step by step'],
+                    ['积分全场互通', 'Points shared across all scenes'],
+                    ['生日月专属礼遇', 'Birthday-month courtesies']
+                ]
+            }
+        ];
+
+        function industryCardHTML(it) {
+            return `<article class="industry-card" data-open="${it.slug}">
+                <span class="industry-thumb" style="background-image:${it.img}"></span>
+                <div class="industry-info">
+                    <div class="industry-cat">${L(it.cat, it.catEn)}</div>
+                    <div class="industry-name">${L(it.name, it.nameEn)}</div>
+                    <div class="industry-meta">${L(it.meta, it.metaEn)}</div>
+                </div>
+                <span class="industry-arrow">›</span>
+            </article>`;
+        }
+
+        function renderDiscovery() {
+            const box = document.getElementById('discoveryList');
+            if (!box) return;
+            box.innerHTML = INDUSTRIES.map(industryCardHTML).join('');
+        }
+
+        const sheetEl = document.getElementById('industrySheet');
+        const sheetBody = document.getElementById('industryBody');
+
+        function openIndustry(slug) {
+            const it = INDUSTRIES.find(x => x.slug === slug);
+            if (!it || !sheetEl) return;
+            sheetBody.innerHTML = `
+                <div class="sheet-hero" style="background-image:${it.img}"></div>
+                <div class="sheet-content">
+                    <div class="industry-cat">${L(it.cat, it.catEn)}</div>
+                    <h3 class="sheet-title">${L(it.name, it.nameEn)}</h3>
+                    <p class="sheet-desc">${L(it.desc, it.descEn)}</p>
+                    <ul class="sheet-list">${it.points.map(p => `<li>${L(p[0], p[1])}</li>`).join('')}</ul>
+                    <div class="sheet-meta"><span>${L('地址', 'Address')}</span>${L(it.addr, it.addrEn)}</div>
+                    <div class="sheet-actions">
+                        <button class="btn" type="button" data-close>${L('预约到店', 'Book a visit')}</button>
+                    </div>
+                </div>`;
+            sheetEl.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeIndustry() {
+            if (!sheetEl) return;
+            sheetEl.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('view-member').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-open]');
+            if (btn && !e.target.closest('.sheet')) openIndustry(btn.dataset.open);
+        });
+        if (sheetEl) {
+            sheetEl.addEventListener('click', (e) => {
+                if (e.target.closest('[data-close]') || e.target.classList.contains('sheet-backdrop')) closeIndustry();
+            });
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeIndustry(); });
+
+        // 海报轮播
+        const MEMBER_PANES = { home: 'pane-home', discovery: 'pane-discovery', account: 'pane-account' };
+        function setMemberTab(tab) {
+            const t = MEMBER_PANES[tab] ? tab : 'home';
+            Object.keys(MEMBER_PANES).forEach(k => {
+                const p = document.getElementById(MEMBER_PANES[k]);
+                if (p) p.classList.toggle('active', k === t);
+            });
+            $$('#memberTabs .mt-item').forEach(a => a.classList.toggle('active', a.dataset.tab === t));
+            if (t === 'discovery') renderDiscovery();
+        }
+
+        (function initPosters() {
+            const stage = document.getElementById('posterStage');
+            const track = document.getElementById('posterTrack');
+            const dots = document.getElementById('posterDots');
+            if (!stage || !track || !dots) return;
+            const n = track.children.length;
+            let idx = 0, timer = null;
+            for (let i = 0; i < n; i++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', 'Poster ' + (i + 1));
+                b.addEventListener('click', () => { go(i); restart(); });
+                dots.appendChild(b);
+            }
+            function go(i) {
+                idx = (i + n) % n;
+                track.style.transform = `translateX(${-idx * 100}%)`;
+                Array.from(dots.children).forEach((d, k) => d.classList.toggle('active', k === idx));
+            }
+            function restart() {
+                if (timer) clearInterval(timer);
+                timer = setInterval(() => {
+                    const v = document.getElementById('view-member');
+                    if (v && v.classList.contains('active')) go(idx + 1);
+                }, 4500);
+            }
+            go(0); restart();
+            stage.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+            stage.addEventListener('mouseleave', restart);
+            let sx = 0, sy = 0, dragging = false;
+            stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; dragging = true; }, { passive: true });
+            stage.addEventListener('touchend', e => {
+                if (!dragging) return;
+                dragging = false;
+                const dx = e.changedTouches[0].clientX - sx;
+                const dy = e.changedTouches[0].clientY - sy;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(idx + (dx < 0 ? 1 : -1)); restart(); }
+            }, { passive: true });
+        })();
+
+
+        // ============================================================
+        //  导航子目录 / 会员中心开屏
+        // ============================================================
+        document.querySelectorAll('.nav-caret').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const grp = btn.closest('.nav-group');
+                const open = grp.classList.toggle('open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        });
+
+        const splashEl = document.getElementById('memberSplash');
+        let splashTimer = null;
+        function playMemberSplash() {
+            if (!splashEl) return;
+            if (splashTimer) clearTimeout(splashTimer);
+            splashEl.classList.remove('out');
+            splashEl.classList.remove('on');
+            void splashEl.offsetWidth;
+            splashEl.classList.add('on');
+            splashTimer = setTimeout(() => {
+                splashEl.classList.add('out');
+                splashTimer = setTimeout(() => splashEl.classList.remove('on', 'out'), 360);
+            }, 1080);
+        }
+
+
+        // ============================================================
+        //  账号系统（Supabase）
+        //  - 未配置时：按钮仍在，弹层里提示如何接入，其余功能不受影响
+        //  - 已配置时：邮箱注册 / 登录 / 退出 / 重置密码 + profiles 表读写
+        // ============================================================
+        // ↓↓↓ 只在下面两行填你自己的 Supabase 项目信息（详见 README）↓↓↓
+        const SUPABASE_URL = '';        // 例：https://abcdefghijkl.supabase.co
+        const SUPABASE_ANON_KEY = '';   // 例：eyJhbGciOi...（Project Settings → API → anon public）
+        const LEVELS = [
+            { name: '烟岚卡', en: 'MIST MEMBER', cls: 'tier-1', need: 0 },
+            { name: '霓虹卡', en: 'IRIS MEMBER', cls: 'tier-2', need: 500 },
+            { name: '彩霞卡', en: 'RAINBOW MEMBER', cls: 'tier-3', need: 2000 },
+            { name: '云端卡', en: 'CLOUD MEMBER', cls: 'tier-4', need: 6000 }
+        ];
+        const authState = { client: null, user: null, profile: null, sdk: null, mode: 'signin' };
+        const T = (zh, en) => (lang === 'en' ? en : zh);
+        const sbReady = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+        function loadSdk() {
+            if (window.supabase) return Promise.resolve(window.supabase);
+            if (authState.sdk) return authState.sdk;
+            authState.sdk = new Promise((resolve, reject) => {
+                const el = document.createElement('script');
+                el.src = 'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+                el.onload = () => resolve(window.supabase);
+                el.onerror = () => reject(new Error(T('SDK 加载失败，请检查网络', 'Failed to load Supabase SDK')));
+                document.head.appendChild(el);
+            });
+            return authState.sdk;
+        }
+
+        async function initAuth() {
+            renderAccount();
+            if (!sbReady()) return;
+            try {
+                const sdk = await loadSdk();
+                authState.client = sdk.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+                });
+                const { data } = await authState.client.auth.getSession();
+                authState.user = data && data.session ? data.session.user : null;
+                if (authState.user) await loadProfile();
+                authState.client.auth.onAuthStateChange((evt, session) => {
+                    const u = session ? session.user : null;
+                    const changed = (u && u.id) !== (authState.user && authState.user.id);
+                    authState.user = u;
+                    if (changed) {
+                        authState.profile = null;
+                        if (u) loadProfile().then(renderAccount); else renderAccount();
+                    }
+                });
+            } catch (err) {
+                console.warn('[auth]', err);
+            }
+            renderAccount();
+        }
+
+        async function loadProfile() {
+            if (!authState.client || !authState.user) return;
+            const uid = authState.user.id;
+            try {
+                const got = await authState.client.from('profiles').select('*').eq('id', uid).maybeSingle();
+                if (got.error) throw got.error;
+                if (got.data) { authState.profile = got.data; return; }
+                const made = await authState.client.from('profiles')
+                    .insert({ id: uid, email: authState.user.email, level: 0, points: 0 })
+                    .select().maybeSingle();
+                authState.profile = made.data || { level: 0, points: 0 };
+            } catch (err) {
+                console.warn('[profile]', err);
+                authState.profile = { level: 0, points: 0 };
+            }
+        }
+
+        const levelIndex = () => Math.max(0, Math.min(3, Number((authState.profile || {}).level) || 0));
+        const pointValue = () => Math.max(0, Number((authState.profile || {}).points) || 0);
+
+        function renderAccount() {
+            const signed = !!authState.user;
+            const lvObj = LEVELS[levelIndex()];
+            const mail = signed ? authState.user.email || '' : '';
+            const nick = signed ? ((authState.profile && authState.profile.nickname) || mail.split('@')[0]) : '';
+            const setText = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
+            setText('#accName', signed ? nick : T('未登录', 'Not signed in'));
+            setText('#accSub', signed ? mail : T('登录后同步会员等级与彩云点', 'Sign in to sync your level and Coloury points'));
+            setText('#accLevel', signed ? lvObj.name : '-');
+            setText('#accPoints', signed ? String(pointValue()) : '-');
+            setText('#accLevelNote', signed
+                ? lvObj.name + ' ' + lvObj.en + T(' · 成长值 ', ' · Growth ') + pointValue()
+                : T('烟岚卡 MIST MEMBER · 成长值 0', 'Mist Member · Growth 0'));
+            setText('#accPointNote', signed
+                ? T('当前 ', 'Balance ') + pointValue() + T(' 点', ' pts')
+                : T('当前 0 点', 'Balance 0'));
+            const btn = $('#accAuthBtn');
+            if (btn) {
+                btn.textContent = signed ? T('退出登录', 'Sign out') : T('登录 / 注册', 'Sign in / Sign up');
+                btn.classList.toggle('ghost', signed);
+            }
+        }
+
+        /* ---------- 账号弹层 ---------- */
+        const accSheet = document.getElementById('accSheet');
+        const accSheetBody = document.getElementById('accSheetBody');
+        let accSheetKind = '';
+
+        function openAccSheet(kind, html) {
+            accSheetKind = kind;
+            accSheetBody.innerHTML = html;
+            accSheet.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            bindSheetFocus();
+        }
+        function closeAccSheet() {
+            if (!accSheet) return;
+            accSheet.classList.remove('open');
+            document.body.style.overflow = '';
+            accSheetKind = '';
+        }
+        function bindSheetFocus() {
+            const first = accSheetBody.querySelector('input, button');
+            if (first && window.matchMedia('(min-width: 901px)').matches) first.focus({ preventScroll: true });
+        }
+        if (accSheet) accSheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAccSheet(); });
+
+        function authSheetHTML() {
+            const signup = authState.mode === 'signup';
+            return '<div class="sheet-title">' + (signup ? T('注册账号', 'Create account') : T('登录', 'Sign in')) + '</div>'
+                + '<div class="auth-tabs">'
+                + '<button class="auth-tab ' + (signup ? '' : 'active') + '" type="button" data-auth-mode="signin">' + T('登录', 'Sign in') + '</button>'
+                + '<button class="auth-tab ' + (signup ? 'active' : '') + '" type="button" data-auth-mode="signup">' + T('注册', 'Sign up') + '</button>'
+                + '</div>'
+                + '<form id="authForm" novalidate>'
+                + '<div class="auth-field"><label for="afEmail">' + T('邮箱', 'Email') + '</label><input id="afEmail" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>'
+                + '<div class="auth-field"><label for="afPwd">' + T('密码', 'Password') + '</label><input id="afPwd" type="password" autocomplete="' + (signup ? 'new-password' : 'current-password') + '" required minlength="6" placeholder="' + T('至少 6 位', 'At least 6 characters') + '"></div>'
+                + '<button class="auth-submit" type="submit">' + (signup ? T('注册并登录', 'Create account') : T('登录', 'Sign in')) + '</button>'
+                + '<div class="auth-msg" id="authMsg"></div>'
+                + '</form>'
+                + '<div class="auth-hint">'
+                + (sbReady()
+                    ? T('新建账号默认会员等级 0（烟岚卡）、彩云点 0。若开启了邮箱确认，注册后需先点邮件里的链接。', 'New accounts start at level 0 (Mist Member) with 0 Coloury points. If email confirmation is on, confirm via the email link first.')
+                    : T('尚未接入 Supabase：把项目 URL 和 anon public key 填进代码顶部的 SUPABASE_URL / SUPABASE_ANON_KEY，即可启用注册登录。', 'Supabase is not configured yet. Fill SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script to enable sign in.'))
+                + '</div>';
+        }
+
+        function levelSheetHTML() {
+            const cur = levelIndex();
+            const signed = !!authState.user;
+            const cards = LEVELS.map((l, i) => '<div class="tier ' + l.cls + (signed && i === cur ? ' current' : '') + '">'
+                + '<div><div class="tier-name">' + l.name + '</div><div class="tier-en">' + l.en + '</div></div>'
+                + '<div class="tier-val">' + T('成长值 ', 'Growth ') + l.need + '</div></div>').join('');
+            return '<div class="sheet-title">' + T('会员等级', 'Member level') + '</div>'
+                + '<div class="sheet-desc">' + (signed
+                    ? T('当前等级：', 'Current level: ') + LEVELS[cur].name + T('，累计成长值 ', ', growth ') + pointValue() + '。'
+                    : T('四档等级按累计成长值自动升级，登录后显示你的当前等级。', 'Four tiers are upgraded by cumulative growth. Sign in to see your level.'))
+                + '</div>'
+                + '<div class="tier-head">' + T('等级体系', 'Tier system') + '</div>'
+                + '<div class="tier-grid">' + cards + '</div>'
+                + '<p class="acc-note">' + T('成长值来自消费、活动参与与内容分享，等级有效期与权益细则以会员章程为准。', 'Growth comes from purchases, events and sharing. Validity and benefits follow the member charter.') + '</p>';
+        }
+
+        function pointsSheetHTML() {
+            const signed = !!authState.user;
+            return '<div class="sheet-title">' + T('彩云点', 'Coloury points') + '</div>'
+                + '<div class="sheet-meta"><span>' + T('当前余额', 'Balance') + '</span><b id="accPointBig">' + (signed ? pointValue() : 0) + '</b></div>'
+                + '<p class="acc-note">' + T('彩云点是云际虹彩汇的统一积分，可用于兑换权益、参与限定活动。新账号初始为 0，登录后与账号同步。', 'Coloury points are the unified currency of the Coloury Club. New accounts start at 0 and sync after sign-in.') + '</p>'
+                + (signed ? '' : '<div class="auth-hint">' + T('登录后可查看完整明细。', 'Sign in to see full history.') + '</div>');
+        }
+
+        function helpSheetHTML() {
+            const items = [
+                [T('怎么注册？', 'How do I sign up?'), T('在会员页点右上角「登录 / 注册」，用邮箱和至少 6 位密码注册。', 'Tap “Sign in / Sign up” on the member page and use an email with a 6+ character password.')],
+                [T('新账号的等级和彩云点是多少？', 'What do new accounts start with?'), T('默认会员等级为烟岚卡（0），彩云点为 0。', 'Level 0 (Mist Member) and 0 Coloury points.')],
+                [T('忘记密码怎么办？', 'Forgot password?'), T('到「设置 → 重设密码」，我们会发一封重置邮件到你的邮箱。', 'Go to Settings → Reset password and we will email you a reset link.')],
+                [T('账号安全吗？', 'Is my account secure?'), T('账号由 Supabase 托管，密码经加密存储，本页面不会保存你的密码。', 'Accounts are hosted by Supabase; passwords are hashed and never stored by this page.')]
+            ];
+            return '<div class="sheet-title">' + T('帮助', 'Help') + '</div>'
+                + '<div class="sheet-desc">' + T('会员权益与常见问题', 'Benefits and common questions') + '</div>'
+                + '<div style="margin-top:16px">' + items.map(it => '<div style="padding:13px 0;border-bottom:1px solid var(--border)"><div style="font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:6px">' + it[0] + '</div><div style="font-size:13px;color:var(--text-gray);line-height:1.8">' + it[1] + '</div></div>').join('')
+                + '</div>';
+        }
+
+        function settingsSheetHTML() {
+            const signed = !!authState.user;
+            return '<div class="sheet-title">' + T('设置', 'Settings') + '</div>'
+                + '<div>' + (signed
+                    ? '<button class="acc-line" type="button" data-set="pwd"><span>' + T('重设密码', 'Reset password') + '</span><span>›</span></button>'
+                      + '<button class="acc-line danger" type="button" data-set="signout"><span>' + T('退出登录', 'Sign out') + '</span><span>›</span></button>'
+                    : '<div style="font-size:13px;color:var(--text-light);line-height:1.8;padding:10px 0">' + T('登录后可管理账号。', 'Sign in to manage your account.') + '</div>'
+                      + '<button class="acc-line" type="button" data-set="signin"><span>' + T('去登录', 'Sign in') + '</span><span>›</span></button>')
+                + '</div>'
+                + '<div class="auth-msg" id="setMsg"></div>';
+        }
+
+        async function doSignOut() {
+            try { if (authState.client) await authState.client.auth.signOut(); } catch (err) { console.warn(err); }
+            authState.user = null; authState.profile = null;
+            renderAccount(); closeAccSheet();
+        }
+
+        async function doResetPassword() {
+            const msg = $('#setMsg');
+            if (!authState.user) return;
+            try {
+                const { error } = await authState.client.auth.resetPasswordForEmail(authState.user.email, { redirectTo: location.href.split('#')[0] });
+                if (error) throw error;
+                if (msg) { msg.className = 'auth-msg ok'; msg.textContent = T('重置邮件已发送，请查收邮箱。', 'Reset email sent, please check your inbox.'); }
+            } catch (err) {
+                if (msg) { msg.className = 'auth-msg'; msg.textContent = err.message || String(err); }
+            }
+        }
+
+        /* ---------- 事件 ---------- */
+        const accAuthBtn = document.getElementById('accAuthBtn');
+        if (accAuthBtn) accAuthBtn.addEventListener('click', () => {
+            if (authState.user) { openAccSheet('settings', settingsSheetHTML()); return; }
+            authState.mode = 'signin';
+            openAccSheet('auth', authSheetHTML());
+        });
+
+        $$('.acc-item').forEach(item => item.addEventListener('click', () => {
+            const kind = item.dataset.acc;
+            if (kind === 'level') openAccSheet('level', levelSheetHTML());
+            if (kind === 'points') openAccSheet('points', pointsSheetHTML());
+            if (kind === 'help') openAccSheet('help', helpSheetHTML());
+            if (kind === 'settings') openAccSheet('settings', settingsSheetHTML());
+        }));
+
+        if (accSheetBody) {
+            accSheetBody.addEventListener('click', e => {
+                const tab = e.target.closest('[data-auth-mode]');
+                if (tab) { authState.mode = tab.dataset.authMode; openAccSheet('auth', authSheetHTML()); return; }
+                const setBtn = e.target.closest('[data-set]');
+                if (setBtn) {
+                    const act = setBtn.dataset.set;
+                    if (act === 'signout') doSignOut();
+                    if (act === 'pwd') doResetPassword();
+                    if (act === 'signin') { authState.mode = 'signin'; openAccSheet('auth', authSheetHTML()); }
+                }
+            });
+            accSheetBody.addEventListener('submit', async e => {
+                if (!e.target.matches('#authForm')) return;
+                e.preventDefault();
+                const msg = $('#authMsg'), submit = $('.auth-submit');
+                const email = ($('#afEmail').value || '').trim();
+                const pwd = $('#afPwd').value || '';
+                const say = (text, ok) => { if (msg) { msg.className = 'auth-msg' + (ok ? ' ok' : ''); msg.textContent = text; } };
+                if (!email || email.indexOf('@') < 0) return say(T('请填写有效邮箱。', 'Please enter a valid email.'));
+                if (pwd.length < 6) return say(T('密码至少 6 位。', 'Password needs 6+ characters.'));
+                if (!sbReady()) return say(T('尚未配置 Supabase，请先填入项目地址与 anon key。', 'Supabase is not configured. Add the project URL and anon key first.'));
+                if (submit) submit.disabled = true;
+                say(T('处理中…', 'Working…'), true);
+                try {
+                    if (!authState.client) await initAuth();
+                    if (!authState.client) throw new Error(T('初始化失败', 'Initialisation failed'));
+                    if (authState.mode === 'signup') {
+                        const { data, error } = await authState.client.auth.signUp({ email, password: pwd });
+                        if (error) throw error;
+                        if (!data.session) { say(T('注册成功，请到邮箱点确认链接后再登录。', 'Signed up. Confirm via the email link, then sign in.'), true); if (submit) submit.disabled = false; return; }
+                    } else {
+                        const { error } = await authState.client.auth.signInWithPassword({ email, password: pwd });
+                        if (error) throw error;
+                    }
+                    const who = await authState.client.auth.getUser();
+                    authState.user = who.data && who.data.user ? who.data.user : null;
+                    authState.profile = null;
+                    if (authState.user) await loadProfile();
+                    renderAccount(); closeAccSheet();
+                } catch (err) {
+                    say(err.message || String(err));
+                }
+                if (submit) submit.disabled = false;
+            });
+        }
+
+        // ===== 启动 =====
+        applyLang();
+        render();
+        initAuth();
+    </script>
+</body>
+</html>
