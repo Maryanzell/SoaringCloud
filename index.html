@@ -416,6 +416,11 @@
         .member-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 34px 0 18px; }
         .member-section-head h2 { font-size: 20px; color: var(--primary); font-weight: 900; letter-spacing: .5px; }
         .member-section-head p { font-size: 12.5px; color: var(--text-light); margin-top: 6px; }
+        .city-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+        .city-chip { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text-light); font-family: inherit; font-size: 13px; letter-spacing: .5px; cursor: pointer; transition: var(--transition); }
+        .city-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .city-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .city-count { font-size: 12px; letter-spacing: 1px; color: var(--text-light); margin: 0 0 16px; }
         .discovery-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .industry-card { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: var(--transition); }
         .industry-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
@@ -441,6 +446,10 @@
         .account-row:hover { background: var(--primary-50); }
         .account-row .k { font-size: 11.5px; color: var(--text-light); letter-spacing: 1px; }
         .account-row .v { font-size: 17px; font-weight: 900; color: var(--primary); letter-spacing: .3px; line-height: 1.3; }
+        .account-row.lv-row { background: linear-gradient(135deg, var(--lv-c1, #8A97AC) 0%, var(--lv-c2, #505F79) 100%); }
+        .account-row.lv-row .k { color: rgba(255, 255, 255, 0.78); }
+        .account-row.lv-row .v { color: #fff; }
+        .account-row.lv-row:hover { background: linear-gradient(135deg, var(--lv-c1, #8A97AC) 0%, var(--lv-c2, #505F79) 100%); filter: brightness(1.08); }
 
         .acc-menu { margin-top: 16px; background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
         .acc-item { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 0; border-bottom: 1px solid var(--border); background: #fff; font-family: inherit; text-align: left; cursor: pointer; transition: background .2s; }
@@ -655,7 +664,7 @@
         /* 桌面端高清图 */
         @media (min-width: 901px) {
             :root {
-                --hero-bg: url('assets/hero-wide.jpg');
+                --hero-bg: url('assets/hero-lake-hd.jpg');
                 --city-bg: url('assets/city-hd.jpg');
                 --lake-bg: url('assets/hero-wide.jpg');
                 --m0: url('assets/poster-0-hd.jpg');
@@ -1336,10 +1345,12 @@
                 <div class="container">
                     <div class="member-section-head">
                         <div>
-                            <h2>最近在你身边的升云系产业</h2>
-                            <p>按距离为你推荐，点击查看详情</p>
+                            <h2>您周围的升云产业</h2>
+                            <p>选择城市，查看升云在当地的项目与门店</p>
                         </div>
                     </div>
+                    <div class="city-switch" id="citySwitch"></div>
+                    <div class="city-count" id="cityCount" data-noi18n></div>
                     <div class="discovery-list" id="discoveryList"></div>
                 </div>
             </div>
@@ -1357,7 +1368,7 @@
                             <button class="account-login" type="button" id="accAuthBtn">登录 / 注册</button>
                         </div>
                         <div class="account-rows">
-                            <button class="account-row" type="button" data-acc="level">
+                            <button class="account-row" type="button" data-acc="level" id="accLevelRow">
                                 <span class="v" id="accLevel" data-noi18n>-</span>
                                 <span class="k">会员等级</span>
                             </button>
@@ -2506,8 +2517,8 @@
             '积分互通': 'Shared points',
             '专属客服': 'Dedicated support',
             '发现': 'Discovery',
-            '最近在你身边的升云系产业': 'SoaringCloud places near you',
-            '按距离为你推荐，点击查看详情': 'Recommended by distance — tap for details',
+            '您周围的升云产业': 'SoaringCloud around you',
+            '选择城市，查看升云在当地的项目与门店': 'Pick a city to see local projects and stores',
             '会员': 'Account',
             '未登录': 'Not signed in',
             '登录后可查看彩云点与会员权益': 'Sign in to see your Rainbow Points and privileges',
@@ -2596,6 +2607,8 @@
             lang = next;
             try { localStorage.setItem('sc-lang', lang); } catch (e) {}
             applyLang();
+            const cs = document.getElementById('citySwitch');
+            if (cs && cs.children.length) renderDiscovery();
         }
 
         $$('#langSwitch button').forEach(btn => {
@@ -2606,9 +2619,19 @@
         // ============================================================
         //  会员中心
         // ============================================================
+        const CITY_LIST = [
+            { key: 'suzhou',   name: '苏州', en: 'Suzhou' },
+            { key: 'shanghai', name: '上海', en: 'Shanghai' },
+            { key: 'beijing',  name: '北京', en: 'Beijing' },
+            { key: 'shenzhen', name: '深圳', en: 'Shenzhen' },
+            { key: 'hangzhou', name: '杭州', en: 'Hangzhou' },
+            { key: 'ningbo',   name: '宁波', en: 'Ningbo' }
+        ];
+
         const INDUSTRIES = [
+            /* ---------- 苏州 ---------- */
             {
-                slug: 'yunjin', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
+                slug: 'sz-yunjin', city: 'suzhou', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
                 name: '云锦天地 · 苏州湖滨中心', nameEn: 'Yunjin Tiandi · Suzhou Lakeside',
                 meta: '距你 3.2 km · 10:00–22:00', metaEn: '3.2 km away · 10:00–22:00',
                 desc: '云锦天地在苏州的首个湖滨旗舰项目，集购物、餐饮、艺术展陈与城市露台于一体，全年举办超过 200 场城市活动，是本地最具人气的城市会客厅。',
@@ -2621,7 +2644,7 @@
                 ]
             },
             {
-                slug: 'tianhe', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
+                slug: 'sz-tianhe', city: 'suzhou', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
                 name: '天和国际酒店 · 苏州', nameEn: 'Tianhe International Hotels · Suzhou',
                 meta: '距你 5.8 km · 24 小时礼宾', metaEn: '5.8 km away · 24-hour concierge',
                 desc: '以东方待客之道打造的旗舰酒店，拥有 268 间客房与云顶套房、行政酒廊与湖景餐厅，会员可享专属房价与延迟退房礼遇。',
@@ -2634,7 +2657,7 @@
                 ]
             },
             {
-                slug: 'miyunji', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
+                slug: 'sz-miyunji', city: 'suzhou', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
                 name: '觅云集 · 湖东旗舰店', nameEn: 'Miyunji · East Lake Flagship',
                 meta: '距你 1.1 km · 30 分钟送达', metaEn: '1.1 km away · 30-minute delivery',
                 desc: '觅云集是升云旗下自营即时零售品牌，精选生鲜、烘焙与生活方式好物，覆盖门店三公里内的分钟级配送，每周三为会员日。',
@@ -2647,7 +2670,7 @@
                 ]
             },
             {
-                slug: 'residences', img: 'var(--m1)', cat: '地产建筑', catEn: 'Real estate',
+                slug: 'sz-residences', city: 'suzhou', img: 'var(--m1)', cat: '地产建筑', catEn: 'Real estate',
                 name: '升云 · 天际公寓', nameEn: 'SoaringCloud Skyline Residences',
                 meta: '距你 6.4 km · 样板间开放', metaEn: '6.4 km away · show flat open',
                 desc: '占据城市天际线的服务式公寓，涵盖 78–240 平方米户型，配套健身、泳池与云端会所，为长期旅居与商务居住提供一体化方案。',
@@ -2660,7 +2683,7 @@
                 ]
             },
             {
-                slug: 'yunxiang', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
+                slug: 'sz-yunxiang', city: 'suzhou', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
                 name: '云想衣裳 · 官方商城', nameEn: 'Yunxiang Yishang · Official Boutique',
                 meta: '线上 · 每周三上新', metaEn: 'Online · new drops every Wednesday',
                 desc: '云想衣裳是升云文化传媒板块孵化的东方美学品牌，覆盖成衣、配饰与家居织物，商城提供动态订阅、直播预览与限量联名发售后提醒。',
@@ -2673,7 +2696,7 @@
                 ]
             },
             {
-                slug: 'coloury', img: 'var(--m0)', cat: '会员权益', catEn: 'Membership',
+                slug: 'sz-coloury', city: 'suzhou', img: 'var(--m0)', cat: '会员权益', catEn: 'Membership',
                 name: '云际虹彩汇 · 会员俱乐部', nameEn: 'Soaring Coloury · Member Club',
                 meta: '线上 · 全年权益', metaEn: 'Online · year-round privileges',
                 desc: '云际虹彩汇是升云集团统一的会员体系，串联旅居、购物、娱乐与子品牌权益，彩云点可在全场景累积与兑换，等级越高礼遇越丰厚。',
@@ -2683,6 +2706,341 @@
                     ['四大等级 · 逐级解锁', 'Four tiers, unlocked step by step'],
                     ['积分全场互通', 'Points shared across all scenes'],
                     ['生日月专属礼遇', 'Birthday-month courtesies']
+                ]
+            },
+
+            /* ---------- 上海 ---------- */
+            {
+                slug: 'sh-yunjin', city: 'shanghai', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
+                name: '云锦天地 · 前滩', nameEn: 'Yunjin Tiandi · Qiantan',
+                meta: '距你 2.6 km · 10:00–22:30', metaEn: '2.6 km away · 10:00–22:30',
+                desc: '坐落前滩滨江带的城市综合体，双层江景露台、艺术中庭与 120 家品牌店共同组成，周末常设市集与小型演出，是浦东夜生活的固定节目。',
+                descEn: 'A riverside complex on the Qiantan waterfront, pairing double-height terraces and an art atrium with 120 stores, weekend markets and small-scale performances that anchor Pudong’s nightlife.',
+                addr: '上海市浦东新区东育路 500 号', addrEn: '500 Dongyu Road, Pudong, Shanghai',
+                points: [
+                    ['江景露台会员优先预约', 'Priority terrace bookings'],
+                    ['会员日全场 9 折', '10% off across stores on Member Day'],
+                    ['夜间停车 3 小时免费', 'Three hours of free evening parking']
+                ]
+            },
+            {
+                slug: 'sh-tianhe', city: 'shanghai', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
+                name: '天和国际酒店 · 外滩', nameEn: 'Tianhe International Hotels · The Bund',
+                meta: '距你 4.1 km · 24 小时礼宾', metaEn: '4.1 km away · 24-hour concierge',
+                desc: '由老建筑改造的江景酒店，96 间客房全部面向黄浦江，顶层酒吧与云端泳池仅对住客与高阶会员开放。',
+                descEn: 'A riverfront hotel inside a restored heritage building, with 96 guest rooms facing the Huangpu, plus a rooftop bar and sky pool reserved for guests and senior members.',
+                addr: '上海市黄浦区中山东一路 32 号', addrEn: '32 Zhongshan East 1st Road, Huangpu, Shanghai',
+                points: [
+                    ['江景房免费升级（视房态）', 'Complimentary river-view upgrade, subject to availability'],
+                    ['延迟退房至 16:00', 'Late check-out until 4 pm'],
+                    ['顶层酒吧双人鸡尾酒', 'Cocktails for two at the rooftop bar']
+                ]
+            },
+            {
+                slug: 'sh-miyunji', city: 'shanghai', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
+                name: '觅云集 · 静安寺店', nameEn: 'Miyunji · Jing’an Temple',
+                meta: '距你 1.4 km · 30 分钟送达', metaEn: '1.4 km away · 30-minute delivery',
+                desc: '位于静安寺商圈的自营即时零售门店，主打当日烘焙、精品生鲜与轻食便当，写字楼午间高峰 30 分钟必达。',
+                descEn: 'An instant-retail store in the Jing’an Temple quarter, focused on same-day bakery, premium produce and light meals, with 30-minute delivery during the office lunch rush.',
+                addr: '上海市静安区愚园路 68 号', addrEn: '68 Yuyuan Road, Jing’an, Shanghai',
+                points: [
+                    ['会员全场免配送费', 'Free delivery for members'],
+                    ['午间 11–13 点优先派送', 'Priority dispatch 11am–1pm'],
+                    ['每周三会员日双倍积分', 'Double points every Wednesday']
+                ]
+            },
+            {
+                slug: 'sh-hq', city: 'shanghai', img: 'var(--m1)', cat: '地产建筑', catEn: 'Real estate',
+                name: '升云中心 · 北外滩', nameEn: 'SoaringCloud Centre · North Bund',
+                meta: '距你 5.2 km · 工作日开放', metaEn: '5.2 km away · open on weekdays',
+                desc: '集团总部所在的甲级写字楼，一层设升云艺术大堂，常设当代建筑与城市影像展，非办公时段向公众与会员开放预约参观。',
+                descEn: 'The Grade-A tower housing the group headquarters, with a SoaringCloud art lobby on the ground floor showing contemporary architecture and city photography, open to members by appointment outside office hours.',
+                addr: '上海市虹口区东大名路 888 号', addrEn: '888 Dongdaming Road, Hongkou, Shanghai',
+                points: [
+                    ['艺术大堂会员专场导览', 'Members-only art lobby tours'],
+                    ['共享会议层可预约', 'Bookable shared meeting floors'],
+                    ['云端观景层 2 次 / 年', 'Sky observation deck twice a year']
+                ]
+            },
+            {
+                slug: 'sh-yunxiang', city: 'shanghai', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
+                name: '云想衣裳 · 新天地概念店', nameEn: 'Yunxiang Yishang · Xintiandi Concept Store',
+                meta: '距你 3.3 km · 11:00–22:00', metaEn: '3.3 km away · 11:00–22:00',
+                desc: '品牌首家概念店，石库门外立面内是成衣、香氛与织物三条动线，每月与一位东方手工艺人联名布展。',
+                descEn: 'The label’s first concept store: behind a shikumen façade, three routes for ready-to-wear, fragrance and textiles, with a monthly showcase by an Eastern crafts artisan.',
+                addr: '上海市黄浦区马当路 245 号', addrEn: '245 Madang Road, Huangpu, Shanghai',
+                points: [
+                    ['会员提前 24 小时预览新品', 'Members preview new arrivals 24 hours early'],
+                    ['现场改衣免费', 'Complimentary alterations in store'],
+                    ['限量联名优先购', 'Priority access to limited collaborations']
+                ]
+            },
+
+            /* ---------- 北京 ---------- */
+            {
+                slug: 'bj-yunjin', city: 'beijing', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
+                name: '云锦天地 · 国贸', nameEn: 'Yunjin Tiandi · Guomao',
+                meta: '距你 2.1 km · 10:00–22:00', metaEn: '2.1 km away · 10:00–22:00',
+                desc: 'CBD 核心的垂直商业体，地下直连地铁，六层挑空中庭常年承办设计周与买手展，是国贸片区工作日晚间最热闹的一处。',
+                descEn: 'A vertical mall at the heart of the CBD, connected directly to the metro, whose six-storey atrium hosts design weeks and buyer fairs and draws the busiest weekday evenings in Guomao.',
+                addr: '北京市朝阳区建国门外大街 1 号', addrEn: '1 Jianguomenwai Avenue, Chaoyang, Beijing',
+                points: [
+                    ['工作日 18 点后双倍积分', 'Double points after 6pm on weekdays'],
+                    ['会员专属休息厅', 'Members’ lounge'],
+                    ['停车 3 小时免费', 'Three hours of free parking']
+                ]
+            },
+            {
+                slug: 'bj-tianhe', city: 'beijing', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
+                name: '天和国际酒店 · 王府井', nameEn: 'Tianhe International Hotels · Wangfujing',
+                meta: '距你 4.7 km · 24 小时礼宾', metaEn: '4.7 km away · 24-hour concierge',
+                desc: '紧邻王府井步行街的院落式酒店，青砖回廊围出两进庭院，112 间客房以京作木器陈设，秋冬可在院中围炉煮茶。',
+                descEn: 'A courtyard hotel beside Wangfujing, where grey-brick corridors enclose two sequential yards and 112 rooms are furnished with Beijing-style woodwork; in autumn and winter guests gather around the brazier for tea.',
+                addr: '北京市东城区金鱼胡同 8 号', addrEn: '8 Jinyu Hutong, Dongcheng, Beijing',
+                points: [
+                    ['会员房价 9 折', '10% off member rates'],
+                    ['庭院茶席预留', 'Reserved courtyard tea seating'],
+                    ['延迟退房至 14:00', 'Late check-out until 2 pm']
+                ]
+            },
+            {
+                slug: 'bj-miyunji', city: 'beijing', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
+                name: '觅云集 · 三里屯店', nameEn: 'Miyunji · Sanlitun',
+                meta: '距你 1.8 km · 30 分钟送达', metaEn: '1.8 km away · 30-minute delivery',
+                desc: '开在三里屯街角的全天候门店，清晨卖现磨与现烤，入夜转为小食与低度酒，一层外摆区是片区的固定会面点。',
+                descEn: 'An all-day store on a Sanlitun corner: fresh coffee and bakes in the morning, small plates and low-alcohol pours at night, with a terrace that has become a neighbourhood meeting point.',
+                addr: '北京市朝阳区三里屯路 19 号', addrEn: '19 Sanlitun Road, Chaoyang, Beijing',
+                points: [
+                    ['会员免配送费', 'Free delivery for members'],
+                    ['夜间 22 点后 9 折', '10% off after 10pm'],
+                    ['外摆区会员预留位', 'Reserved terrace seats for members']
+                ]
+            },
+            {
+                slug: 'bj-museum', city: 'beijing', img: 'var(--m0)', cat: '文化传媒', catEn: 'Culture & media',
+                name: '升云美术馆 · 798', nameEn: 'SoaringCloud Museum · 798',
+                meta: '距你 6.9 km · 10:00–18:00（周一闭馆）', metaEn: '6.9 km away · 10:00–18:00, closed Mondays',
+                desc: '由旧厂房改造的非营利美术馆，聚焦东方美学与当代建筑，每年四档主展、十余场公共教育讲座，会员可参加策展人导览。',
+                descEn: 'A non-profit museum in a converted factory, focused on Eastern aesthetics and contemporary architecture, with four major shows and a dozen public lectures a year; members join curator-led walkthroughs.',
+                addr: '北京市朝阳区酒仙桥路 4 号 798 艺术区', addrEn: '798 Art Zone, 4 Jiuxianqiao Road, Chaoyang, Beijing',
+                points: [
+                    ['会员全年免费入场', 'Free admission all year for members'],
+                    ['策展人导览每季 1 次', 'Curator tour once a quarter'],
+                    ['特展优先预约', 'Priority booking for special exhibitions']
+                ]
+            },
+            {
+                slug: 'bj-yunxiang', city: 'beijing', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
+                name: '云想衣裳 · SKP 限定店', nameEn: 'Yunxiang Yishang · SKP Pop-up',
+                meta: '距你 5.4 km · 10:00–22:00', metaEn: '5.4 km away · 10:00–22:00',
+                desc: '位于 SKP 四层的限定空间，每季只陈列一个主题系列，提供量体定制与旧衣改造服务，需提前预约。',
+                descEn: 'A seasonal space on SKP’s fourth floor showing a single themed collection each quarter, with made-to-measure and garment-repair services by appointment.',
+                addr: '北京市朝阳区建国路 87 号 SKP 4 层', addrEn: 'Level 4, SKP, 87 Jianguo Road, Chaoyang, Beijing',
+                points: [
+                    ['量体定制 8 折', '20% off made-to-measure'],
+                    ['旧衣改造免费 1 件 / 年', 'One free garment remake a year'],
+                    ['新品提前 48 小时购', 'New arrivals 48 hours early']
+                ]
+            },
+
+            /* ---------- 深圳 ---------- */
+            {
+                slug: 'szn-yunjin', city: 'shenzhen', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
+                name: '云锦天地 · 后海', nameEn: 'Yunjin Tiandi · Houhai',
+                meta: '距你 2.3 km · 10:00–22:30', metaEn: '2.3 km away · 10:00–22:30',
+                desc: '面向深圳湾的开放街区，退台花园层层朝海，主力店以运动、户外与设计家居为主，傍晚的滨海跑道直接接入人才公园。',
+                descEn: 'An open block facing Shenzhen Bay, with terraced gardens stepping towards the water. Sport, outdoor and design-home anchors line the parade, and the evening running track connects straight into Talent Park.',
+                addr: '深圳市南山区海德三道 88 号', addrEn: '88 Haide 3rd Road, Nanshan, Shenzhen',
+                points: [
+                    ['滨海跑道会员储物柜', 'Member lockers by the waterfront track'],
+                    ['户外品牌会员价', 'Member pricing at outdoor brands'],
+                    ['停车 2 小时免费', 'Two hours of free parking']
+                ]
+            },
+            {
+                slug: 'szn-tianhe', city: 'shenzhen', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
+                name: '天和国际酒店 · 蛇口', nameEn: 'Tianhe International Hotels · Shekou',
+                meta: '距你 7.6 km · 24 小时礼宾', metaEn: '7.6 km away · 24-hour concierge',
+                desc: '蛇口海旁的度假型酒店，三面环海，配有 25 米无边际泳池与帆船码头，周末常办海岸市集。',
+                descEn: 'A resort-style hotel on the Shekou waterfront, surrounded by sea on three sides, with a 25-metre infinity pool and a sailing dock; coastal markets run at weekends.',
+                addr: '深圳市南山区望海路 1166 号', addrEn: '1166 Wanghai Road, Nanshan, Shenzhen',
+                points: [
+                    ['海景房免费升房（视房态）', 'Complimentary sea-view upgrade, subject to availability'],
+                    ['帆船体验 1 次 / 年', 'One sailing session a year'],
+                    ['泳池与健身全天开放', 'Pool and gym open all day']
+                ]
+            },
+            {
+                slug: 'szn-miyunji', city: 'shenzhen', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
+                name: '觅云集 · 南山科技园店', nameEn: 'Miyunji · Nanshan Tech Park',
+                meta: '距你 0.9 km · 20 分钟送达', metaEn: '0.9 km away · 20-minute delivery',
+                desc: '服务科技园写字楼群的即时零售站点，早八点开始供应现制咖啡与轻食，午间与晚间两个高峰承诺 20 分钟送达。',
+                descEn: 'An instant-retail hub for the Tech Park office towers, serving fresh coffee and light meals from 8am, with a 20-minute delivery promise at the lunch and evening peaks.',
+                addr: '深圳市南山区科苑南路 3099 号', addrEn: '3099 Keyuan South Road, Nanshan, Shenzhen',
+                points: [
+                    ['20 分钟必达', 'Delivery within 20 minutes'],
+                    ['会员免配送费', 'Free delivery for members'],
+                    ['企业团购专属折扣', 'Corporate bulk discounts']
+                ]
+            },
+            {
+                slug: 'szn-bay', city: 'shenzhen', img: 'var(--m1)', cat: '地产建筑', catEn: 'Real estate',
+                name: '升云 · 湾景公寓', nameEn: 'SoaringCloud Bay Residences',
+                meta: '距你 3.8 km · 样板间开放', metaEn: '3.8 km away · show flat open',
+                desc: '深圳湾畔的服务式公寓，45–180 平方米户型全部朝海，配套共享办公、恒温泳池与 24 小时管家。',
+                descEn: 'Serviced apartments on the Shenzhen Bay shore, from 45 to 180 square metres, all facing the water, with co-working, a heated pool and 24-hour butler service.',
+                addr: '深圳市南山区东滨路 3001 号', addrEn: '3001 Dongbin Road, Nanshan, Shenzhen',
+                points: [
+                    ['短租 7 天起', 'Short stays from 7 nights'],
+                    ['会员月租 95 折', '5% off monthly rates for members'],
+                    ['入住赠彩云点', 'Rainbow Points on every stay']
+                ]
+            },
+            {
+                slug: 'szn-yunxiang', city: 'shenzhen', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
+                name: '云想衣裳 · 万象城店', nameEn: 'Yunxiang Yishang · MixC Store',
+                meta: '距你 4.2 km · 10:00–22:00', metaEn: '4.2 km away · 10:00–22:00',
+                desc: '品牌在华南的首家全系列门店，除成衣与配饰外增设织物工坊，每月开设一次扎染与刺绣公开课。',
+                descEn: 'The label’s first full-range store in South China, adding a textile atelier to ready-to-wear and accessories, with monthly open classes in tie-dye and embroidery.',
+                addr: '深圳市罗湖区宝安南路 1881 号万象城 2 层', addrEn: 'Level 2, MixC, 1881 Bao’an South Road, Luohu, Shenzhen',
+                points: [
+                    ['工坊公开课会员优先', 'Priority workshop seats for members'],
+                    ['成衣免费改衣', 'Complimentary alterations'],
+                    ['积分抵扣上限 30%', 'Redeem points for up to 30% of the bill']
+                ]
+            },
+
+            /* ---------- 杭州 ---------- */
+            {
+                slug: 'hz-yunjin', city: 'hangzhou', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
+                name: '云锦天地 · 湖滨', nameEn: 'Yunjin Tiandi · Hubin',
+                meta: '距你 1.6 km · 10:00–22:00', metaEn: '1.6 km away · 10:00–22:00',
+                desc: '西湖东岸的低层街区商业，青瓦坡屋顶与湖岸线并行，以茶、书、香与设计选品为主，是散步路上的停留点。',
+                descEn: 'A low-rise retail quarter on the east shore of West Lake, its tiled slopes following the shoreline, devoted to tea, books, incense and design objects — a natural stop on any walk.',
+                addr: '杭州市上城区湖滨路 28 号', addrEn: '28 Hubin Road, Shangcheng, Hangzhou',
+                points: [
+                    ['湖畔茶席会员预留', 'Reserved lakeside tea seats'],
+                    ['书店会员 9 折', '10% off at the bookstore'],
+                    ['周末市集优先入场', 'Priority entry to weekend markets']
+                ]
+            },
+            {
+                slug: 'hz-tianhe', city: 'hangzhou', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
+                name: '天和国际酒店 · 西溪', nameEn: 'Tianhe International Hotels · Xixi',
+                meta: '距你 8.4 km · 24 小时礼宾', metaEn: '8.4 km away · 24-hour concierge',
+                desc: '隐在西溪湿地边的园林酒店，客房散布于水系两侧，清晨可随船工摇橹入湿地，秋冬有芦花与候鸟。',
+                descEn: 'A garden hotel tucked beside the Xixi wetlands, its rooms scattered along the waterways; at dawn a boatman rows guests into the marsh, where reeds and migratory birds arrive in autumn.',
+                addr: '杭州市西湖区天目山路 518 号', addrEn: '518 Tianmushan Road, Xihu, Hangzhou',
+                points: [
+                    ['摇橹船体验 1 次 / 年', 'One rowing-boat outing a year'],
+                    ['会员房价 9 折', '10% off member rates'],
+                    ['湿地晨间导览', 'Morning wetland walks']
+                ]
+            },
+            {
+                slug: 'hz-miyunji', city: 'hangzhou', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
+                name: '觅云集 · 滨江店', nameEn: 'Miyunji · Binjiang',
+                meta: '距你 5.1 km · 30 分钟送达', metaEn: '5.1 km away · 30-minute delivery',
+                desc: '服务滨江互联网园区的门店，主打夜间档与办公室补给，22 点后仍有热食与鲜果，园区内可送上楼。',
+                descEn: 'Serving the Binjiang internet campuses, focused on late shifts and office restocking: hot food and fresh fruit are still available after 10pm, delivered to the desk inside the park.',
+                addr: '杭州市滨江区江南大道 588 号', addrEn: '588 Jiangnan Avenue, Binjiang, Hangzhou',
+                points: [
+                    ['园区内送上楼', 'Desk delivery inside the park'],
+                    ['夜间档会员 9 折', '10% off late-night menu'],
+                    ['会员免配送费', 'Free delivery for members']
+                ]
+            },
+            {
+                slug: 'hz-park', city: 'hangzhou', img: 'var(--m1)', cat: '地产建筑', catEn: 'Real estate',
+                name: '升云 · 云栖产业园', nameEn: 'SoaringCloud Yunqi Campus',
+                meta: '距你 9.2 km · 工作日开放', metaEn: '9.2 km away · open on weekdays',
+                desc: '以低密度院落组织的新型产业园，入驻设计、内容与科技团队，园区内设展厅、食堂与山间步道，周末对公众开放。',
+                descEn: 'A low-density campus of courtyards hosting design, content and technology teams, with a gallery, canteen and hillside trails, open to the public at weekends.',
+                addr: '杭州市西湖区云栖路 9 号', addrEn: '9 Yunqi Road, Xihu, Hangzhou',
+                points: [
+                    ['园区展厅免费参观', 'Free gallery admission'],
+                    ['共享会议室会员价', 'Member rates on meeting rooms'],
+                    ['山间步道导览每季 1 次', 'Guided trail walk once a quarter']
+                ]
+            },
+            {
+                slug: 'hz-yunxiang', city: 'hangzhou', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
+                name: '云想衣裳 · 天目里店', nameEn: 'Yunxiang Yishang · OōEli',
+                meta: '距你 7.3 km · 10:00–22:00', metaEn: '7.3 km away · 10:00–22:00',
+                desc: '开在天目里的清水混凝土空间，一半是成衣，一半是织物图书馆，可预约量体与旧衣重制。',
+                descEn: 'A fair-faced concrete space at OōEli: half ready-to-wear, half textile library, with made-to-measure and garment-reworking appointments.',
+                addr: '杭州市西湖区天目山路 398 号天目里 3 号楼', addrEn: 'Building 3, OōEli, 398 Tianmushan Road, Xihu, Hangzhou',
+                points: [
+                    ['织物图书馆会员借阅', 'Members may borrow from the textile library'],
+                    ['量体定制 85 折', '15% off made-to-measure'],
+                    ['旧衣重制 1 件 / 年免费', 'One free garment remake a year']
+                ]
+            },
+
+            /* ---------- 宁波 ---------- */
+            {
+                slug: 'nb-yunjin', city: 'ningbo', img: 'var(--m4)', cat: '商业综合体', catEn: 'Commercial complex',
+                name: '云锦天地 · 三江口', nameEn: 'Yunjin Tiandi · Sanjiangkou',
+                meta: '距你 1.2 km · 10:00–22:00', metaEn: '1.2 km away · 10:00–22:00',
+                desc: '三江交汇处的城市综合体，沿江立面做成连续骑楼，一层常年有海鲜市集与本地手作摊位，是老城更新的样板段。',
+                descEn: 'A complex where three rivers meet, its riverside façade shaped as a continuous arcade; the ground floor hosts a year-round seafood market and local craft stalls — a model stretch of old-town renewal.',
+                addr: '宁波市海曙区中山东路 188 号', addrEn: '188 Zhongshan East Road, Haishu, Ningbo',
+                points: [
+                    ['海鲜市集会员加工优惠', 'Member discount on market cooking'],
+                    ['江边露台可预约', 'Bookable riverside terrace'],
+                    ['停车 2 小时免费', 'Two hours of free parking']
+                ]
+            },
+            {
+                slug: 'nb-tianhe', city: 'ningbo', img: 'var(--gold-bg)', cat: '高端旅居', catEn: 'Premium stay',
+                name: '天和国际酒店 · 东钱湖', nameEn: 'Tianhe International Hotels · Dongqian Lake',
+                meta: '距你 14.6 km · 24 小时礼宾', metaEn: '14.6 km away · 24-hour concierge',
+                desc: '东钱湖西岸的湖畔酒店，134 间客房均带露台，环湖骑行道从酒店门前经过，春季可赏湖上油菜花。',
+                descEn: 'A lakeside hotel on the western shore of Dongqian Lake, its 134 rooms each with a terrace; the lakeside cycling path passes the door, and rapeseed blooms over the water in spring.',
+                addr: '宁波市鄞州区东钱湖镇环湖西路 66 号', addrEn: '66 Huanhu West Road, Dongqian Lake, Yinzhou, Ningbo',
+                points: [
+                    ['露台房免费升房（视房态）', 'Complimentary terrace upgrade, subject to availability'],
+                    ['环湖自行车 2 小时免费', 'Two hours of free bike hire'],
+                    ['会员房价 9 折', '10% off member rates']
+                ]
+            },
+            {
+                slug: 'nb-miyunji', city: 'ningbo', img: 'var(--m3)', cat: '即时零售', catEn: 'Instant retail',
+                name: '觅云集 · 鄞州店', nameEn: 'Miyunji · Yinzhou',
+                meta: '距你 3.4 km · 30 分钟送达', metaEn: '3.4 km away · 30-minute delivery',
+                desc: '社区型门店，主打东海小海鲜与本地时令，支持代客处理与净菜打包，晚饭前两小时是全天最忙的时段。',
+                descEn: 'A neighbourhood store focused on East China Sea seafood and local produce, with cleaning, filleting and ready-to-cook packing; the two hours before dinner are its busiest.',
+                addr: '宁波市鄞州区四明中路 100 号', addrEn: '100 Siming Middle Road, Yinzhou, Ningbo',
+                points: [
+                    ['海鲜免费代处理', 'Free seafood preparation'],
+                    ['会员免配送费', 'Free delivery for members'],
+                    ['当日时令 8 折（16–18 点）', '20% off seasonal produce, 4–6pm']
+                ]
+            },
+            {
+                slug: 'nb-logistics', city: 'ningbo', img: 'var(--m1)', cat: '商贸物流', catEn: 'Trade & logistics',
+                name: '升云港城供应链中心', nameEn: 'SoaringCloud Port Supply Hub',
+                meta: '距你 18.2 km · 全天运转', metaEn: '18.2 km away · operating around the clock',
+                desc: '依托宁波舟山港的冷链与跨境仓配基地，服务集团零售与商城业务，设可视化参观走廊，会员可预约参观。',
+                descEn: 'A cold-chain and cross-border warehousing base serving the group’s retail and online store, with a glass-walled visitor corridor that members can book.',
+                addr: '宁波市北仑区港东大道 200 号', addrEn: '200 Gangdong Avenue, Beilun, Ningbo',
+                points: [
+                    ['会员参观日每季 1 次', 'Member open day once a quarter'],
+                    ['跨境商品优先发货', 'Priority dispatch on cross-border goods'],
+                    ['企业合作对接', 'Corporate partnership desk']
+                ]
+            },
+            {
+                slug: 'nb-yunxiang', city: 'ningbo', img: 'var(--m2)', cat: '时尚零售', catEn: 'Fashion retail',
+                name: '云想衣裳 · 老外滩店', nameEn: 'Yunxiang Yishang · Old Bund',
+                meta: '距你 2.7 km · 11:00–22:00', metaEn: '2.7 km away · 11:00–22:00',
+                desc: '老外滩沿江的独栋门店，一层成衣、二层为小型展演空间，每月一场面料与手工艺主题分享。',
+                descEn: 'A standalone house on the Old Bund waterfront: ready-to-wear downstairs, a small performance space upstairs, with a monthly talk on fabric and craft.',
+                addr: '宁波市江北区中马路 66 号', addrEn: '66 Zhongma Road, Jiangbei, Ningbo',
+                points: [
+                    ['月度分享会会员优先', 'Priority seats at monthly talks'],
+                    ['成衣免费改衣', 'Complimentary alterations'],
+                    ['江景试衣间可预约', 'Bookable river-view fitting room']
                 ]
             }
         ];
@@ -2699,10 +3057,32 @@
             </article>`;
         }
 
+        let currentCity = 'suzhou';
+
         function renderDiscovery() {
             const box = document.getElementById('discoveryList');
+            const chips = document.getElementById('citySwitch');
+            if (chips) {
+                chips.innerHTML = CITY_LIST.map(c =>
+                    `<button type="button" class="city-chip${c.key === currentCity ? ' active' : ''}" data-city="${c.key}">${L(c.name, c.en)}</button>`
+                ).join('');
+            }
+            const city = CITY_LIST.find(c => c.key === currentCity) || CITY_LIST[0];
+            const list = INDUSTRIES.filter(it => it.city === city.key);
+            const count = document.getElementById('cityCount');
+            if (count) count.textContent = L(city.name + ' · 共 ' + list.length + ' 处升云产业', city.en + ' · ' + list.length + ' places');
             if (!box) return;
-            box.innerHTML = INDUSTRIES.map(industryCardHTML).join('');
+            box.innerHTML = list.map(industryCardHTML).join('');
+        }
+
+        const citySwitchEl = document.getElementById('citySwitch');
+        if (citySwitchEl) {
+            citySwitchEl.addEventListener('click', e => {
+                const chip = e.target.closest('.city-chip');
+                if (!chip || chip.dataset.city === currentCity) return;
+                currentCity = chip.dataset.city;
+                renderDiscovery();
+            });
         }
 
         const sheetEl = document.getElementById('industrySheet');
@@ -2957,6 +3337,18 @@
             setText('#accSub', signed ? mail : T('登录后同步会员等级与彩云点', 'Sign in to sync your level and Coloury points'));
             setText('#accLevel', signed ? lv.name : '-');
             setText('#accPoints', signed ? String(pts) : '-');
+            const lvRow = $('#accLevelRow');
+            if (lvRow) {
+                if (signed) {
+                    lvRow.style.setProperty('--lv-c1', lv.c1);
+                    lvRow.style.setProperty('--lv-c2', lv.c2);
+                    lvRow.classList.add('lv-row');
+                } else {
+                    lvRow.classList.remove('lv-row');
+                    lvRow.style.removeProperty('--lv-c1');
+                    lvRow.style.removeProperty('--lv-c2');
+                }
+            }
             setText('#accLevelNote', signed ? lv.name + ' ' + lv.en + ' · ' + pts + T(' 点', ' pts') : T('烟岚会员 · 0 点起', 'Mist Member · from 0'));
             setText('#accPointNote', signed ? T('当前 ', 'Balance ') + pts + T(' 点', ' pts') : T('当前 0 点', 'Balance 0'));
 
