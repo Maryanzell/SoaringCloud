@@ -435,10 +435,12 @@
         .account-login:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
         .account-login.ghost { background: #fff; color: var(--primary); }
         .account-login.ghost:hover { background: var(--primary-50); }
+
         .account-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-        .account-row { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--bg-light); border-radius: 12px; }
-        .account-row .k { order: 2; font-size: 11.5px; color: var(--text-light); letter-spacing: 1px; }
-        .account-row .v { order: 1; font-size: 19px; font-weight: 900; color: var(--primary); letter-spacing: .5px; line-height: 1.25; }
+        .account-row { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--bg-light); border: 0; border-radius: 12px; font-family: inherit; text-align: left; cursor: pointer; transition: background .2s; }
+        .account-row:hover { background: var(--primary-50); }
+        .account-row .k { font-size: 11.5px; color: var(--text-light); letter-spacing: 1px; }
+        .account-row .v { font-size: 17px; font-weight: 900; color: var(--primary); letter-spacing: .3px; line-height: 1.3; }
 
         .acc-menu { margin-top: 16px; background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
         .acc-item { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 0; border-bottom: 1px solid var(--border); background: #fff; font-family: inherit; text-align: left; cursor: pointer; transition: background .2s; }
@@ -451,19 +453,63 @@
         .acc-txt em { font-style: normal; font-size: 12px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .acc-arrow { margin-left: auto; color: #B9C6D6; font-size: 20px; line-height: 1; }
 
-        .tier-head { margin: 6px 0 14px; font-size: 13px; font-weight: 900; color: var(--primary); letter-spacing: 1px; }
-        .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-        .tier { border-radius: 14px; padding: 16px 14px; color: #fff; min-height: 116px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 24px rgba(21,43,71,0.14); position: relative; }
-        .tier-1 { background: linear-gradient(150deg, #93a7bf, #64798f); }
-        .tier-2 { background: linear-gradient(150deg, #8471dd, #56439f); }
-        .tier-3 { background: linear-gradient(150deg, #e58f68, #b8503c); }
-        .tier-4 { background: linear-gradient(150deg, #3a6fa8, #14283f); }
-        .tier.current { box-shadow: 0 0 0 2px #fff, 0 12px 26px rgba(21,43,71,.26); }
-        .tier-name { font-size: 15px; font-weight: 900; letter-spacing: 1px; }
-        .tier-en { font-size: 9px; letter-spacing: 1.6px; opacity: .82; margin-top: 4px; }
-        .tier-val { font-size: 12px; opacity: .92; margin-top: 10px; }
-        .acc-note { margin-top: 18px; font-size: 12.5px; color: var(--text-light); line-height: 1.9; }
+        /* 等级卡 */
+        .tier-head { margin: 6px 0 12px; font-size: 13px; font-weight: 900; color: var(--primary); letter-spacing: 1px; }
+        .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .tier { border-radius: 14px; padding: 14px 12px; color: #fff; min-height: 106px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 22px rgba(21,43,71,0.16); }
+        .tier.current { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary), 0 12px 26px rgba(21,43,71,.26); }
+        .tier-name { font-size: 14px; font-weight: 900; letter-spacing: .5px; }
+        .tier-en { font-size: 8.5px; letter-spacing: 1.4px; opacity: .8; margin-top: 4px; }
+        .tier-val { font-size: 11px; opacity: .92; margin-top: 10px; }
 
+        /* 等级头图 */
+        .lv-hero { border-radius: 16px; padding: 18px 18px 16px; color: #fff; position: relative; overflow: hidden; }
+        .lv-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .lv-name { font-size: 18px; font-weight: 900; letter-spacing: 1px; }
+        .lv-en { font-size: 9px; letter-spacing: 2px; opacity: .82; margin-top: 5px; }
+        .lv-pts { text-align: right; flex-shrink: 0; }
+        .lv-pts b { display: block; font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: -.5px; }
+        .lv-pts span { font-size: 10.5px; opacity: .82; letter-spacing: 1px; }
+        .lv-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.26); margin: 16px 0 9px; overflow: hidden; }
+        .lv-bar i { display: block; height: 100%; background: #fff; border-radius: 3px; }
+        .lv-tip { font-size: 11.5px; opacity: .88; line-height: 1.6; }
+
+        .rule-h { font-size: 13px; font-weight: 900; color: var(--primary); letter-spacing: 1px; margin: 22px 0 8px; }
+        .rule-list { margin: 0; padding: 0; }
+        .rule-list li { list-style: none; position: relative; padding-left: 16px; font-size: 12.8px; color: var(--text-gray); line-height: 1.95; }
+        .rule-list li::before { content: ''; position: absolute; left: 3px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+
+        .perk-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; margin: 8px 0 12px; -webkit-overflow-scrolling: touch; }
+        .perk-tab { flex-shrink: 0; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text-gray); font-family: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+        .perk-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .perk-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+        table.perk { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 12.3px; }
+        table.perk th, table.perk td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+        table.perk thead th { background: var(--bg-light); font-weight: 700; color: var(--text-dark); font-size: 11.5px; white-space: nowrap; }
+        table.perk th:not(:first-child), table.perk td:not(:first-child) { text-align: center; }
+        table.perk tbody tr:last-child td { border-bottom: 0; }
+        table.perk td:first-child { color: var(--text-gray); white-space: nowrap; }
+        table.perk .cur { background: rgba(31,63,102,.07); color: var(--primary); font-weight: 700; }
+        .perk-note { font-size: 11.5px; color: var(--text-light); line-height: 1.8; margin-top: 10px; }
+
+        /* 设置表单 */
+        .set-field { margin-bottom: 12px; }
+        .set-field label { display: block; font-size: 12px; color: var(--text-light); margin-bottom: 6px; letter-spacing: 1px; }
+        .set-field input, .set-field select { width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; color: var(--text-dark); background: var(--bg-light); }
+        .set-field input:focus, .set-field select:focus { outline: none; border-color: var(--primary-light); background: #fff; }
+        .set-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .btn-save { flex: 1; padding: 12px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font-family: inherit; font-size: 14px; letter-spacing: 1px; cursor: pointer; }
+        .btn-save:disabled { opacity: .55; }
+        .btn-line { padding: 12px 18px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text-gray); font-family: inherit; font-size: 13px; cursor: pointer; }
+        .btn-danger { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid rgba(184,80,60,.35); border-radius: 10px; background: #fff; color: #b8503c; font-family: inherit; font-size: 13px; cursor: pointer; }
+
+        /* 验证码 */
+        .otp-email { font-size: 13px; color: var(--text-gray); text-align: center; margin-bottom: 14px; }
+        .otp-input { width: 100%; box-sizing: border-box; text-align: center; letter-spacing: 12px; text-indent: 12px; font-size: 24px; font-weight: 900; padding: 14px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-light); color: var(--primary); font-family: inherit; }
+        .otp-input:focus { outline: none; border-color: var(--primary-light); background: #fff; }
+        .otp-resend { display: block; margin: 14px auto 0; background: none; border: 0; color: var(--primary); font-family: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+
+        /* 登录表单 */
         .auth-tabs { display: flex; gap: 10px; margin-bottom: 18px; }
         .auth-tab { flex: 1; padding: 11px 0; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--text-gray); font-family: inherit; font-size: 13.5px; cursor: pointer; }
         .auth-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -473,9 +519,10 @@
         .auth-field input:focus { outline: none; border-color: var(--primary-light); background: #fff; }
         .auth-submit { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font-family: inherit; font-size: 14px; letter-spacing: 2px; cursor: pointer; margin-top: 4px; }
         .auth-submit:disabled { opacity: .55; cursor: default; }
-        .auth-msg { font-size: 12.5px; line-height: 1.7; margin-top: 12px; color: #b8503c; }
+        .auth-msg { font-size: 12.5px; line-height: 1.7; margin-top: 12px; color: #b8503c; text-align: center; }
         .auth-msg.ok { color: #2f7d5d; }
-        .auth-hint { font-size: 11.5px; color: var(--text-light); margin-top: 14px; line-height: 1.8; }
+        .auth-hint { font-size: 11.5px; color: var(--text-light); margin-top: 14px; line-height: 1.8; text-align: center; }
+
         .acc-line { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 15px 2px; border: 0; border-bottom: 1px solid var(--border); background: none; font-family: inherit; font-size: 14px; color: var(--text-dark); cursor: pointer; }
         .acc-line:last-child { border-bottom: 0; }
         .acc-line.danger { color: #b8503c; }
@@ -605,6 +652,30 @@
             .nav-menu a { font-size: 13px; }
             .lang-switch { margin-left: 4px; }
         }
+        /* 桌面端高清图 */
+        @media (min-width: 901px) {
+            :root {
+                --hero-bg: url('assets/hero-wide.jpg');
+                --city-bg: url('assets/city-hd.jpg');
+                --lake-bg: url('assets/hero-wide.jpg');
+                --m0: url('assets/poster-0-hd.jpg');
+                --m1: url('assets/poster-1-hd.jpg');
+                --m2: url('assets/poster-2-hd.jpg');
+                --m3: url('assets/poster-3-hd.jpg');
+                --m4: url('assets/poster-4-hd.jpg');
+            }
+        }
+        /* 导航账号入口 + 会员页字标 */
+        .nav-account { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--primary); color: var(--primary) !important; font-size: 13px; letter-spacing: .5px; white-space: nowrap; transition: var(--transition); }
+        .nav-account::after { display: none !important; }
+        .nav-account:hover { background: var(--primary); color: #fff !important; }
+        .nav-account.signed { border-color: var(--border); color: var(--primary) !important; background: var(--primary-50); }
+        .na-ico { width: 15px; height: 15px; flex-shrink: 0; }
+        #navAccountName { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .member-word { display: none; width: min(300px, 64vw); height: clamp(22px, 2.6vw, 30px); margin-top: 12px; background: url("assets/wordmark-coloury.png") left center / contain no-repeat; }
+        html.lang-en .member-eyebrow { display: none; }
+        html.lang-en .member-title { display: none; }
+        html.lang-en .member-word { display: block; }
     </style>
 </head>
 <body>
@@ -662,6 +733,10 @@
                     <button type="button" data-lang="zh">中文</button>
                     <button type="button" data-lang="en">EN</button>
                 </div>
+                <a href="#/member/account" class="nav-account" id="navAccount">
+                    <svg class="na-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="3.6"/><path d="M4.8 20c1.1-3.5 3.9-5.2 7.2-5.2s6.1 1.7 7.2 5.2"/></svg>
+                    <span id="navAccountName" data-noi18n>登录</span>
+                </a>
             </nav>
             <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
         </div>
@@ -1170,7 +1245,8 @@
                     <div class="member-head-row">
                         <div>
                             <div class="member-eyebrow">SOARING COLOURY</div>
-                            <h1>会员中心</h1>
+                            <h1 class="member-title">云际虹彩汇</h1>
+                            <div class="member-word" role="img" aria-label="SOARING COLOURY"></div>
                         </div>
                         <a href="#/home" class="member-back">‹ <span>返回官网</span></a>
                     </div>
@@ -1281,8 +1357,14 @@
                             <button class="account-login" type="button" id="accAuthBtn">登录 / 注册</button>
                         </div>
                         <div class="account-rows">
-                            <div class="account-row"><span class="k">会员等级</span><span class="v" id="accLevel" data-noi18n>-</span></div>
-                            <div class="account-row"><span class="k">彩云点</span><span class="v" id="accPoints" data-noi18n>-</span></div>
+                            <button class="account-row" type="button" data-acc="level">
+                                <span class="v" id="accLevel" data-noi18n>-</span>
+                                <span class="k">会员等级</span>
+                            </button>
+                            <button class="account-row" type="button" data-acc="points">
+                                <span class="v" id="accPoints" data-noi18n>-</span>
+                                <span class="k">彩云点</span>
+                            </button>
                         </div>
                     </div>
 
@@ -2232,6 +2314,7 @@
         //  中英文切换
         // ============================================================
         const EN = {
+            '云际虹彩汇': 'SOARING COLOURY',
             '会员等级': 'Member level',
             '彩云点': 'Coloury points',
             '帮助': 'Help',
@@ -2505,13 +2588,7 @@
             const hv = (location.hash || '#/home').replace(/^#\//, '').split('/');
             if (hv[0] === 'job' && hv[1]) renderJobDetail(hv[1]);
             renderAccount();
-            if (accSheet.classList.contains('open')) {
-                if (accSheetKind === 'level') openAccSheet('level', levelSheetHTML());
-                else if (accSheetKind === 'points') openAccSheet('points', pointsSheetHTML());
-                else if (accSheetKind === 'help') openAccSheet('help', helpSheetHTML());
-                else if (accSheetKind === 'settings') openAccSheet('settings', settingsSheetHTML());
-                else if (accSheetKind === 'auth') openAccSheet('auth', authSheetHTML());
-            }
+            if (accSheet && accSheet.classList.contains('open')) rerenderSheet();
         }
 
         function setLang(next) {
@@ -2749,22 +2826,70 @@
 
 
         // ============================================================
-        //  账号系统（Supabase）
-        //  - 未配置时：按钮仍在，弹层里提示如何接入，其余功能不受影响
-        //  - 已配置时：邮箱注册 / 登录 / 退出 / 重置密码 + profiles 表读写
+        //  账号系统 · Supabase（邮箱验证码版）
+        //  流程：注册 → 邮箱收 6 位验证码 → 输码即登录
+        //  等级由彩云点自动计算，不入库
         // ============================================================
-        // ↓↓↓ 只在下面两行填你自己的 Supabase 项目信息（详见 README）↓↓↓
-        const SUPABASE_URL = '';        // 例：https://abcdefghijkl.supabase.co
-        const SUPABASE_ANON_KEY = '';   // 例：eyJhbGciOi...（Project Settings → API → anon public）
+        const SUPABASE_URL = 'https://iiywjripipotnxnmafih.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_pTI5cLOKlqymBtTUlyyusA_kZYt3Y-G';
+
         const LEVELS = [
-            { name: '烟岚卡', en: 'MIST MEMBER', cls: 'tier-1', need: 0 },
-            { name: '霓虹卡', en: 'IRIS MEMBER', cls: 'tier-2', need: 500 },
-            { name: '彩霞卡', en: 'RAINBOW MEMBER', cls: 'tier-3', need: 2000 },
-            { name: '云端卡', en: 'CLOUD MEMBER', cls: 'tier-4', need: 6000 }
+            { name: '烟岚会员', en: 'MIST MEMBER',    min: 0,    c1: '#8A97AC', c2: '#505F79' },
+            { name: '霓虹会员', en: 'IRIS MEMBER',    min: 500,  c1: '#2E7A8C', c2: '#1F5465' },
+            { name: '彩霞会员', en: 'RAINBOW MEMBER', min: 1300, c1: '#3B3878', c2: '#1E1C4E' },
+            { name: '云端会员', en: 'CLOUD MEMBER',   min: 3000, c1: '#2E5A8C', c2: '#1F3F66' }
         ];
-        const authState = { client: null, user: null, profile: null, sdk: null, mode: 'signin' };
+
+        const GENDERS = [
+            ['undisclosed', '不愿透露', 'Prefer not to say'],
+            ['male', '男', 'Male'],
+            ['female', '女', 'Female'],
+            ['other', '其他', 'Other']
+        ];
+
+        const PERKS = [
+            { key: 'stay', name: '旅居权益', en: 'Stay', sub: '升云系酒店', rows: [
+                ['会员价订房', '95 折', '9 折', '85 折', '8 折 + 免费升房'],
+                ['延迟退房', '—', '至 14:00', '至 16:00', '至 18:00'],
+                ['欢迎礼遇', '—', '饮品券', '果盘 + 饮品', '定制欢迎礼'],
+                ['行政酒廊', '—', '—', '2 次 / 年', '不限次'],
+                ['专属管家', '—', '—', '—', '24h 管家'],
+                ['积分倍率', '1x', '1.2x', '1.5x', '2x']
+            ] },
+            { key: 'shop', name: '购物权益', en: 'Shopping', sub: '云锦天地 / 觅云集', rows: [
+                ['停车优惠', '2h 免费', '3h 免费', '全天免费', '专属车位'],
+                ['商户折扣', '部分 9 折', '全场 9 折', '全场 85 折', '品牌私享价'],
+                ['即时零售免配送', '满 99 免', '满 59 免', '全场免配送', '全场免 + 优先达'],
+                ['生日礼', '50 元券', '100 元券', '200 元券 + 礼盒', '定制生日礼'],
+                ['新品优先购', '—', '✅', '✅ 提前 24h', '✅ 提前 48h'],
+                ['专属客服通道', '—', '—', '✅', '✅ 一对一']
+            ] },
+            { key: 'fun', name: '娱乐权益', en: 'Leisure', sub: '云想衣裳官方商城 & 动态订阅', rows: [
+                ['商城折扣', '98 折', '95 折', '9 折', '85 折'],
+                ['动态订阅', '基础内容', '全部内容', '全部 + 独家', '全部 + 独家 + 线下活动'],
+                ['演出 / 展览票', '优先购', '优先购 + 9 折', '8 折 + 预留席', '免费席位 / 年 2 次'],
+                ['云想衣裳周边限定款', '—', '8 折', '抽签资格', '优先购买 / 专属定制'],
+                ['线下沙龙 & 见面会', '—', '—', '云端有特邀', '特邀 + 优先席']
+            ] },
+            { key: 'other', name: '其他权益', en: 'Others', sub: '联动会员与子品牌', rows: [
+                ['跨品牌积分互通', '—', '互通', '1.2 倍', '1.5 倍'],
+                ['升云公益参与', '报名资格', '优先报名', '志愿者认证', '公益理事席位'],
+                ['合作品牌权益', '—', '基础', '进阶', '顶配（航司 / 银行联名）'],
+                ['年度答谢礼', '—', '电子礼券', '实物礼盒', '高端定制礼'],
+                ['专属活动邀约', '—', '—', '季度 1 次', '月度 1 次']
+            ] }
+        ];
+
+        const authState = {
+            client: null, user: null, profile: null, sdk: null,
+            mode: 'signin', step: 'form', pendingEmail: '', busy: false
+        };
         const T = (zh, en) => (lang === 'en' ? en : zh);
         const sbReady = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+        const levelOf = pts => { let i = 0; LEVELS.forEach((l, k) => { if (pts >= l.min) i = k; }); return i; };
+        const myPoints = () => Math.max(0, Number((authState.profile || {}).points) || 0);
+        const myLevel = () => LEVELS[levelOf(myPoints())];
+        const gradientOf = l => 'linear-gradient(135deg, ' + l.c1 + ' 0%, ' + l.c2 + ' 100%)';
 
         function loadSdk() {
             if (window.supabase) return Promise.resolve(window.supabase);
@@ -2799,9 +2924,7 @@
                         if (u) loadProfile().then(renderAccount); else renderAccount();
                     }
                 });
-            } catch (err) {
-                console.warn('[auth]', err);
-            }
+            } catch (err) { console.warn('[auth]', err); }
             renderAccount();
         }
 
@@ -2813,52 +2936,49 @@
                 if (got.error) throw got.error;
                 if (got.data) { authState.profile = got.data; return; }
                 const made = await authState.client.from('profiles')
-                    .insert({ id: uid, email: authState.user.email, level: 0, points: 0 })
+                    .insert({ id: uid, email: authState.user.email, points: 0 })
                     .select().maybeSingle();
-                authState.profile = made.data || { level: 0, points: 0 };
+                authState.profile = made.data || { points: 0 };
             } catch (err) {
                 console.warn('[profile]', err);
-                authState.profile = { level: 0, points: 0 };
+                authState.profile = { points: 0 };
             }
         }
-
-        const levelIndex = () => Math.max(0, Math.min(3, Number((authState.profile || {}).level) || 0));
-        const pointValue = () => Math.max(0, Number((authState.profile || {}).points) || 0);
 
         function renderAccount() {
             const signed = !!authState.user;
-            const lvObj = LEVELS[levelIndex()];
-            const mail = signed ? authState.user.email || '' : '';
+            const pts = myPoints();
+            const lv = myLevel();
+            const mail = signed ? (authState.user.email || '') : '';
             const nick = signed ? ((authState.profile && authState.profile.nickname) || mail.split('@')[0]) : '';
             const setText = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
+
             setText('#accName', signed ? nick : T('未登录', 'Not signed in'));
             setText('#accSub', signed ? mail : T('登录后同步会员等级与彩云点', 'Sign in to sync your level and Coloury points'));
-            setText('#accLevel', signed ? lvObj.name : '-');
-            setText('#accPoints', signed ? String(pointValue()) : '-');
-            setText('#accLevelNote', signed
-                ? lvObj.name + ' ' + lvObj.en + T(' · 成长值 ', ' · Growth ') + pointValue()
-                : T('烟岚卡 MIST MEMBER · 成长值 0', 'Mist Member · Growth 0'));
-            setText('#accPointNote', signed
-                ? T('当前 ', 'Balance ') + pointValue() + T(' 点', ' pts')
-                : T('当前 0 点', 'Balance 0'));
+            setText('#accLevel', signed ? lv.name : '-');
+            setText('#accPoints', signed ? String(pts) : '-');
+            setText('#accLevelNote', signed ? lv.name + ' ' + lv.en + ' · ' + pts + T(' 点', ' pts') : T('烟岚会员 · 0 点起', 'Mist Member · from 0'));
+            setText('#accPointNote', signed ? T('当前 ', 'Balance ') + pts + T(' 点', ' pts') : T('当前 0 点', 'Balance 0'));
+
+            const navAcc = $('#navAccount'), navName = $('#navAccountName');
+            if (navName) navName.textContent = signed ? (nick || T('账号', 'Account')) : T('登录', 'Sign in');
+            if (navAcc) navAcc.classList.toggle('signed', signed);
+
             const btn = $('#accAuthBtn');
-            if (btn) {
-                btn.textContent = signed ? T('退出登录', 'Sign out') : T('登录 / 注册', 'Sign in / Sign up');
-                btn.classList.toggle('ghost', signed);
-            }
+            if (btn) { btn.textContent = signed ? T('账号设置', 'Account') : T('登录 / 注册', 'Sign in / Sign up'); btn.classList.toggle('ghost', signed); }
         }
 
-        /* ---------- 账号弹层 ---------- */
+        /* ---------- 弹层基础 ---------- */
         const accSheet = document.getElementById('accSheet');
         const accSheetBody = document.getElementById('accSheetBody');
         let accSheetKind = '';
+        let perkTab = 'stay';
 
         function openAccSheet(kind, html) {
             accSheetKind = kind;
             accSheetBody.innerHTML = html;
             accSheet.classList.add('open');
             document.body.style.overflow = 'hidden';
-            bindSheetFocus();
         }
         function closeAccSheet() {
             if (!accSheet) return;
@@ -2866,84 +2986,158 @@
             document.body.style.overflow = '';
             accSheetKind = '';
         }
-        function bindSheetFocus() {
-            const first = accSheetBody.querySelector('input, button');
-            if (first && window.matchMedia('(min-width: 901px)').matches) first.focus({ preventScroll: true });
+        function rerenderSheet() {
+            if (accSheetKind === 'level') openAccSheet('level', levelSheetHTML());
+            else if (accSheetKind === 'points') openAccSheet('points', pointsSheetHTML());
+            else if (accSheetKind === 'help') openAccSheet('help', helpSheetHTML());
+            else if (accSheetKind === 'settings') openAccSheet('settings', settingsSheetHTML());
+            else if (accSheetKind === 'auth') openAccSheet('auth', authSheetHTML());
         }
         if (accSheet) accSheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAccSheet(); });
 
+        /* ---------- 登录 / 注册 / 验证码 ---------- */
         function authSheetHTML() {
             const signup = authState.mode === 'signup';
-            return '<div class="sheet-title">' + (signup ? T('注册账号', 'Create account') : T('登录', 'Sign in')) + '</div>'
-                + '<div class="auth-tabs">'
-                + '<button class="auth-tab ' + (signup ? '' : 'active') + '" type="button" data-auth-mode="signin">' + T('登录', 'Sign in') + '</button>'
-                + '<button class="auth-tab ' + (signup ? 'active' : '') + '" type="button" data-auth-mode="signup">' + T('注册', 'Sign up') + '</button>'
-                + '</div>'
-                + '<form id="authForm" novalidate>'
-                + '<div class="auth-field"><label for="afEmail">' + T('邮箱', 'Email') + '</label><input id="afEmail" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>'
-                + '<div class="auth-field"><label for="afPwd">' + T('密码', 'Password') + '</label><input id="afPwd" type="password" autocomplete="' + (signup ? 'new-password' : 'current-password') + '" required minlength="6" placeholder="' + T('至少 6 位', 'At least 6 characters') + '"></div>'
-                + '<button class="auth-submit" type="submit">' + (signup ? T('注册并登录', 'Create account') : T('登录', 'Sign in')) + '</button>'
-                + '<div class="auth-msg" id="authMsg"></div>'
-                + '</form>'
-                + '<div class="auth-hint">'
-                + (sbReady()
-                    ? T('新建账号默认会员等级 0（烟岚卡）、彩云点 0。若开启了邮箱确认，注册后需先点邮件里的链接。', 'New accounts start at level 0 (Mist Member) with 0 Coloury points. If email confirmation is on, confirm via the email link first.')
-                    : T('尚未接入 Supabase：把项目 URL 和 anon public key 填进代码顶部的 SUPABASE_URL / SUPABASE_ANON_KEY，即可启用注册登录。', 'Supabase is not configured yet. Fill SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script to enable sign in.'))
-                + '</div>';
+            let inner = '';
+            if (authState.step === 'otp') {
+                inner = '<div class="otp-email">' + T('验证码已发送至 ', 'Code sent to ') + '<b>' + authState.pendingEmail + '</b></div>'
+                    + '<form id="otpForm"><input class="otp-input" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="______">'
+                    + '<button class="auth-submit" type="submit" style="margin-top:16px">' + T('验证并登录', 'Verify and sign in') + '</button>'
+                    + '<div class="auth-msg" id="authMsg"></div></form>'
+                    + '<button class="otp-resend" type="button" id="otpResend">' + T('没收到？重新发送验证码', 'Resend code') + '</button>';
+            } else {
+                inner = '<div class="auth-tabs">'
+                    + '<button class="auth-tab ' + (signup ? '' : 'active') + '" type="button" data-auth-mode="signin">' + T('登录', 'Sign in') + '</button>'
+                    + '<button class="auth-tab ' + (signup ? 'active' : '') + '" type="button" data-auth-mode="signup">' + T('注册', 'Sign up') + '</button>'
+                    + '</div>'
+                    + '<form id="authForm" novalidate>'
+                    + '<div class="auth-field"><label for="afEmail">' + T('邮箱', 'Email') + '</label><input id="afEmail" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>'
+                    + '<div class="auth-field"><label for="afPwd">' + T('密码', 'Password') + '</label><input id="afPwd" type="password" autocomplete="' + (signup ? 'new-password' : 'current-password') + '" required minlength="6" placeholder="' + T('至少 6 位', 'At least 6 characters') + '"></div>'
+                    + '<button class="auth-submit" type="submit">' + (signup ? T('注册并获取验证码', 'Sign up and get code') : T('登录', 'Sign in')) + '</button>'
+                    + '<div class="auth-msg" id="authMsg"></div></form>'
+                    + '<div class="auth-hint">' + (signup
+                        ? T('注册后会给你的邮箱发一封 6 位验证码，输入即可完成验证。', 'We will email you a 6-digit code after sign up.')
+                        : T('还没有账号？点上方「注册」。', 'No account yet? Tap Sign up.')) + '</div>';
+            }
+            return '<div class="sheet-title">' + (authState.step === 'otp' ? T('输入验证码', 'Enter code') : (signup ? T('注册账号', 'Create account') : T('登录', 'Sign in'))) + '</div>' + inner;
         }
 
+        async function sendSignupCode(email, pwd) {
+            const { data, error } = await authState.client.auth.signUp({ email, password: pwd });
+            if (error) throw error;
+            if (data.session) { await afterLogin(data.session.user); return; }
+            authState.step = 'otp';
+            authState.pendingEmail = email;
+            openAccSheet('auth', authSheetHTML());
+        }
+
+        async function afterLogin(user) {
+            authState.user = user || authState.user;
+            authState.profile = null;
+            if (authState.user) await loadProfile();
+            authState.step = 'form';
+            renderAccount();
+            closeAccSheet();
+        }
+
+        /* ---------- 等级规则 + 权益 ---------- */
         function levelSheetHTML() {
-            const cur = levelIndex();
             const signed = !!authState.user;
-            const cards = LEVELS.map((l, i) => '<div class="tier ' + l.cls + (signed && i === cur ? ' current' : '') + '">'
-                + '<div><div class="tier-name">' + l.name + '</div><div class="tier-en">' + l.en + '</div></div>'
-                + '<div class="tier-val">' + T('成长值 ', 'Growth ') + l.need + '</div></div>').join('');
-            return '<div class="sheet-title">' + T('会员等级', 'Member level') + '</div>'
-                + '<div class="sheet-desc">' + (signed
-                    ? T('当前等级：', 'Current level: ') + LEVELS[cur].name + T('，累计成长值 ', ', growth ') + pointValue() + '。'
-                    : T('四档等级按累计成长值自动升级，登录后显示你的当前等级。', 'Four tiers are upgraded by cumulative growth. Sign in to see your level.'))
-                + '</div>'
-                + '<div class="tier-head">' + T('等级体系', 'Tier system') + '</div>'
-                + '<div class="tier-grid">' + cards + '</div>'
-                + '<p class="acc-note">' + T('成长值来自消费、活动参与与内容分享，等级有效期与权益细则以会员章程为准。', 'Growth comes from purchases, events and sharing. Validity and benefits follow the member charter.') + '</p>';
+            const pts = myPoints();
+            const idx = levelOf(pts);
+            const lv = LEVELS[idx];
+            const next = LEVELS[idx + 1];
+            const base = lv.min;
+            const span = next ? (next.min - base) : 1;
+            const pct = next ? Math.min(100, Math.round((pts - base) / span * 100)) : 100;
+
+            const hero = '<div class="lv-hero" style="background:' + gradientOf(lv) + '">'
+                + '<div class="lv-hero-top"><div><div class="lv-name">' + (signed ? lv.name : T('未登录', 'Not signed in')) + '</div>'
+                + '<div class="lv-en">' + (signed ? lv.en : 'SOARING COLOURY') + '</div></div>'
+                + '<div class="lv-pts"><b>' + (signed ? pts : '—') + '</b><span>' + T('彩云点', 'POINTS') + '</span></div></div>'
+                + '<div class="lv-bar"><i style="width:' + (signed ? pct : 0) + '%"></i></div>'
+                + '<div class="lv-tip">' + (signed
+                    ? (next ? T('再获得 ', 'Earn ') + (next.min - pts) + T(' 点即可升级为' + next.name, ' more points to reach ' + next.en) : T('已是最高等级，尽享云端礼遇。', 'Top tier unlocked.'))
+                    : T('登录后可查看当前等级与特权', 'Sign in to see your tier and benefits')) + '</div></div>';
+
+            const rules = '<div class="rule-h">' + T('彩云点怎么来', 'How to earn points') + '</div>'
+                + '<ul class="rule-list">'
+                + '<li>' + T('入住升云系酒店 1 晚 = 50 彩云点', 'One night at a SoaringCloud hotel = 50 points') + '</li>'
+                + '<li>' + T('云锦天地商场消费、云裳官方商城购买，累计满 100 元 = 50 彩云点', 'Spend 100 CNY in YunJin mall or YunShang store = 50 points') + '</li>'
+                + '<li>' + T('推荐新会员注册 = 100 彩云点 / 人', 'Refer a new member = 100 points each') + '</li>'
+                + '</ul>';
+
+            const ladder = '<div class="rule-h">' + T('等级门槛', 'Tiers') + '</div>'
+                + '<div class="tier-grid">' + LEVELS.map((l, i) => '<div class="tier ' + (signed && i === idx ? 'current' : '') + '" style="background:' + gradientOf(l) + '">'
+                    + '<div><div class="tier-name">' + l.name + '</div><div class="tier-en">' + l.en + '</div></div>'
+                    + '<div class="tier-val">' + l.min + T(' 点起', ' pts +') + '</div></div>').join('') + '</div>';
+
+            const cur = PERKS.find(p => p.key === perkTab) || PERKS[0];
+            const tabs = '<div class="perk-tabs">' + PERKS.map(p => '<button class="perk-tab ' + (p.key === cur.key ? 'active' : '') + '" type="button" data-perk="' + p.key + '">' + p.name + '</button>').join('') + '</div>';
+            const head = '<tr><th>' + T('权益', 'Benefit') + '</th>' + LEVELS.map(l => '<th>' + l.name.replace('会员', '') + '</th>').join('') + '</tr>';
+            const body = cur.rows.map(r => '<tr>' + r.map((cell, ci) => ci === 0
+                ? '<td>' + cell + '</td>'
+                : '<td class="' + (signed && ci - 1 === idx ? 'cur' : '') + '">' + cell + '</td>').join('') + '</tr>').join('');
+            const table = '<div class="perk-head" style="font-size:13px;font-weight:900;color:var(--primary);margin:18px 0 2px">' + cur.name + '<span style="font-weight:400;color:var(--text-light);font-size:11.5px"> · ' + cur.sub + '</span></div>'
+                + tabs + '<div class="perk-wrap"><table class="perk"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>'
+                + '<p class="perk-note">' + T('表中「—」表示该等级暂不含此权益；具体以各门店与品牌公示为准。', '“—” means not included at that tier. Store rules prevail.') + '</p>';
+
+            return '<div class="sheet-title">' + T('会员等级与特权', 'Tier & benefits') + '</div>' + hero + rules + ladder + table;
         }
 
         function pointsSheetHTML() {
             const signed = !!authState.user;
+            const pts = myPoints();
+            const lv = myLevel();
             return '<div class="sheet-title">' + T('彩云点', 'Coloury points') + '</div>'
-                + '<div class="sheet-meta"><span>' + T('当前余额', 'Balance') + '</span><b id="accPointBig">' + (signed ? pointValue() : 0) + '</b></div>'
-                + '<p class="acc-note">' + T('彩云点是云际虹彩汇的统一积分，可用于兑换权益、参与限定活动。新账号初始为 0，登录后与账号同步。', 'Coloury points are the unified currency of the Coloury Club. New accounts start at 0 and sync after sign-in.') + '</p>'
-                + (signed ? '' : '<div class="auth-hint">' + T('登录后可查看完整明细。', 'Sign in to see full history.') + '</div>');
+                + '<div class="lv-hero" style="background:' + gradientOf(lv) + '">'
+                + '<div class="lv-hero-top"><div><div class="lv-name">' + (signed ? pts : 0) + ' ' + T('点', 'pts') + '</div>'
+                + '<div class="lv-en">' + (signed ? lv.name : T('登录后同步', 'Sign in to sync')) + '</div></div></div></div>'
+                + '<ul class="rule-list" style="margin-top:16px">'
+                + '<li>' + T('入住升云系酒店 1 晚 = 50 点', 'One hotel night = 50 pts') + '</li>'
+                + '<li>' + T('商场 / 云裳商城累计满 100 元 = 50 点', 'Every 100 CNY spent = 50 pts') + '</li>'
+                + '<li>' + T('推荐新会员 = 100 点 / 人', 'Referral = 100 pts each') + '</li>'
+                + '</ul>'
+                + (signed ? '' : '<button class="btn-save" type="button" data-set="signin" style="margin-top:16px">' + T('登录查看', 'Sign in') + '</button>');
         }
 
         function helpSheetHTML() {
             const items = [
-                [T('怎么注册？', 'How do I sign up?'), T('在会员页点右上角「登录 / 注册」，用邮箱和至少 6 位密码注册。', 'Tap “Sign in / Sign up” on the member page and use an email with a 6+ character password.')],
-                [T('新账号的等级和彩云点是多少？', 'What do new accounts start with?'), T('默认会员等级为烟岚卡（0），彩云点为 0。', 'Level 0 (Mist Member) and 0 Coloury points.')],
-                [T('忘记密码怎么办？', 'Forgot password?'), T('到「设置 → 重设密码」，我们会发一封重置邮件到你的邮箱。', 'Go to Settings → Reset password and we will email you a reset link.')],
-                [T('账号安全吗？', 'Is my account secure?'), T('账号由 Supabase 托管，密码经加密存储，本页面不会保存你的密码。', 'Accounts are hosted by Supabase; passwords are hashed and never stored by this page.')]
+                [T('怎么注册？', 'How do I sign up?'), T('点「注册」，填邮箱和至少 6 位密码，我们会发一封 6 位验证码到你的邮箱，输入后即完成注册并登录。', 'Tap Sign up, enter email and a 6+ character password, then type the 6-digit code we email you.')],
+                [T('没收到验证码？', 'No code?'), T('先看垃圾邮件；免费版发信有频率限制，等一分钟再点「重新发送」。', 'Check spam, then wait a minute and tap Resend.')],
+                [T('会员等级怎么算？', 'How is my tier set?'), T('按累计彩云点自动判定：0 / 500 / 1300 / 3000 分别对应烟岚、霓虹、彩霞、云端会员。', 'Tiers are based on points: 0, 500, 1300, 3000 for Mist, Iris, Rainbow, Cloud.')],
+                [T('怎么注销账号？', 'How to delete my account?'), T('设置 → 注销账号，账号与资料会被永久删除，无法恢复。', 'Settings → Delete account. This cannot be undone.')]
             ];
             return '<div class="sheet-title">' + T('帮助', 'Help') + '</div>'
                 + '<div class="sheet-desc">' + T('会员权益与常见问题', 'Benefits and common questions') + '</div>'
-                + '<div style="margin-top:16px">' + items.map(it => '<div style="padding:13px 0;border-bottom:1px solid var(--border)"><div style="font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:6px">' + it[0] + '</div><div style="font-size:13px;color:var(--text-gray);line-height:1.8">' + it[1] + '</div></div>').join('')
-                + '</div>';
+                + '<div style="margin-top:14px">' + items.map(it => '<div style="padding:13px 0;border-bottom:1px solid var(--border)"><div style="font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:6px">' + it[0] + '</div><div style="font-size:13px;color:var(--text-gray);line-height:1.8">' + it[1] + '</div></div>').join('') + '</div>';
         }
 
         function settingsSheetHTML() {
-            const signed = !!authState.user;
+            if (!authState.user) {
+                return '<div class="sheet-title">' + T('设置', 'Settings') + '</div>'
+                    + '<div style="font-size:13px;color:var(--text-light);line-height:1.8;padding:8px 0 14px">' + T('登录后可管理个人资料。', 'Sign in to manage your profile.') + '</div>'
+                    + '<button class="btn-save" type="button" data-set="signin">' + T('去登录', 'Sign in') + '</button>';
+            }
+            const p = authState.profile || {};
+            const genderOpts = GENDERS.map(g => '<option value="' + g[0] + '"' + ((p.gender || 'undisclosed') === g[0] ? ' selected' : '') + '>' + T(g[1], g[2]) + '</option>').join('');
             return '<div class="sheet-title">' + T('设置', 'Settings') + '</div>'
-                + '<div>' + (signed
-                    ? '<button class="acc-line" type="button" data-set="pwd"><span>' + T('重设密码', 'Reset password') + '</span><span>›</span></button>'
-                      + '<button class="acc-line danger" type="button" data-set="signout"><span>' + T('退出登录', 'Sign out') + '</span><span>›</span></button>'
-                    : '<div style="font-size:13px;color:var(--text-light);line-height:1.8;padding:10px 0">' + T('登录后可管理账号。', 'Sign in to manage your account.') + '</div>'
-                      + '<button class="acc-line" type="button" data-set="signin"><span>' + T('去登录', 'Sign in') + '</span><span>›</span></button>')
-                + '</div>'
-                + '<div class="auth-msg" id="setMsg"></div>';
+                + '<form id="setForm">'
+                + '<div class="set-field"><label>' + T('昵称', 'Nickname') + '</label><input id="setNick" maxlength="20" value="' + (p.nickname || '') + '" placeholder="' + T('给自己起个名字', 'Your display name') + '"></div>'
+                + '<div class="set-field"><label>' + T('手机号', 'Phone') + '</label><input id="setPhone" type="tel" maxlength="20" value="' + (p.phone || '') + '" placeholder="' + T('选填', 'Optional') + '"></div>'
+                + '<div class="set-field"><label>' + T('性别', 'Gender') + '</label><select id="setGender">' + genderOpts + '</select></div>'
+                + '<div class="set-field"><label>' + T('生日', 'Birthday') + '</label><input id="setBirth" type="date" value="' + (p.birthday || '') + '"></div>'
+                + '<div class="set-actions"><button class="btn-save" type="submit">' + T('保存资料', 'Save') + '</button>'
+                + '<button class="btn-line" type="button" data-set="pwd">' + T('重设密码', 'Reset') + '</button></div>'
+                + '<div class="auth-msg" id="setMsg"></div></form>'
+                + '<button class="acc-line danger" type="button" data-set="signout" style="margin-top:10px"><span>' + T('退出登录', 'Sign out') + '</span><span>›</span></button>'
+                + '<button class="btn-danger" type="button" data-set="delete">' + T('注销账号（永久删除）', 'Delete account (permanent)') + '</button>';
         }
 
+        /* ---------- 动作 ---------- */
         async function doSignOut() {
             try { if (authState.client) await authState.client.auth.signOut(); } catch (err) { console.warn(err); }
-            authState.user = null; authState.profile = null;
+            authState.user = null; authState.profile = null; authState.step = 'form';
             renderAccount(); closeAccSheet();
         }
 
@@ -2953,17 +3147,50 @@
             try {
                 const { error } = await authState.client.auth.resetPasswordForEmail(authState.user.email, { redirectTo: location.href.split('#')[0] });
                 if (error) throw error;
-                if (msg) { msg.className = 'auth-msg ok'; msg.textContent = T('重置邮件已发送，请查收邮箱。', 'Reset email sent, please check your inbox.'); }
+                if (msg) { msg.className = 'auth-msg ok'; msg.textContent = T('重置邮件已发送，请查收邮箱。', 'Reset email sent.'); }
+            } catch (err) { if (msg) { msg.className = 'auth-msg'; msg.textContent = err.message || String(err); } }
+        }
+
+        async function doDeleteAccount() {
+            if (!confirm(T('确定注销账号？账号与全部资料将被永久删除，无法恢复。', 'Delete your account permanently? This cannot be undone.'))) return;
+            const msg = $('#setMsg');
+            try {
+                const { error } = await authState.client.rpc('delete_my_account');
+                if (error) throw error;
+                await authState.client.auth.signOut();
+                authState.user = null; authState.profile = null;
+                renderAccount(); closeAccSheet();
+            } catch (err) { if (msg) { msg.className = 'auth-msg'; msg.textContent = (err.message || String(err)); } }
+        }
+
+        async function saveProfile(form) {
+            const msg = $('#setMsg');
+            const btn = form.querySelector('.btn-save');
+            const nick = ($('#setNick').value || '').trim();
+            const phone = ($('#setPhone').value || '').trim();
+            const gender = $('#setGender').value;
+            const birth = $('#setBirth').value || null;
+            if (btn) btn.disabled = true;
+            if (msg) { msg.className = 'auth-msg ok'; msg.textContent = T('保存中…', 'Saving…'); }
+            try {
+                const { error } = await authState.client.from('profiles')
+                    .update({ nickname: nick || null, phone: phone || null, gender: gender, birthday: birth })
+                    .eq('id', authState.user.id);
+                if (error) throw error;
+                authState.profile = Object.assign({}, authState.profile, { nickname: nick || null, phone: phone || null, gender: gender, birthday: birth });
+                renderAccount();
+                if (msg) { msg.className = 'auth-msg ok'; msg.textContent = T('已保存', 'Saved'); }
             } catch (err) {
                 if (msg) { msg.className = 'auth-msg'; msg.textContent = err.message || String(err); }
             }
+            if (btn) btn.disabled = false;
         }
 
         /* ---------- 事件 ---------- */
         const accAuthBtn = document.getElementById('accAuthBtn');
         if (accAuthBtn) accAuthBtn.addEventListener('click', () => {
             if (authState.user) { openAccSheet('settings', settingsSheetHTML()); return; }
-            authState.mode = 'signin';
+            authState.mode = 'signin'; authState.step = 'form';
             openAccSheet('auth', authSheetHTML());
         });
 
@@ -2975,50 +3202,91 @@
             if (kind === 'settings') openAccSheet('settings', settingsSheetHTML());
         }));
 
+        $$('.account-row[data-acc]').forEach(row => row.addEventListener('click', () => {
+            const kind = row.dataset.acc;
+            if (kind === 'level') openAccSheet('level', levelSheetHTML());
+            if (kind === 'points') openAccSheet('points', pointsSheetHTML());
+        }));
+
         if (accSheetBody) {
             accSheetBody.addEventListener('click', e => {
                 const tab = e.target.closest('[data-auth-mode]');
-                if (tab) { authState.mode = tab.dataset.authMode; openAccSheet('auth', authSheetHTML()); return; }
+                if (tab) { authState.mode = tab.dataset.authMode; authState.step = 'form'; openAccSheet('auth', authSheetHTML()); return; }
+                const perk = e.target.closest('[data-perk]');
+                if (perk) { perkTab = perk.dataset.perk; openAccSheet('level', levelSheetHTML()); return; }
+                if (e.target.closest('#otpResend')) {
+                    const msg = $('#authMsg');
+                    authState.client.auth.resend({ type: 'signup', email: authState.pendingEmail }).then(res => {
+                        if (msg) { msg.className = res.error ? 'auth-msg' : 'auth-msg ok'; msg.textContent = res.error ? res.error.message : T('验证码已重新发送。', 'Code resent.'); }
+                    });
+                    return;
+                }
                 const setBtn = e.target.closest('[data-set]');
                 if (setBtn) {
                     const act = setBtn.dataset.set;
                     if (act === 'signout') doSignOut();
                     if (act === 'pwd') doResetPassword();
-                    if (act === 'signin') { authState.mode = 'signin'; openAccSheet('auth', authSheetHTML()); }
+                    if (act === 'delete') doDeleteAccount();
+                    if (act === 'signin') { authState.mode = 'signin'; authState.step = 'form'; openAccSheet('auth', authSheetHTML()); }
                 }
             });
+
             accSheetBody.addEventListener('submit', async e => {
-                if (!e.target.matches('#authForm')) return;
-                e.preventDefault();
-                const msg = $('#authMsg'), submit = $('.auth-submit');
-                const email = ($('#afEmail').value || '').trim();
-                const pwd = $('#afPwd').value || '';
-                const say = (text, ok) => { if (msg) { msg.className = 'auth-msg' + (ok ? ' ok' : ''); msg.textContent = text; } };
-                if (!email || email.indexOf('@') < 0) return say(T('请填写有效邮箱。', 'Please enter a valid email.'));
-                if (pwd.length < 6) return say(T('密码至少 6 位。', 'Password needs 6+ characters.'));
-                if (!sbReady()) return say(T('尚未配置 Supabase，请先填入项目地址与 anon key。', 'Supabase is not configured. Add the project URL and anon key first.'));
-                if (submit) submit.disabled = true;
-                say(T('处理中…', 'Working…'), true);
-                try {
-                    if (!authState.client) await initAuth();
-                    if (!authState.client) throw new Error(T('初始化失败', 'Initialisation failed'));
-                    if (authState.mode === 'signup') {
-                        const { data, error } = await authState.client.auth.signUp({ email, password: pwd });
-                        if (error) throw error;
-                        if (!data.session) { say(T('注册成功，请到邮箱点确认链接后再登录。', 'Signed up. Confirm via the email link, then sign in.'), true); if (submit) submit.disabled = false; return; }
-                    } else {
-                        const { error } = await authState.client.auth.signInWithPassword({ email, password: pwd });
-                        if (error) throw error;
+                const form = e.target;
+
+                // 登录 / 注册
+                if (form.id === 'authForm') {
+                    e.preventDefault();
+                    const msg = $('#authMsg'), submit = form.querySelector('.auth-submit');
+                    const email = ($('#afEmail').value || '').trim();
+                    const pwd = $('#afPwd').value || '';
+                    const say = (text, ok) => { if (msg) { msg.className = 'auth-msg' + (ok ? ' ok' : ''); msg.textContent = text; } };
+                    if (!email || email.indexOf('@') < 0) return say(T('请填写有效邮箱。', 'Please enter a valid email.'));
+                    if (pwd.length < 6) return say(T('密码至少 6 位。', 'Password needs 6+ characters.'));
+                    if (submit) submit.disabled = true;
+                    say(T('处理中…', 'Working…'), true);
+                    try {
+                        if (!authState.client) await initAuth();
+                        if (!authState.client) throw new Error(T('初始化失败', 'Initialisation failed'));
+                        if (authState.mode === 'signup') {
+                            await sendSignupCode(email, pwd);
+                            if (authState.step === 'otp') return;
+                        } else {
+                            const { data, error } = await authState.client.auth.signInWithPassword({ email, password: pwd });
+                            if (error) throw error;
+                            await afterLogin(data.user);
+                        }
+                    } catch (err) {
+                        const m = err.message || String(err);
+                        say(/already registered/i.test(m) ? T('该邮箱已注册，请直接登录或重发验证码。', 'Email already registered. Sign in instead.') : m);
                     }
-                    const who = await authState.client.auth.getUser();
-                    authState.user = who.data && who.data.user ? who.data.user : null;
-                    authState.profile = null;
-                    if (authState.user) await loadProfile();
-                    renderAccount(); closeAccSheet();
-                } catch (err) {
-                    say(err.message || String(err));
+                    if (submit) submit.disabled = false;
+                    return;
                 }
-                if (submit) submit.disabled = false;
+
+                // 验证码
+                if (form.id === 'otpForm') {
+                    e.preventDefault();
+                    const msg = $('#authMsg'), submit = form.querySelector('.auth-submit');
+                    const code = ($('#otpCode').value || '').replace(/\s/g, '');
+                    const say = (text, ok) => { if (msg) { msg.className = 'auth-msg' + (ok ? ' ok' : ''); msg.textContent = text; } };
+                    if (code.length < 6) return say(T('请输入 6 位验证码。', 'Enter the 6-digit code.'));
+                    if (submit) submit.disabled = true;
+                    say(T('验证中…', 'Verifying…'), true);
+                    try {
+                        const { data, error } = await authState.client.auth.verifyOtp({ email: authState.pendingEmail, token: code, type: 'signup' });
+                        if (error) throw error;
+                        await afterLogin(data && data.user);
+                    } catch (err) { say(err.message || String(err)); }
+                    if (submit) submit.disabled = false;
+                    return;
+                }
+
+                // 设置保存
+                if (form.id === 'setForm') {
+                    e.preventDefault();
+                    await saveProfile(form);
+                }
             });
         }
 
