@@ -605,6 +605,30 @@
             .nav-menu a { font-size: 13px; }
             .lang-switch { margin-left: 4px; }
         }
+        /* 桌面端高清图 */
+        @media (min-width: 901px) {
+            :root {
+                --hero-bg: url('assets/hero-wide.jpg');
+                --city-bg: url('assets/city-hd.jpg');
+                --lake-bg: url('assets/hero-wide.jpg');
+                --m0: url('assets/poster-0-hd.jpg');
+                --m1: url('assets/poster-1-hd.jpg');
+                --m2: url('assets/poster-2-hd.jpg');
+                --m3: url('assets/poster-3-hd.jpg');
+                --m4: url('assets/poster-4-hd.jpg');
+            }
+        }
+        /* 导航账号入口 + 会员页字标 */
+        .nav-account { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--primary); color: var(--primary) !important; font-size: 13px; letter-spacing: .5px; white-space: nowrap; transition: var(--transition); }
+        .nav-account::after { display: none !important; }
+        .nav-account:hover { background: var(--primary); color: #fff !important; }
+        .nav-account.signed { border-color: var(--border); color: var(--primary) !important; background: var(--primary-50); }
+        .na-ico { width: 15px; height: 15px; flex-shrink: 0; }
+        #navAccountName { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .member-word { display: none; width: min(300px, 64vw); height: clamp(22px, 2.6vw, 30px); margin-top: 12px; background: url("assets/wordmark-coloury.png") left center / contain no-repeat; }
+        html.lang-en .member-eyebrow { display: none; }
+        html.lang-en .member-title { display: none; }
+        html.lang-en .member-word { display: block; }
     </style>
 </head>
 <body>
@@ -662,6 +686,10 @@
                     <button type="button" data-lang="zh">中文</button>
                     <button type="button" data-lang="en">EN</button>
                 </div>
+                <a href="#/member/account" class="nav-account" id="navAccount">
+                    <svg class="na-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="3.6"/><path d="M4.8 20c1.1-3.5 3.9-5.2 7.2-5.2s6.1 1.7 7.2 5.2"/></svg>
+                    <span id="navAccountName" data-noi18n>登录</span>
+                </a>
             </nav>
             <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
         </div>
@@ -1170,7 +1198,8 @@
                     <div class="member-head-row">
                         <div>
                             <div class="member-eyebrow">SOARING COLOURY</div>
-                            <h1>会员中心</h1>
+                            <h1 class="member-title">云际虹彩汇</h1>
+                            <div class="member-word" role="img" aria-label="SOARING COLOURY"></div>
                         </div>
                         <a href="#/home" class="member-back">‹ <span>返回官网</span></a>
                     </div>
@@ -2232,6 +2261,7 @@
         //  中英文切换
         // ============================================================
         const EN = {
+            '云际虹彩汇': 'SOARING COLOURY',
             '会员等级': 'Member level',
             '彩云点': 'Coloury points',
             '帮助': 'Help',
@@ -2754,8 +2784,8 @@
         //  - 已配置时：邮箱注册 / 登录 / 退出 / 重置密码 + profiles 表读写
         // ============================================================
         // ↓↓↓ 只在下面两行填你自己的 Supabase 项目信息（详见 README）↓↓↓
-        const SUPABASE_URL = '';        // 例：https://abcdefghijkl.supabase.co
-        const SUPABASE_ANON_KEY = '';   // 例：eyJhbGciOi...（Project Settings → API → anon public）
+        const SUPABASE_URL = 'https://iiywjripipotnxnmafih.supabase.co';        // 例：https://abcdefghijkl.supabase.co
+        const SUPABASE_ANON_KEY = 'sb_publishable_pTI5cLOKlqymBtTUlyyusA_kZYt3Y-G';   // 例：eyJhbGciOi...（Project Settings → API → anon public）
         const LEVELS = [
             { name: '烟岚卡', en: 'MIST MEMBER', cls: 'tier-1', need: 0 },
             { name: '霓虹卡', en: 'IRIS MEMBER', cls: 'tier-2', need: 500 },
@@ -2789,6 +2819,17 @@
                 });
                 const { data } = await authState.client.auth.getSession();
                 authState.user = data && data.session ? data.session.user : null;
+
+                // 邮箱确认 / 重设密码 链接回来时，浏览器地址带 access_token，落到账号页
+                const hashNow = location.hash || '';
+                if (/access_token=|type=signup|type=recovery/.test(hashNow) && !/^#\//.test(hashNow)) {
+                    history.replaceState(null, '', location.pathname + location.search + (authState.user ? '#/member/account' : '#/member'));
+                    if (authState.user) render();
+                } else if (/error_description=/.test(hashNow)) {
+                    authState.linkError = decodeURIComponent((hashNow.match(/error_description=([^&]*)/) || [])[1] || '');
+                    history.replaceState(null, '', location.pathname + location.search + '#/member/account');
+                }
+
                 if (authState.user) await loadProfile();
                 authState.client.auth.onAuthStateChange((evt, session) => {
                     const u = session ? session.user : null;
@@ -2841,6 +2882,11 @@
             setText('#accPointNote', signed
                 ? T('当前 ', 'Balance ') + pointValue() + T(' 点', ' pts')
                 : T('当前 0 点', 'Balance 0'));
+            const sub2 = $('#accSub');
+            if (sub2 && !signed && authState.linkError) sub2.textContent = T('链接已失效：' + authState.linkError, 'Link expired: ' + authState.linkError);
+            const navAcc = $('#navAccount'), navName = $('#navAccountName');
+            if (navName) navName.textContent = signed ? (nick || T('账号', 'Account')) : T('登录', 'Sign in');
+            if (navAcc) navAcc.classList.toggle('signed', signed);
             const btn = $('#accAuthBtn');
             if (btn) {
                 btn.textContent = signed ? T('退出登录', 'Sign out') : T('登录 / 注册', 'Sign in / Sign up');
